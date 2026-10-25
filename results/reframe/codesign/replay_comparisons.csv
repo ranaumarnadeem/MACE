@@ -1,0 +1,7 @@
+baseline,mace_reached,baseline_reached,fisher_p_two_sided,mace_first_optimum
+random_feasible,3/3,3/50,0.0008538,"2,2,2"
+tpe_feasible,3/3,22/50,0.09818,"2,2,2"
+tpe_plain,3/3,10/50,0.01221,"2,2,2"
+grid18,3/3,0/1,0.25,"2,2,2"
+largest_capacity,3/3,0/1,0.25,"2,2,2"
+largest_area,3/3,0/1,0.25,"2,2,2"

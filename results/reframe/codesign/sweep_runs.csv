@@ -1,0 +1,25 @@
+utc,commit,design,passed,sim_time,wall_s,root
+2026-10-25 20:06:20,6893eb3,"{""caches"": {""l15"": [4096, 4], ""l1d"": [2048, 1], ""l1i"": [16384, 4], ""l2"": [32768, 8]}, ""network"": ""2dmesh_config""}",True,149860250,687.8,/home/potato/openpiton-eval-b
+2026-10-25 20:06:20,6893eb3,"{""caches"": {""l15"": [4096, 4], ""l1d"": [2048, 2], ""l1i"": [16384, 4], ""l2"": [65536, 4]}, ""network"": ""2dmesh_config""}",True,146583750,683.6,/home/potato/openpiton-eval
+2026-10-25 20:15:38,6893eb3,"{""caches"": {""l15"": [4096, 4], ""l1d"": [2048, 2], ""l1i"": [16384, 4], ""l2"": [65536, 8]}, ""network"": ""2dmesh_config""}",True,146598250,549.6,/home/potato/openpiton-eval-b
+2026-10-25 20:15:38,6893eb3,"{""caches"": {""l15"": [4096, 4], ""l1d"": [4096, 1], ""l1i"": [16384, 4], ""l2"": [32768, 4]}, ""network"": ""2dmesh_config""}",True,145416750,548.2,/home/potato/openpiton-eval
+2026-10-25 20:27:34,6893eb3,"{""caches"": {""l15"": [4096, 4], ""l1d"": [4096, 1], ""l1i"": [16384, 4], ""l2"": [65536, 8]}, ""network"": ""2dmesh_config""}",True,145413750,708.7,/home/potato/openpiton-eval-b
+2026-10-25 20:27:34,6893eb3,"{""caches"": {""l15"": [4096, 4], ""l1d"": [4096, 2], ""l1i"": [16384, 4], ""l2"": [32768, 4]}, ""network"": ""2dmesh_config""}",True,138370750,687.2,/home/potato/openpiton-eval
+2026-10-25 20:39:00,6893eb3,"{""caches"": {""l15"": [4096, 4], ""l1d"": [4096, 2], ""l1i"": [16384, 4], ""l2"": [32768, 8]}, ""network"": ""2dmesh_config""}",True,138370750,680.4,/home/potato/openpiton-eval-b
+2026-10-25 20:39:00,6893eb3,"{""caches"": {""l15"": [4096, 4], ""l1d"": [4096, 2], ""l1i"": [16384, 4], ""l2"": [65536, 4]}, ""network"": ""2dmesh_config""}",True,138355750,677.7,/home/potato/openpiton-eval
+2026-10-25 20:50:28,6893eb3,"{""caches"": {""l15"": [4096, 4], ""l1d"": [4096, 4], ""l1i"": [16384, 4], ""l2"": [32768, 8]}, ""network"": ""2dmesh_config""}",True,138806750,679.7,/home/potato/openpiton-eval-b
+2026-10-25 20:50:28,6893eb3,"{""caches"": {""l15"": [4096, 4], ""l1d"": [8192, 2], ""l1i"": [16384, 4], ""l2"": [65536, 4]}, ""network"": ""2dmesh_config""}",True,134634750,681.5,/home/potato/openpiton-eval
+2026-10-25 21:01:59,6893eb3,"{""caches"": {""l15"": [4096, 4], ""l1d"": [16384, 2], ""l1i"": [16384, 4], ""l2"": [32768, 8]}, ""network"": ""2dmesh_config""}",True,105775250,640.4,/home/potato/openpiton-eval-b
+2026-10-25 21:01:59,6893eb3,"{""caches"": {""l15"": [8192, 4], ""l1d"": [2048, 1], ""l1i"": [16384, 4], ""l2"": [32768, 4]}, ""network"": ""2dmesh_config""}",True,147140750,684.4,/home/potato/openpiton-eval
+2026-10-25 21:13:32,6893eb3,"{""caches"": {""l15"": [8192, 4], ""l1d"": [2048, 2], ""l1i"": [16384, 4], ""l2"": [32768, 8]}, ""network"": ""2dmesh_config""}",True,143584250,684.5,/home/potato/openpiton-eval-b
+2026-10-25 21:13:32,6893eb3,"{""caches"": {""l15"": [8192, 4], ""l1d"": [2048, 2], ""l1i"": [16384, 4], ""l2"": [65536, 4]}, ""network"": ""2dmesh_config""}",True,143569750,685.7,/home/potato/openpiton-eval
+2026-10-25 21:25:10,6893eb3,"{""caches"": {""l15"": [8192, 4], ""l1d"": [2048, 2], ""l1i"": [16384, 4], ""l2"": [65536, 8]}, ""network"": ""2dmesh_config""}",True,143584250,691.9,/home/potato/openpiton-eval-b
+2026-10-25 21:25:10,6893eb3,"{""caches"": {""l15"": [8192, 4], ""l1d"": [2048, 4], ""l1i"": [16384, 4], ""l2"": [32768, 4]}, ""network"": ""2dmesh_config""}",True,143879250,691.3,/home/potato/openpiton-eval
+2026-10-25 21:35:55,6893eb3,"{""caches"": {""l15"": [8192, 4], ""l1d"": [2048, 4], ""l1i"": [16384, 4], ""l2"": [32768, 8]}, ""network"": ""2dmesh_config""}",True,143879250,632.5,/home/potato/openpiton-eval-b
+2026-10-25 21:35:55,6893eb3,"{""caches"": {""l15"": [8192, 4], ""l1d"": [4096, 1], ""l1i"": [16384, 4], ""l2"": [32768, 8]}, ""network"": ""2dmesh_config""}",True,143208250,636.3,/home/potato/openpiton-eval
+2026-10-25 21:46:46,6893eb3,"{""caches"": {""l15"": [8192, 4], ""l1d"": [4096, 1], ""l1i"": [16384, 4], ""l2"": [65536, 4]}, ""network"": ""2dmesh_config""}",True,143192250,644.3,/home/potato/openpiton-eval-b
+2026-10-25 21:46:46,6893eb3,"{""caches"": {""l15"": [8192, 4], ""l1d"": [4096, 1], ""l1i"": [16384, 4], ""l2"": [65536, 8]}, ""network"": ""2dmesh_config""}",True,143208250,645.9,/home/potato/openpiton-eval
+2026-10-25 21:58:11,6893eb3,"{""caches"": {""l15"": [8192, 4], ""l1d"": [4096, 2], ""l1i"": [16384, 4], ""l2"": [32768, 8]}, ""network"": ""2dmesh_config""}",True,137498250,676.8,/home/potato/openpiton-eval-b
+2026-10-25 21:58:12,6893eb3,"{""caches"": {""l15"": [8192, 4], ""l1d"": [4096, 2], ""l1i"": [16384, 4], ""l2"": [65536, 8]}, ""network"": ""2dmesh_config""}",True,137498250,677.5,/home/potato/openpiton-eval
+2026-10-25 22:08:34,6893eb3,"{""caches"": {""l15"": [8192, 4], ""l1d"": [16384, 2], ""l1i"": [16384, 4], ""l2"": [32768, 4]}, ""network"": ""2dmesh_config""}",True,103062750,599.1,/home/potato/openpiton-eval-b
+2026-10-25 22:08:34,6893eb3,"{""caches"": {""l15"": [16384, 4], ""l1d"": [4096, 1], ""l1i"": [16384, 4], ""l2"": [32768, 8]}, ""network"": ""2dmesh_config""}",True,116763250,616.3,/home/potato/openpiton-eval

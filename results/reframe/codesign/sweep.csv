@@ -1,0 +1,217 @@
+design,l1d_size,l1d_assoc,l15_size,l15_assoc,l2_size,l2_assoc,area_um2,area_source,feasible_by_rules,reason,sim_time,source,runs_seen
+"l15=4096,4 l1d=2048,1 l1i=16384,4 l2=32768,4 network=2dmesh_config",2048,1,4096,4,32768,4,2000384.0,analytical,True,,149860250,prior runs,1
+"l15=4096,4 l1d=2048,1 l1i=16384,4 l2=32768,8 network=2dmesh_config",2048,1,4096,4,32768,8,2002432.0,analytical,True,,149860250,sweep,1
+"l15=4096,4 l1d=2048,1 l1i=16384,4 l2=65536,4 network=2dmesh_config",2048,1,4096,4,65536,4,3104256.0,analytical,True,,149844250,prior runs,2
+"l15=4096,4 l1d=2048,1 l1i=16384,4 l2=65536,8 network=2dmesh_config",2048,1,4096,4,65536,8,3108352.0,analytical,True,,149860250,prior runs,1
+"l15=4096,4 l1d=2048,1 l1i=16384,4 l2=131072,4 network=2dmesh_config",2048,1,4096,4,131072,4,5307904.0,analytical,False,over the area budget,,,0
+"l15=4096,4 l1d=2048,1 l1i=16384,4 l2=131072,8 network=2dmesh_config",2048,1,4096,4,131072,8,5316096.0,analytical,False,over the area budget,,,0
+"l15=4096,4 l1d=2048,2 l1i=16384,4 l2=32768,4 network=2dmesh_config",2048,2,4096,4,32768,4,2000896.0,analytical,True,,146599750,prior runs,1
+"l15=4096,4 l1d=2048,2 l1i=16384,4 l2=32768,8 network=2dmesh_config",2048,2,4096,4,32768,8,2002944.0,analytical,True,,146598250,prior runs,1
+"l15=4096,4 l1d=2048,2 l1i=16384,4 l2=65536,4 network=2dmesh_config",2048,2,4096,4,65536,4,3104768.0,analytical,True,,146583750,sweep,1
+"l15=4096,4 l1d=2048,2 l1i=16384,4 l2=65536,8 network=2dmesh_config",2048,2,4096,4,65536,8,3108864.0,analytical,True,,146598250,sweep,1
+"l15=4096,4 l1d=2048,2 l1i=16384,4 l2=131072,4 network=2dmesh_config",2048,2,4096,4,131072,4,5308416.0,analytical,False,over the area budget,,,0
+"l15=4096,4 l1d=2048,2 l1i=16384,4 l2=131072,8 network=2dmesh_config",2048,2,4096,4,131072,8,5316608.0,analytical,False,over the area budget,,,0
+"l15=4096,4 l1d=2048,4 l1i=16384,4 l2=32768,4 network=2dmesh_config",2048,4,4096,4,32768,4,2001408.0,analytical,True,,147443250,prior runs,2
+"l15=4096,4 l1d=2048,4 l1i=16384,4 l2=32768,8 network=2dmesh_config",2048,4,4096,4,32768,8,2003456.0,analytical,True,,147443250,prior runs,3
+"l15=4096,4 l1d=2048,4 l1i=16384,4 l2=65536,4 network=2dmesh_config",2048,4,4096,4,65536,4,3105280.0,analytical,True,,147427250,prior runs,1
+"l15=4096,4 l1d=2048,4 l1i=16384,4 l2=65536,8 network=2dmesh_config",2048,4,4096,4,65536,8,3109376.0,analytical,True,,147443250,prior runs,2
+"l15=4096,4 l1d=2048,4 l1i=16384,4 l2=131072,4 network=2dmesh_config",2048,4,4096,4,131072,4,5308928.0,analytical,False,over the area budget,,,0
+"l15=4096,4 l1d=2048,4 l1i=16384,4 l2=131072,8 network=2dmesh_config",2048,4,4096,4,131072,8,5317120.0,analytical,False,over the area budget,,,0
+"l15=4096,4 l1d=4096,1 l1i=16384,4 l2=32768,4 network=2dmesh_config",4096,1,4096,4,32768,4,2080768.0,analytical,True,,145416750,sweep,1
+"l15=4096,4 l1d=4096,1 l1i=16384,4 l2=32768,8 network=2dmesh_config",4096,1,4096,4,32768,8,2082816.0,analytical,True,,145413750,prior runs,2
+"l15=4096,4 l1d=4096,1 l1i=16384,4 l2=65536,4 network=2dmesh_config",4096,1,4096,4,65536,4,3184640.0,analytical,True,,145400750,prior runs,1
+"l15=4096,4 l1d=4096,1 l1i=16384,4 l2=65536,8 network=2dmesh_config",4096,1,4096,4,65536,8,3188736.0,analytical,True,,145413750,sweep,1
+"l15=4096,4 l1d=4096,1 l1i=16384,4 l2=131072,4 network=2dmesh_config",4096,1,4096,4,131072,4,5388288.0,analytical,False,over the area budget,,,0
+"l15=4096,4 l1d=4096,1 l1i=16384,4 l2=131072,8 network=2dmesh_config",4096,1,4096,4,131072,8,5396480.0,analytical,False,over the area budget,,,0
+"l15=4096,4 l1d=4096,2 l1i=16384,4 l2=32768,4 network=2dmesh_config",4096,2,4096,4,32768,4,2081792.0,analytical,True,,138370750,sweep,1
+"l15=4096,4 l1d=4096,2 l1i=16384,4 l2=32768,8 network=2dmesh_config",4096,2,4096,4,32768,8,2083840.0,analytical,True,,138370750,sweep,1
+"l15=4096,4 l1d=4096,2 l1i=16384,4 l2=65536,4 network=2dmesh_config",4096,2,4096,4,65536,4,3185664.0,analytical,True,,138355750,sweep,1
+"l15=4096,4 l1d=4096,2 l1i=16384,4 l2=65536,8 network=2dmesh_config",4096,2,4096,4,65536,8,3189760.0,analytical,True,,138370750,prior runs,1
+"l15=4096,4 l1d=4096,2 l1i=16384,4 l2=131072,4 network=2dmesh_config",4096,2,4096,4,131072,4,5389312.0,analytical,False,over the area budget,,,0
+"l15=4096,4 l1d=4096,2 l1i=16384,4 l2=131072,8 network=2dmesh_config",4096,2,4096,4,131072,8,5397504.0,analytical,False,over the area budget,,,0
+"l15=4096,4 l1d=4096,4 l1i=16384,4 l2=32768,4 network=2dmesh_config",4096,4,4096,4,32768,4,2082816.0,analytical,True,,138806750,prior runs,2
+"l15=4096,4 l1d=4096,4 l1i=16384,4 l2=32768,8 network=2dmesh_config",4096,4,4096,4,32768,8,2084864.0,analytical,True,,138806750,sweep,1
+"l15=4096,4 l1d=4096,4 l1i=16384,4 l2=65536,4 network=2dmesh_config",4096,4,4096,4,65536,4,3186688.0,analytical,True,,138790750,prior runs,1
+"l15=4096,4 l1d=4096,4 l1i=16384,4 l2=65536,8 network=2dmesh_config",4096,4,4096,4,65536,8,3190784.0,analytical,True,,138806750,prior runs,1
+"l15=4096,4 l1d=4096,4 l1i=16384,4 l2=131072,4 network=2dmesh_config",4096,4,4096,4,131072,4,5390336.0,analytical,False,over the area budget,,,0
+"l15=4096,4 l1d=4096,4 l1i=16384,4 l2=131072,8 network=2dmesh_config",4096,4,4096,4,131072,8,5398528.0,analytical,False,over the area budget,,,0
+"l15=4096,4 l1d=8192,1 l1i=16384,4 l2=32768,4 network=2dmesh_config",8192,1,4096,4,32768,4,2240512.0,analytical,True,,130838250,prior runs,1
+"l15=4096,4 l1d=8192,1 l1i=16384,4 l2=32768,8 network=2dmesh_config",8192,1,4096,4,32768,8,2242560.0,analytical,True,,130838250,prior runs,3
+"l15=4096,4 l1d=8192,1 l1i=16384,4 l2=65536,4 network=2dmesh_config",8192,1,4096,4,65536,4,3344384.0,analytical,True,,130822250,prior runs,2
+"l15=4096,4 l1d=8192,1 l1i=16384,4 l2=65536,8 network=2dmesh_config",8192,1,4096,4,65536,8,3348480.0,analytical,True,,130838250,prior runs,1
+"l15=4096,4 l1d=8192,1 l1i=16384,4 l2=131072,4 network=2dmesh_config",8192,1,4096,4,131072,4,5548032.0,analytical,False,over the area budget,,,0
+"l15=4096,4 l1d=8192,1 l1i=16384,4 l2=131072,8 network=2dmesh_config",8192,1,4096,4,131072,8,5556224.0,analytical,False,over the area budget,,,0
+"l15=4096,4 l1d=8192,2 l1i=16384,4 l2=32768,4 network=2dmesh_config",8192,2,4096,4,32768,4,2242560.0,analytical,True,,134650750,prior runs,1
+"l15=4096,4 l1d=8192,2 l1i=16384,4 l2=32768,8 network=2dmesh_config",8192,2,4096,4,32768,8,2244608.0,analytical,True,,134650250,prior runs,1
+"l15=4096,4 l1d=8192,2 l1i=16384,4 l2=65536,4 network=2dmesh_config",8192,2,4096,4,65536,4,3346432.0,analytical,True,,134634750,sweep,1
+"l15=4096,4 l1d=8192,2 l1i=16384,4 l2=65536,8 network=2dmesh_config",8192,2,4096,4,65536,8,3350528.0,analytical,True,,134650250,prior runs,2
+"l15=4096,4 l1d=8192,2 l1i=16384,4 l2=131072,4 network=2dmesh_config",8192,2,4096,4,131072,4,5550080.0,analytical,False,over the area budget,,,0
+"l15=4096,4 l1d=8192,2 l1i=16384,4 l2=131072,8 network=2dmesh_config",8192,2,4096,4,131072,8,5558272.0,analytical,False,over the area budget,,,0
+"l15=4096,4 l1d=8192,4 l1i=16384,4 l2=32768,4 network=2dmesh_config",8192,4,4096,4,32768,4,2244608.0,analytical,True,,135025750,prior runs,1
+"l15=4096,4 l1d=8192,4 l1i=16384,4 l2=32768,8 network=2dmesh_config",8192,4,4096,4,32768,8,2246656.0,analytical,True,,135025750,prior runs,2
+"l15=4096,4 l1d=8192,4 l1i=16384,4 l2=65536,4 network=2dmesh_config",8192,4,4096,4,65536,4,3348480.0,analytical,True,,135009750,prior runs,6
+"l15=4096,4 l1d=8192,4 l1i=16384,4 l2=65536,8 network=2dmesh_config",8192,4,4096,4,65536,8,3352576.0,analytical,True,,135025750,prior runs,8
+"l15=4096,4 l1d=8192,4 l1i=16384,4 l2=131072,4 network=2dmesh_config",8192,4,4096,4,131072,4,5552128.0,analytical,False,over the area budget,,,0
+"l15=4096,4 l1d=8192,4 l1i=16384,4 l2=131072,8 network=2dmesh_config",8192,4,4096,4,131072,8,5560320.0,analytical,False,over the area budget,,,0
+"l15=4096,4 l1d=16384,1 l1i=16384,4 l2=32768,4 network=2dmesh_config",16384,1,4096,4,32768,4,2557952.0,analytical,True,,101295250,prior runs,1
+"l15=4096,4 l1d=16384,1 l1i=16384,4 l2=32768,8 network=2dmesh_config",16384,1,4096,4,32768,8,2560000.0,analytical,True,,101295250,prior runs,2
+"l15=4096,4 l1d=16384,1 l1i=16384,4 l2=65536,4 network=2dmesh_config",16384,1,4096,4,65536,4,3661824.0,analytical,False,over the area budget,,,0
+"l15=4096,4 l1d=16384,1 l1i=16384,4 l2=65536,8 network=2dmesh_config",16384,1,4096,4,65536,8,3665920.0,analytical,False,over the area budget,,,0
+"l15=4096,4 l1d=16384,1 l1i=16384,4 l2=131072,4 network=2dmesh_config",16384,1,4096,4,131072,4,5865472.0,analytical,False,over the area budget,,,0
+"l15=4096,4 l1d=16384,1 l1i=16384,4 l2=131072,8 network=2dmesh_config",16384,1,4096,4,131072,8,5873664.0,analytical,False,over the area budget,,,0
+"l15=4096,4 l1d=16384,2 l1i=16384,4 l2=32768,4 network=2dmesh_config",16384,2,4096,4,32768,4,2562048.0,analytical,True,,105887250,prior runs,2
+"l15=4096,4 l1d=16384,2 l1i=16384,4 l2=32768,8 network=2dmesh_config",16384,2,4096,4,32768,8,2564096.0,analytical,True,,105775250,sweep,1
+"l15=4096,4 l1d=16384,2 l1i=16384,4 l2=65536,4 network=2dmesh_config",16384,2,4096,4,65536,4,3665920.0,analytical,False,over the area budget,,,0
+"l15=4096,4 l1d=16384,2 l1i=16384,4 l2=65536,8 network=2dmesh_config",16384,2,4096,4,65536,8,3670016.0,analytical,False,over the area budget,,,0
+"l15=4096,4 l1d=16384,2 l1i=16384,4 l2=131072,4 network=2dmesh_config",16384,2,4096,4,131072,4,5869568.0,analytical,False,over the area budget,,,0
+"l15=4096,4 l1d=16384,2 l1i=16384,4 l2=131072,8 network=2dmesh_config",16384,2,4096,4,131072,8,5877760.0,analytical,False,over the area budget,,,0
+"l15=4096,4 l1d=16384,4 l1i=16384,4 l2=32768,4 network=2dmesh_config",16384,4,4096,4,32768,4,2566144.0,analytical,True,,125847750,prior runs,7
+"l15=4096,4 l1d=16384,4 l1i=16384,4 l2=32768,8 network=2dmesh_config",16384,4,4096,4,32768,8,2568192.0,analytical,True,,125847750,prior runs,11
+"l15=4096,4 l1d=16384,4 l1i=16384,4 l2=65536,4 network=2dmesh_config",16384,4,4096,4,65536,4,3670016.0,analytical,False,over the area budget,,,0
+"l15=4096,4 l1d=16384,4 l1i=16384,4 l2=65536,8 network=2dmesh_config",16384,4,4096,4,65536,8,3674112.0,analytical,False,over the area budget,,,0
+"l15=4096,4 l1d=16384,4 l1i=16384,4 l2=131072,4 network=2dmesh_config",16384,4,4096,4,131072,4,5873664.0,analytical,False,over the area budget,,,0
+"l15=4096,4 l1d=16384,4 l1i=16384,4 l2=131072,8 network=2dmesh_config",16384,4,4096,4,131072,8,5881856.0,analytical,False,over the area budget,,,0
+"l15=8192,4 l1d=2048,1 l1i=16384,4 l2=32768,4 network=2dmesh_config",2048,1,8192,4,32768,4,2162176.0,analytical,True,,147140750,sweep,1
+"l15=8192,4 l1d=2048,1 l1i=16384,4 l2=32768,8 network=2dmesh_config",2048,1,8192,4,32768,8,2164224.0,analytical,True,,147140750,prior runs,2
+"l15=8192,4 l1d=2048,1 l1i=16384,4 l2=65536,4 network=2dmesh_config",2048,1,8192,4,65536,4,3266048.0,analytical,True,,147124750,prior runs,1
+"l15=8192,4 l1d=2048,1 l1i=16384,4 l2=65536,8 network=2dmesh_config",2048,1,8192,4,65536,8,3270144.0,analytical,True,,147140750,prior runs,1
+"l15=8192,4 l1d=2048,1 l1i=16384,4 l2=131072,4 network=2dmesh_config",2048,1,8192,4,131072,4,5469696.0,analytical,False,over the area budget,,,0
+"l15=8192,4 l1d=2048,1 l1i=16384,4 l2=131072,8 network=2dmesh_config",2048,1,8192,4,131072,8,5477888.0,analytical,False,over the area budget,,,0
+"l15=8192,4 l1d=2048,2 l1i=16384,4 l2=32768,4 network=2dmesh_config",2048,2,8192,4,32768,4,2162688.0,analytical,True,,143585750,prior runs,1
+"l15=8192,4 l1d=2048,2 l1i=16384,4 l2=32768,8 network=2dmesh_config",2048,2,8192,4,32768,8,2164736.0,analytical,True,,143584250,sweep,1
+"l15=8192,4 l1d=2048,2 l1i=16384,4 l2=65536,4 network=2dmesh_config",2048,2,8192,4,65536,4,3266560.0,analytical,True,,143569750,sweep,1
+"l15=8192,4 l1d=2048,2 l1i=16384,4 l2=65536,8 network=2dmesh_config",2048,2,8192,4,65536,8,3270656.0,analytical,True,,143584250,sweep,1
+"l15=8192,4 l1d=2048,2 l1i=16384,4 l2=131072,4 network=2dmesh_config",2048,2,8192,4,131072,4,5470208.0,analytical,False,over the area budget,,,0
+"l15=8192,4 l1d=2048,2 l1i=16384,4 l2=131072,8 network=2dmesh_config",2048,2,8192,4,131072,8,5478400.0,analytical,False,over the area budget,,,0
+"l15=8192,4 l1d=2048,4 l1i=16384,4 l2=32768,4 network=2dmesh_config",2048,4,8192,4,32768,4,2163200.0,analytical,True,,143879250,sweep,1
+"l15=8192,4 l1d=2048,4 l1i=16384,4 l2=32768,8 network=2dmesh_config",2048,4,8192,4,32768,8,2165248.0,analytical,True,,143879250,sweep,1
+"l15=8192,4 l1d=2048,4 l1i=16384,4 l2=65536,4 network=2dmesh_config",2048,4,8192,4,65536,4,3267072.0,analytical,True,,143863250,prior runs,2
+"l15=8192,4 l1d=2048,4 l1i=16384,4 l2=65536,8 network=2dmesh_config",2048,4,8192,4,65536,8,3271168.0,analytical,True,,143879250,prior runs,1
+"l15=8192,4 l1d=2048,4 l1i=16384,4 l2=131072,4 network=2dmesh_config",2048,4,8192,4,131072,4,5470720.0,analytical,False,over the area budget,,,0
+"l15=8192,4 l1d=2048,4 l1i=16384,4 l2=131072,8 network=2dmesh_config",2048,4,8192,4,131072,8,5478912.0,analytical,False,over the area budget,,,0
+"l15=8192,4 l1d=4096,1 l1i=16384,4 l2=32768,4 network=2dmesh_config",4096,1,8192,4,32768,4,2242560.0,analytical,True,,143208250,prior runs,1
+"l15=8192,4 l1d=4096,1 l1i=16384,4 l2=32768,8 network=2dmesh_config",4096,1,8192,4,32768,8,2244608.0,analytical,True,,143208250,sweep,1
+"l15=8192,4 l1d=4096,1 l1i=16384,4 l2=65536,4 network=2dmesh_config",4096,1,8192,4,65536,4,3346432.0,analytical,True,,143192250,sweep,1
+"l15=8192,4 l1d=4096,1 l1i=16384,4 l2=65536,8 network=2dmesh_config",4096,1,8192,4,65536,8,3350528.0,analytical,True,,143208250,sweep,1
+"l15=8192,4 l1d=4096,1 l1i=16384,4 l2=131072,4 network=2dmesh_config",4096,1,8192,4,131072,4,5550080.0,analytical,False,over the area budget,,,0
+"l15=8192,4 l1d=4096,1 l1i=16384,4 l2=131072,8 network=2dmesh_config",4096,1,8192,4,131072,8,5558272.0,analytical,False,over the area budget,,,0
+"l15=8192,4 l1d=4096,2 l1i=16384,4 l2=32768,4 network=2dmesh_config",4096,2,8192,4,32768,4,2243584.0,analytical,True,,137498250,prior runs,1
+"l15=8192,4 l1d=4096,2 l1i=16384,4 l2=32768,8 network=2dmesh_config",4096,2,8192,4,32768,8,2245632.0,analytical,True,,137498250,sweep,1
+"l15=8192,4 l1d=4096,2 l1i=16384,4 l2=65536,4 network=2dmesh_config",4096,2,8192,4,65536,4,3347456.0,analytical,True,,137482250,prior runs,1
+"l15=8192,4 l1d=4096,2 l1i=16384,4 l2=65536,8 network=2dmesh_config",4096,2,8192,4,65536,8,3351552.0,analytical,True,,137498250,sweep,1
+"l15=8192,4 l1d=4096,2 l1i=16384,4 l2=131072,4 network=2dmesh_config",4096,2,8192,4,131072,4,5551104.0,analytical,False,over the area budget,,,0
+"l15=8192,4 l1d=4096,2 l1i=16384,4 l2=131072,8 network=2dmesh_config",4096,2,8192,4,131072,8,5559296.0,analytical,False,over the area budget,,,0
+"l15=8192,4 l1d=4096,4 l1i=16384,4 l2=32768,4 network=2dmesh_config",4096,4,8192,4,32768,4,2244608.0,analytical,True,,137995250,prior runs,2
+"l15=8192,4 l1d=4096,4 l1i=16384,4 l2=32768,8 network=2dmesh_config",4096,4,8192,4,32768,8,2246656.0,analytical,True,,137995250,prior runs,1
+"l15=8192,4 l1d=4096,4 l1i=16384,4 l2=65536,4 network=2dmesh_config",4096,4,8192,4,65536,4,3348480.0,analytical,True,,137979250,prior runs,3
+"l15=8192,4 l1d=4096,4 l1i=16384,4 l2=65536,8 network=2dmesh_config",4096,4,8192,4,65536,8,3352576.0,analytical,True,,137995250,prior runs,3
+"l15=8192,4 l1d=4096,4 l1i=16384,4 l2=131072,4 network=2dmesh_config",4096,4,8192,4,131072,4,5552128.0,analytical,False,over the area budget,,,0
+"l15=8192,4 l1d=4096,4 l1i=16384,4 l2=131072,8 network=2dmesh_config",4096,4,8192,4,131072,8,5560320.0,analytical,False,over the area budget,,,0
+"l15=8192,4 l1d=8192,1 l1i=16384,4 l2=32768,4 network=2dmesh_config",8192,1,8192,4,32768,4,2402304.0,analytical,True,,120594750,prior runs,2
+"l15=8192,4 l1d=8192,1 l1i=16384,4 l2=32768,8 network=2dmesh_config",8192,1,8192,4,32768,8,2404352.0,analytical,True,,120594750,prior runs,2
+"l15=8192,4 l1d=8192,1 l1i=16384,4 l2=65536,4 network=2dmesh_config",8192,1,8192,4,65536,4,3506176.0,analytical,True,,120578750,prior runs,1
+"l15=8192,4 l1d=8192,1 l1i=16384,4 l2=65536,8 network=2dmesh_config",8192,1,8192,4,65536,8,3510272.0,analytical,True,,120594750,prior runs,9
+"l15=8192,4 l1d=8192,1 l1i=16384,4 l2=131072,4 network=2dmesh_config",8192,1,8192,4,131072,4,5709824.0,analytical,False,over the area budget,,,0
+"l15=8192,4 l1d=8192,1 l1i=16384,4 l2=131072,8 network=2dmesh_config",8192,1,8192,4,131072,8,5718016.0,analytical,False,over the area budget,,,0
+"l15=8192,4 l1d=8192,2 l1i=16384,4 l2=32768,4 network=2dmesh_config",8192,2,8192,4,32768,4,2404352.0,analytical,True,,134632250,prior runs,1
+"l15=8192,4 l1d=8192,2 l1i=16384,4 l2=32768,8 network=2dmesh_config",8192,2,8192,4,32768,8,2406400.0,analytical,True,,134630250,prior runs,1
+"l15=8192,4 l1d=8192,2 l1i=16384,4 l2=65536,4 network=2dmesh_config",8192,2,8192,4,65536,4,3508224.0,analytical,True,,134616250,prior runs,6
+"l15=8192,4 l1d=8192,2 l1i=16384,4 l2=65536,8 network=2dmesh_config",8192,2,8192,4,65536,8,3512320.0,analytical,False,over the area budget,,,0
+"l15=8192,4 l1d=8192,2 l1i=16384,4 l2=131072,4 network=2dmesh_config",8192,2,8192,4,131072,4,5711872.0,analytical,False,over the area budget,,,0
+"l15=8192,4 l1d=8192,2 l1i=16384,4 l2=131072,8 network=2dmesh_config",8192,2,8192,4,131072,8,5720064.0,analytical,False,over the area budget,,,0
+"l15=8192,4 l1d=8192,4 l1i=16384,4 l2=32768,4 network=2dmesh_config",8192,4,8192,4,32768,4,2406400.0,analytical,True,,136672750,prior runs,2
+"l15=8192,4 l1d=8192,4 l1i=16384,4 l2=32768,8 network=2dmesh_config",8192,4,8192,4,32768,8,2408448.0,analytical,True,,136672750,prior runs,1
+"l15=8192,4 l1d=8192,4 l1i=16384,4 l2=65536,4 network=2dmesh_config",8192,4,8192,4,65536,4,3510272.0,analytical,True,,136656750,prior runs,9
+"l15=8192,4 l1d=8192,4 l1i=16384,4 l2=65536,8 network=2dmesh_config",8192,4,8192,4,65536,8,3514368.0,analytical,False,over the area budget,,,0
+"l15=8192,4 l1d=8192,4 l1i=16384,4 l2=131072,4 network=2dmesh_config",8192,4,8192,4,131072,4,5713920.0,analytical,False,over the area budget,,,0
+"l15=8192,4 l1d=8192,4 l1i=16384,4 l2=131072,8 network=2dmesh_config",8192,4,8192,4,131072,8,5722112.0,analytical,False,over the area budget,,,0
+"l15=8192,4 l1d=16384,1 l1i=16384,4 l2=32768,4 network=2dmesh_config",16384,1,8192,4,32768,4,2719744.0,analytical,True,,101301750,prior runs,2
+"l15=8192,4 l1d=16384,1 l1i=16384,4 l2=32768,8 network=2dmesh_config",16384,1,8192,4,32768,8,2721792.0,analytical,True,,101301750,prior runs,1
+"l15=8192,4 l1d=16384,1 l1i=16384,4 l2=65536,4 network=2dmesh_config",16384,1,8192,4,65536,4,3823616.0,analytical,False,over the area budget,,,0
+"l15=8192,4 l1d=16384,1 l1i=16384,4 l2=65536,8 network=2dmesh_config",16384,1,8192,4,65536,8,3827712.0,analytical,False,over the area budget,,,0
+"l15=8192,4 l1d=16384,1 l1i=16384,4 l2=131072,4 network=2dmesh_config",16384,1,8192,4,131072,4,6027264.0,analytical,False,over the area budget,,,0
+"l15=8192,4 l1d=16384,1 l1i=16384,4 l2=131072,8 network=2dmesh_config",16384,1,8192,4,131072,8,6035456.0,analytical,False,over the area budget,,,0
+"l15=8192,4 l1d=16384,2 l1i=16384,4 l2=32768,4 network=2dmesh_config",16384,2,8192,4,32768,4,2723840.0,analytical,True,,103062750,sweep,1
+"l15=8192,4 l1d=16384,2 l1i=16384,4 l2=32768,8 network=2dmesh_config",16384,2,8192,4,32768,8,2725888.0,analytical,True,,103050250,prior runs,4
+"l15=8192,4 l1d=16384,2 l1i=16384,4 l2=65536,4 network=2dmesh_config",16384,2,8192,4,65536,4,3827712.0,analytical,False,over the area budget,,,0
+"l15=8192,4 l1d=16384,2 l1i=16384,4 l2=65536,8 network=2dmesh_config",16384,2,8192,4,65536,8,3831808.0,analytical,False,over the area budget,,,0
+"l15=8192,4 l1d=16384,2 l1i=16384,4 l2=131072,4 network=2dmesh_config",16384,2,8192,4,131072,4,6031360.0,analytical,False,over the area budget,,,0
+"l15=8192,4 l1d=16384,2 l1i=16384,4 l2=131072,8 network=2dmesh_config",16384,2,8192,4,131072,8,6039552.0,analytical,False,over the area budget,,,0
+"l15=8192,4 l1d=16384,4 l1i=16384,4 l2=32768,4 network=2dmesh_config",16384,4,8192,4,32768,4,2727936.0,analytical,True,,125207750,prior runs,9
+"l15=8192,4 l1d=16384,4 l1i=16384,4 l2=32768,8 network=2dmesh_config",16384,4,8192,4,32768,8,2729984.0,analytical,True,,125207750,prior runs,10
+"l15=8192,4 l1d=16384,4 l1i=16384,4 l2=65536,4 network=2dmesh_config",16384,4,8192,4,65536,4,3831808.0,analytical,False,over the area budget,,,0
+"l15=8192,4 l1d=16384,4 l1i=16384,4 l2=65536,8 network=2dmesh_config",16384,4,8192,4,65536,8,3835904.0,analytical,False,over the area budget,,,0
+"l15=8192,4 l1d=16384,4 l1i=16384,4 l2=131072,4 network=2dmesh_config",16384,4,8192,4,131072,4,6035456.0,analytical,False,over the area budget,,,0
+"l15=8192,4 l1d=16384,4 l1i=16384,4 l2=131072,8 network=2dmesh_config",16384,4,8192,4,131072,8,6043648.0,analytical,False,over the area budget,,,0
+"l15=16384,4 l1d=2048,1 l1i=16384,4 l2=32768,4 network=2dmesh_config",2048,1,16384,4,32768,4,2483712.0,analytical,True,,120195250,prior runs,2
+"l15=16384,4 l1d=2048,1 l1i=16384,4 l2=32768,8 network=2dmesh_config",2048,1,16384,4,32768,8,2485760.0,analytical,True,,120195250,prior runs,3
+"l15=16384,4 l1d=2048,1 l1i=16384,4 l2=65536,4 network=2dmesh_config",2048,1,16384,4,65536,4,3587584.0,analytical,False,over the area budget,,,0
+"l15=16384,4 l1d=2048,1 l1i=16384,4 l2=65536,8 network=2dmesh_config",2048,1,16384,4,65536,8,3591680.0,analytical,False,over the area budget,,,0
+"l15=16384,4 l1d=2048,1 l1i=16384,4 l2=131072,4 network=2dmesh_config",2048,1,16384,4,131072,4,5791232.0,analytical,False,over the area budget,,,0
+"l15=16384,4 l1d=2048,1 l1i=16384,4 l2=131072,8 network=2dmesh_config",2048,1,16384,4,131072,8,5799424.0,analytical,False,over the area budget,,,0
+"l15=16384,4 l1d=2048,2 l1i=16384,4 l2=32768,4 network=2dmesh_config",2048,2,16384,4,32768,4,2484224.0,analytical,True,,115973750,prior runs,2
+"l15=16384,4 l1d=2048,2 l1i=16384,4 l2=32768,8 network=2dmesh_config",2048,2,16384,4,32768,8,2486272.0,analytical,True,,115973750,prior runs,4
+"l15=16384,4 l1d=2048,2 l1i=16384,4 l2=65536,4 network=2dmesh_config",2048,2,16384,4,65536,4,3588096.0,analytical,False,over the area budget,,,0
+"l15=16384,4 l1d=2048,2 l1i=16384,4 l2=65536,8 network=2dmesh_config",2048,2,16384,4,65536,8,3592192.0,analytical,False,over the area budget,,,0
+"l15=16384,4 l1d=2048,2 l1i=16384,4 l2=131072,4 network=2dmesh_config",2048,2,16384,4,131072,4,5791744.0,analytical,False,over the area budget,,,0
+"l15=16384,4 l1d=2048,2 l1i=16384,4 l2=131072,8 network=2dmesh_config",2048,2,16384,4,131072,8,5799936.0,analytical,False,over the area budget,,,0
+"l15=16384,4 l1d=2048,4 l1i=16384,4 l2=32768,4 network=2dmesh_config",2048,4,16384,4,32768,4,2484736.0,analytical,True,,116649750,prior runs,1
+"l15=16384,4 l1d=2048,4 l1i=16384,4 l2=32768,8 network=2dmesh_config",2048,4,16384,4,32768,8,2486784.0,analytical,True,,116649750,prior runs,7
+"l15=16384,4 l1d=2048,4 l1i=16384,4 l2=65536,4 network=2dmesh_config",2048,4,16384,4,65536,4,3588608.0,analytical,False,over the area budget,,,0
+"l15=16384,4 l1d=2048,4 l1i=16384,4 l2=65536,8 network=2dmesh_config",2048,4,16384,4,65536,8,3592704.0,analytical,False,over the area budget,,,0
+"l15=16384,4 l1d=2048,4 l1i=16384,4 l2=131072,4 network=2dmesh_config",2048,4,16384,4,131072,4,5792256.0,analytical,False,over the area budget,,,0
+"l15=16384,4 l1d=2048,4 l1i=16384,4 l2=131072,8 network=2dmesh_config",2048,4,16384,4,131072,8,5800448.0,analytical,False,over the area budget,,,0
+"l15=16384,4 l1d=4096,1 l1i=16384,4 l2=32768,4 network=2dmesh_config",4096,1,16384,4,32768,4,2564096.0,analytical,True,,116763250,prior runs,3
+"l15=16384,4 l1d=4096,1 l1i=16384,4 l2=32768,8 network=2dmesh_config",4096,1,16384,4,32768,8,2566144.0,analytical,True,,116763250,sweep,1
+"l15=16384,4 l1d=4096,1 l1i=16384,4 l2=65536,4 network=2dmesh_config",4096,1,16384,4,65536,4,3667968.0,analytical,False,over the area budget,,,0
+"l15=16384,4 l1d=4096,1 l1i=16384,4 l2=65536,8 network=2dmesh_config",4096,1,16384,4,65536,8,3672064.0,analytical,False,over the area budget,,,0
+"l15=16384,4 l1d=4096,1 l1i=16384,4 l2=131072,4 network=2dmesh_config",4096,1,16384,4,131072,4,5871616.0,analytical,False,over the area budget,,,0
+"l15=16384,4 l1d=4096,1 l1i=16384,4 l2=131072,8 network=2dmesh_config",4096,1,16384,4,131072,8,5879808.0,analytical,False,over the area budget,,,0
+"l15=16384,4 l1d=4096,2 l1i=16384,4 l2=32768,4 network=2dmesh_config",4096,2,16384,4,32768,4,2565120.0,analytical,True,,108107250,prior runs,2
+"l15=16384,4 l1d=4096,2 l1i=16384,4 l2=32768,8 network=2dmesh_config",4096,2,16384,4,32768,8,2567168.0,analytical,True,,108107250,prior runs,4
+"l15=16384,4 l1d=4096,2 l1i=16384,4 l2=65536,4 network=2dmesh_config",4096,2,16384,4,65536,4,3668992.0,analytical,False,over the area budget,,,0
+"l15=16384,4 l1d=4096,2 l1i=16384,4 l2=65536,8 network=2dmesh_config",4096,2,16384,4,65536,8,3673088.0,analytical,False,over the area budget,,,0
+"l15=16384,4 l1d=4096,2 l1i=16384,4 l2=131072,4 network=2dmesh_config",4096,2,16384,4,131072,4,5872640.0,analytical,False,over the area budget,,,0
+"l15=16384,4 l1d=4096,2 l1i=16384,4 l2=131072,8 network=2dmesh_config",4096,2,16384,4,131072,8,5880832.0,analytical,False,over the area budget,,,0
+"l15=16384,4 l1d=4096,4 l1i=16384,4 l2=32768,4 network=2dmesh_config",4096,4,16384,4,32768,4,2566144.0,analytical,True,,109219250,prior runs,3
+"l15=16384,4 l1d=4096,4 l1i=16384,4 l2=32768,8 network=2dmesh_config",4096,4,16384,4,32768,8,2568192.0,analytical,True,,109219250,prior runs,6
+"l15=16384,4 l1d=4096,4 l1i=16384,4 l2=65536,4 network=2dmesh_config",4096,4,16384,4,65536,4,3670016.0,analytical,False,over the area budget,,,0
+"l15=16384,4 l1d=4096,4 l1i=16384,4 l2=65536,8 network=2dmesh_config",4096,4,16384,4,65536,8,3674112.0,analytical,False,over the area budget,,,0
+"l15=16384,4 l1d=4096,4 l1i=16384,4 l2=131072,4 network=2dmesh_config",4096,4,16384,4,131072,4,5873664.0,analytical,False,over the area budget,,,0
+"l15=16384,4 l1d=4096,4 l1i=16384,4 l2=131072,8 network=2dmesh_config",4096,4,16384,4,131072,8,5881856.0,analytical,False,over the area budget,,,0
+"l15=16384,4 l1d=8192,1 l1i=16384,4 l2=32768,4 network=2dmesh_config",8192,1,16384,4,32768,4,2723840.0,analytical,True,,111070250,prior runs,4
+"l15=16384,4 l1d=8192,1 l1i=16384,4 l2=32768,8 network=2dmesh_config",8192,1,16384,4,32768,8,2725888.0,analytical,True,,111070250,prior runs,6
+"l15=16384,4 l1d=8192,1 l1i=16384,4 l2=65536,4 network=2dmesh_config",8192,1,16384,4,65536,4,3827712.0,analytical,False,over the area budget,,,0
+"l15=16384,4 l1d=8192,1 l1i=16384,4 l2=65536,8 network=2dmesh_config",8192,1,16384,4,65536,8,3831808.0,analytical,False,over the area budget,,,0
+"l15=16384,4 l1d=8192,1 l1i=16384,4 l2=131072,4 network=2dmesh_config",8192,1,16384,4,131072,4,6031360.0,analytical,False,over the area budget,,,0
+"l15=16384,4 l1d=8192,1 l1i=16384,4 l2=131072,8 network=2dmesh_config",8192,1,16384,4,131072,8,6039552.0,analytical,False,over the area budget,,,0
+"l15=16384,4 l1d=8192,2 l1i=16384,4 l2=32768,4 network=2dmesh_config",8192,2,16384,4,32768,4,2725888.0,analytical,True,,105957250,prior runs,2
+"l15=16384,4 l1d=8192,2 l1i=16384,4 l2=32768,8 network=2dmesh_config",8192,2,16384,4,32768,8,2727936.0,analytical,True,,105957250,prior runs,7
+"l15=16384,4 l1d=8192,2 l1i=16384,4 l2=65536,4 network=2dmesh_config",8192,2,16384,4,65536,4,3829760.0,analytical,False,over the area budget,,,0
+"l15=16384,4 l1d=8192,2 l1i=16384,4 l2=65536,8 network=2dmesh_config",8192,2,16384,4,65536,8,3833856.0,analytical,False,over the area budget,,,0
+"l15=16384,4 l1d=8192,2 l1i=16384,4 l2=131072,4 network=2dmesh_config",8192,2,16384,4,131072,4,6033408.0,analytical,False,over the area budget,,,0
+"l15=16384,4 l1d=8192,2 l1i=16384,4 l2=131072,8 network=2dmesh_config",8192,2,16384,4,131072,8,6041600.0,analytical,False,over the area budget,,,0
+"l15=16384,4 l1d=8192,4 l1i=16384,4 l2=32768,4 network=2dmesh_config",8192,4,16384,4,32768,4,2727936.0,analytical,True,,105573750,prior runs,9
+"l15=16384,4 l1d=8192,4 l1i=16384,4 l2=32768,8 network=2dmesh_config",8192,4,16384,4,32768,8,2729984.0,analytical,True,,105573750,prior runs,11
+"l15=16384,4 l1d=8192,4 l1i=16384,4 l2=65536,4 network=2dmesh_config",8192,4,16384,4,65536,4,3831808.0,analytical,False,over the area budget,,,0
+"l15=16384,4 l1d=8192,4 l1i=16384,4 l2=65536,8 network=2dmesh_config",8192,4,16384,4,65536,8,3835904.0,analytical,False,over the area budget,,,0
+"l15=16384,4 l1d=8192,4 l1i=16384,4 l2=131072,4 network=2dmesh_config",8192,4,16384,4,131072,4,6035456.0,analytical,False,over the area budget,,,0
+"l15=16384,4 l1d=8192,4 l1i=16384,4 l2=131072,8 network=2dmesh_config",8192,4,16384,4,131072,8,6043648.0,analytical,False,over the area budget,,,0
+"l15=16384,4 l1d=16384,1 l1i=16384,4 l2=32768,4 network=2dmesh_config",16384,1,16384,4,32768,4,3041280.0,analytical,True,,101259250,prior runs,11
+"l15=16384,4 l1d=16384,1 l1i=16384,4 l2=32768,8 network=2dmesh_config",16384,1,16384,4,32768,8,3043328.0,analytical,True,,101258750,prior runs,10
+"l15=16384,4 l1d=16384,1 l1i=16384,4 l2=65536,4 network=2dmesh_config",16384,1,16384,4,65536,4,4145152.0,analytical,False,over the area budget,,,0
+"l15=16384,4 l1d=16384,1 l1i=16384,4 l2=65536,8 network=2dmesh_config",16384,1,16384,4,65536,8,4149248.0,analytical,False,over the area budget,,,0
+"l15=16384,4 l1d=16384,1 l1i=16384,4 l2=131072,4 network=2dmesh_config",16384,1,16384,4,131072,4,6348800.0,analytical,False,over the area budget,,,0
+"l15=16384,4 l1d=16384,1 l1i=16384,4 l2=131072,8 network=2dmesh_config",16384,1,16384,4,131072,8,6356992.0,analytical,False,over the area budget,,,0
+"l15=16384,4 l1d=16384,2 l1i=16384,4 l2=32768,4 network=2dmesh_config",16384,2,16384,4,32768,4,3045376.0,analytical,True,,101258750,prior runs,10
+"l15=16384,4 l1d=16384,2 l1i=16384,4 l2=32768,8 network=2dmesh_config",16384,2,16384,4,32768,8,3047424.0,analytical,True,,101258250,prior runs,10
+"l15=16384,4 l1d=16384,2 l1i=16384,4 l2=65536,4 network=2dmesh_config",16384,2,16384,4,65536,4,4149248.0,analytical,False,over the area budget,,,0
+"l15=16384,4 l1d=16384,2 l1i=16384,4 l2=65536,8 network=2dmesh_config",16384,2,16384,4,65536,8,4153344.0,analytical,False,over the area budget,,,0
+"l15=16384,4 l1d=16384,2 l1i=16384,4 l2=131072,4 network=2dmesh_config",16384,2,16384,4,131072,4,6352896.0,analytical,False,over the area budget,,,0
+"l15=16384,4 l1d=16384,2 l1i=16384,4 l2=131072,8 network=2dmesh_config",16384,2,16384,4,131072,8,6361088.0,analytical,False,over the area budget,,,0
+"l15=16384,4 l1d=16384,4 l1i=16384,4 l2=32768,4 network=2dmesh_config",16384,4,16384,4,32768,4,3049472.0,analytical,True,,101149750,prior runs,12
+"l15=16384,4 l1d=16384,4 l1i=16384,4 l2=32768,8 network=2dmesh_config",16384,4,16384,4,32768,8,3051520.0,analytical,True,,101149250,prior runs,11
+"l15=16384,4 l1d=16384,4 l1i=16384,4 l2=65536,4 network=2dmesh_config",16384,4,16384,4,65536,4,4153344.0,analytical,False,over the area budget,,,0
+"l15=16384,4 l1d=16384,4 l1i=16384,4 l2=65536,8 network=2dmesh_config",16384,4,16384,4,65536,8,4157440.0,analytical,False,over the area budget,,,0
+"l15=16384,4 l1d=16384,4 l1i=16384,4 l2=131072,4 network=2dmesh_config",16384,4,16384,4,131072,4,6356992.0,analytical,False,over the area budget,,,0
+"l15=16384,4 l1d=16384,4 l1i=16384,4 l2=131072,8 network=2dmesh_config",16384,4,16384,4,131072,8,6365184.0,analytical,False,over the area budget,,,0
