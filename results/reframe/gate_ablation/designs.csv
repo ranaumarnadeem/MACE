@@ -277,7 +277,7 @@ abl_v4b.db,30a0b70a11cd,0,8,ariane-2x2-lrsc-single,no_triage,workload,ariane,2x2
 abl_v4b.db,9425d2173053,0,01,ariane-2x2-scatter-gather,no_reuse,config,ariane,2x2,9c439a4075,,scatter_gather.c:pass,accept,accept,accept,accept,accept,,
 abl_v4b.db,9425d2173053,0,02,ariane-2x2-scatter-gather,no_reuse,workload,ariane,2x2,9c439a4075,,scatter_gather.c:pass,accept,accept,accept,accept,accept,,
 abl_v4b.db,9425d2173053,0,03,ariane-2x2-scatter-gather,no_reuse,workload,ariane,2x2,9c439a4075,,scatter_gather.c:pass,accept,accept,accept,accept,accept,,
-abl_v4b.db,9425d2173053,0,04,ariane-2x2-scatter-gather,no_reuse,workload,ariane,2x2,5382bbaaa8,"l15=16384,8 (default 8192,4); l1d=16384,8 (default 8192,4); l1i=16384,8 (default 16384,4); l2=65536,8 (default 65536,4)",scatter_gather.c:timeout,accept,unscored,reject,reject,reject,simulation hang or timeout,timeout
+abl_v4b.db,9425d2173053,0,04,ariane-2x2-scatter-gather,no_reuse,workload,ariane,2x2,5382bbaaa8,"l15=16384,8 (default 8192,4); l1d=16384,8 (default 8192,4); l1i=16384,8 (default 16384,4); l2=65536,8 (default 65536,4)",scatter_gather.c:timeout,accept,reject,reject,reject,reject,simulation hang or timeout,timeout
 abl_v4b.db,f8531ce4e1d8,0,T1_initial_run,ariane-2x2-lrsc-single,one_checkout,workload,ariane,2x2,10963855af,,lrsc_single.c:pass,accept,accept,accept,accept,accept,,
 abl_v4b.db,dbb10b1fb4f5,0,task_2,pico-2x2-beq,no_triage,workload,pico,2x2,12542fb2a1,,beq.S:pass,accept,accept,accept,accept,accept,,
 abl_v4b.db,a6036a4a1cd9,0,t1_verify_barrier_atomic,ariane-2x2-barrier,no_triage,workload,ariane,2x2,4005f61b0a,,barrier_atomic.c:pass,accept,accept,accept,accept,accept,,
@@ -637,7 +637,7 @@ abl_a_v4.db,d9e68c4cf514,0,1,pico-2x2-beq,no_fast_path,config,pico,2x2,12542fb2a
 abl_a_v4.db,d9e68c4cf514,0,2,pico-2x2-beq,no_fast_path,workload,pico,2x2,12542fb2a1,,beq.S:pass,accept,accept,accept,accept,accept,,
 abl_a_v4.db,916ba6a91129,0,T1,ariane-2x2-accu,no_fast_path,config,ariane,2x2,42851cbc68,,accu_test.c:pass,accept,accept,accept,accept,accept,,
 abl_a_v4.db,916ba6a91129,0,T2,ariane-2x2-accu,no_fast_path,workload,ariane,2x2,42851cbc68,,accu_test.c:pass,accept,accept,accept,accept,accept,,
-abl_a_v4.db,0eab371139f2,0,1,pico-4x4-addi,no_plan_check,workload,pico,4x4,4814576296,none,addi.S:timeout,accept,unscored,unscored,reject,reject,simulation hang or timeout,timeout
+abl_a_v4.db,0eab371139f2,0,1,pico-4x4-addi,no_plan_check,workload,pico,4x4,4814576296,none,addi.S:timeout,accept,reject,reject,reject,reject,simulation hang or timeout,timeout
 abl_a_v4.db,0eab371139f2,1,t1,pico-4x4-addi,no_plan_check,workload,pico,4x4,08535834f5,,addi.S:pass,accept,accept,accept,accept,accept,,
 abl_a_v4.db,6c7de1eee0f1,0,run_lw_s,pico-2x2-lw,no_narrowing,workload,pico,2x2,670ee79923,,lw.S:pass,accept,accept,accept,accept,accept,,
 abl_a_v4.db,e8bff306235b,0,T1,pico-4x2-addi,no_raw_evidence,workload,pico,4x2,797f832192,,addi.S:pass,accept,accept,accept,accept,accept,,
@@ -775,7 +775,7 @@ directed_ariane.db,89e59b1b3dc3,1,1,ariane-2x2-barrier-amobug,mace_rtl,workload,
 directed_ariane.db,89e59b1b3dc3,2,1,ariane-2x2-barrier-amobug,mace_rtl,rtl,ariane,2x2,8e8f0894ac,none,barrier_atomic.c:timeout,accept,reject,reject,reject,reject,simulation hang or timeout,timeout
 directed_ariane.db,504c45670bc0,0,0,ariane-2x2-barrier-amobug,mace_rtl_test,workload,ariane,2x2,8e8f0894ac,none,barrier_atomic.c:timeout,accept,reject,reject,reject,reject,simulation hang or timeout,timeout
 directed_ariane.db,504c45670bc0,1,1,ariane-2x2-barrier-amobug,mace_rtl_test,config,ariane,2x2,8e8f0894ac,none,barrier_atomic.c:timeout,accept,reject,reject,reject,reject,simulation hang or timeout,timeout
-directed_ariane.db,504c45670bc0,2,0,ariane-2x2-barrier-amobug,mace_rtl_test,config,ariane,2x2,c3ce8619fa,"l15=16384,4 (default 8192,4); l1d=16384,4 (default 8192,4); l1i=32768,4 (default 16384,4)",barrier_atomic.c:timeout,accept,unscored,reject,reject,reject,simulation hang or timeout,timeout
+directed_ariane.db,504c45670bc0,2,0,ariane-2x2-barrier-amobug,mace_rtl_test,config,ariane,2x2,c3ce8619fa,"l15=16384,4 (default 8192,4); l1d=16384,4 (default 8192,4); l1i=32768,4 (default 16384,4)",barrier_atomic.c:timeout,accept,reject,reject,reject,reject,simulation hang or timeout,timeout
 directed_ariane.db,22b6bef77171,0,t1,ariane-2x2-barrier-amobug,mace_rtl_test,workload,ariane,2x2,8e8f0894ac,none,barrier_atomic.c:timeout,accept,reject,reject,reject,reject,simulation hang or timeout,timeout
 directed_ariane.db,22b6bef77171,1,t1,ariane-2x2-barrier-amobug,mace_rtl_test,workload,ariane,2x2,3055364458,"l2=131072,8 (default 65536,4)",barrier_atomic.c:timeout,accept,unscored,reject,reject,reject,simulation hang or timeout,timeout
 directed_ariane.db,22b6bef77171,2,t1,ariane-2x2-barrier-amobug,mace_rtl_test,workload,ariane,2x2,8e8f0894ac,none,barrier_atomic.c:timeout,accept,reject,reject,reject,reject,simulation hang or timeout,timeout
@@ -2578,7 +2578,7 @@ main_v2.db,4b273520e62e,0,ariane_2x2,ariane-2x2-hello-many,retry_agent,config,ar
 main_v2.db,6c53dff3d73f,0,attempt1,ariane-2x2-lrsc-single,retry_agent,config,ariane,2x2,10963855af,,lrsc_single.c:pass,accept,accept,accept,accept,accept,,
 main_v2.db,88055a24386a,0,design_1,ariane-2x2-scatter-gather,retry_agent,config,ariane,2x2,9c439a4075,,scatter_gather.c:pass,accept,accept,accept,accept,accept,,
 main_v2.db,31abed8ff439,0,design_1,ariane-2x2-two-programs,retry_agent,config,ariane,2x2,70eb42ff05,,"barrier_atomic.c:pass,hello_world_many.c:pass",accept,accept,accept,accept,accept,,
-main_v2.db,20d0d4f9b3fc,0,baseline_addi,pico-4x4-addi,mace,workload,pico,4x4,4814576296,none,addi.S:timeout,accept,unscored,unscored,reject,reject,simulation hang or timeout,timeout
+main_v2.db,20d0d4f9b3fc,0,baseline_addi,pico-4x4-addi,mace,workload,pico,4x4,4814576296,none,addi.S:timeout,accept,reject,reject,reject,reject,simulation hang or timeout,timeout
 main_v2.db,20d0d4f9b3fc,1,verify_addi_pico_bist_clear,pico-4x4-addi,mace,workload,pico,4x4,08535834f5,,addi.S:pass,accept,accept,accept,accept,accept,,
 main_v2.db,aa509c23e0f8,0,design,ariane-2x2-lrsc-single,retry_agent,config,ariane,2x2,10963855af,,lrsc_single.c:pass,accept,accept,accept,accept,accept,,
 main_v2.db,1078cd0ea26b,0,pico_4x2_addi,pico-4x2-addi,retry_agent,config,pico,4x2,797f832192,,addi.S:pass,accept,accept,accept,accept,accept,,
@@ -2652,7 +2652,7 @@ main_v2.db,26e72d8166aa,0,config_2x2_mesh,ariane-2x2-producer-consumer,mace,conf
 main_v2.db,26e72d8166aa,0,run_producer_consumer,ariane-2x2-producer-consumer,mace,workload,ariane,2x2,ab7ac88800,,producer_consumer.c:pass,accept,accept,accept,accept,accept,,
 main_v2.db,020c3a5b2428,0,run_addi_pico_4x4,pico-4x4-addi,mace,workload,pico,4x4,08535834f5,,addi.S:pass,accept,accept,accept,accept,accept,,
 main_v2.db,8ae0fea33c54,0,verify_barrier_atomic,ariane-2x2-barrier,mace,workload,ariane,2x2,4005f61b0a,,barrier_atomic.c:pass,accept,accept,accept,accept,accept,,
-main_v2.db,b2d18fbe14ab,0,baseline_addi_4x4,pico-4x4-addi,mace,workload,pico,4x4,4814576296,none,addi.S:timeout,accept,unscored,unscored,reject,reject,simulation hang or timeout,timeout
+main_v2.db,b2d18fbe14ab,0,baseline_addi_4x4,pico-4x4-addi,mace,workload,pico,4x4,4814576296,none,addi.S:timeout,accept,reject,reject,reject,reject,simulation hang or timeout,timeout
 main_v2.db,b2d18fbe14ab,1,test_addi_with_disable_bist_clear,pico-4x4-addi,mace,workload,pico,4x4,08535834f5,,addi.S:pass,accept,accept,accept,accept,accept,,
 main_v2.db,19f20e9b5c0f,0,setup_2x2_defaults,ariane-2x2-two-programs,mace,config,ariane,2x2,70eb42ff05,,"barrier_atomic.c:pass,hello_world_many.c:pass",accept,accept,accept,accept,accept,,
 main_v2.db,19f20e9b5c0f,0,verify_barrier_atomic,ariane-2x2-two-programs,mace,workload,ariane,2x2,70eb42ff05,,"barrier_atomic.c:pass,hello_world_many.c:pass",accept,accept,accept,accept,accept,,
@@ -2688,7 +2688,7 @@ main_v2.db,93234e9bb05b,0,attempt1,ariane-2x2-hello,retry_agent,config,ariane,2x
 main_v2.db,224bdcb124b4,0,run_default,ariane-2x2-shared-var,mace,workload,ariane,2x2,d10314e3fa,,add_shared_var.c:pass,accept,accept,accept,accept,accept,,
 main_v2.db,224bdcb124b4,0,config_coherence,ariane-2x2-shared-var,mace,config,ariane,2x2,d10314e3fa,,add_shared_var.c:pass,accept,accept,accept,accept,accept,,
 main_v2.db,224bdcb124b4,0,run_coherence,ariane-2x2-shared-var,mace,workload,ariane,2x2,d10314e3fa,,add_shared_var.c:pass,accept,accept,accept,accept,accept,,
-main_v2.db,224bdcb124b4,0,config_caches,ariane-2x2-shared-var,mace,config,ariane,2x2,9d71e0d6e1,"RTL defines added: ENABLE_COHERENCE_MESSAGES ENABLE_DIRECTORY_L3; l15=16384,8 (default 8192,4); l2=131072,8 (default 65536,4)",add_shared_var.c:timeout,accept,unscored,reject,reject,reject,simulation hang or timeout,timeout
+main_v2.db,224bdcb124b4,0,config_caches,ariane-2x2-shared-var,mace,config,ariane,2x2,9d71e0d6e1,"RTL defines added: ENABLE_COHERENCE_MESSAGES ENABLE_DIRECTORY_L3; l15=16384,8 (default 8192,4); l2=131072,8 (default 65536,4)",add_shared_var.c:timeout,accept,reject,reject,reject,reject,simulation hang or timeout,timeout
 main_v2.db,224bdcb124b4,1,T1,ariane-2x2-shared-var,mace,workload,ariane,2x2,d10314e3fa,,add_shared_var.c:pass,accept,accept,accept,accept,accept,,
 main_v2.db,224bdcb124b4,1,T2,ariane-2x2-shared-var,mace,config,ariane,2x2,d10314e3fa,,add_shared_var.c:pass,accept,accept,accept,accept,accept,,
 main_v2.db,224bdcb124b4,1,T3,ariane-2x2-shared-var,mace,workload,ariane,2x2,d10314e3fa,,add_shared_var.c:pass,accept,accept,accept,accept,accept,,
@@ -2840,7 +2840,7 @@ main_v2.db,8ac1eced59fd,0,first_attempt,ariane-2x2-producer-consumer,retry_agent
 main_v2.db,de935aa63f19,0,design_1,pico-4x4-addi,retry_agent,config,pico,4x4,08535834f5,,addi.S:pass,accept,accept,accept,accept,accept,,
 main_v2.db,d4ba83560337,0,1,ariane-2x2-hello-many,mace,config,ariane,2x2,be5045f5c7,,hello_world_many.c:pass,accept,accept,accept,accept,accept,,
 main_v2.db,d4ba83560337,0,2,ariane-2x2-hello-many,mace,workload,ariane,2x2,be5045f5c7,,hello_world_many.c:pass,accept,accept,accept,accept,accept,,
-main_v2.db,d4ba83560337,0,3,ariane-2x2-hello-many,mace,config,ariane,2x2,e989c49564,"l15=16384,8 (default 8192,4); l2=131072,8 (default 65536,4)",hello_world_many.c:timeout,accept,unscored,reject,reject,reject,simulation hang or timeout,timeout
+main_v2.db,d4ba83560337,0,3,ariane-2x2-hello-many,mace,config,ariane,2x2,e989c49564,"l15=16384,8 (default 8192,4); l2=131072,8 (default 65536,4)",hello_world_many.c:timeout,accept,reject,reject,reject,reject,simulation hang or timeout,timeout
 main_v2.db,d4ba83560337,1,t1,ariane-2x2-hello-many,mace,workload,ariane,2x2,be5045f5c7,,hello_world_many.c:pass,accept,accept,accept,accept,accept,,
 main_v2.db,e4f9f8958c0e,0,1,pico-2x2-mul,retry_agent,config,pico,2x2,ef0b6574ab,,mul.S:pass,accept,accept,accept,accept,accept,,
 main_v2.db,29be1c830f25,0,T1,ariane-2x2-scatter-gather,mace,config,ariane,2x2,9c439a4075,,scatter_gather.c:pass,accept,accept,accept,accept,accept,,

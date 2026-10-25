@@ -7,12 +7,12 @@ R1,wrong result on some tile,138,28,138,28,0,0
 R2,build error,892,298,0,0,0,0
 R2,environment fault,125,30,0,0,0,0
 R2,no verdict,5,4,0,0,5,4
-R2,simulation hang or timeout,585,220,0,0,496,202
+R2,simulation hang or timeout,585,220,0,0,489,197
 R2,wrong result on some tile,138,28,0,0,3,3
 R3,build error,892,298,0,0,0,0
 R3,environment fault,125,30,0,0,0,0
 R3,no verdict,5,4,0,0,0,0
-R3,simulation hang or timeout,585,220,0,0,5,3
+R3,simulation hang or timeout,585,220,0,0,2,2
 R3,wrong result on some tile,138,28,0,0,0,0
 R4,build error,892,298,0,0,0,0
 R4,environment fault,125,30,0,0,0,0

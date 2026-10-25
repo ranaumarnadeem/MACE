@@ -14,3 +14,8 @@ ariane-2x2-lrsc-single,"l15=8192,8 (default 8192,4); l1d=8192,8 (default 8192,4)
 ariane-2x2-producer-consumer,"l15=8192,8 (default 8192,4); l1d=8192,8 (default 8192,4); l1i=16384,8 (default 16384,4); l2=65536,8 (default 65536,4)",reject,reject,,producer_consumer.c:timeout,producer_consumer.c:timeout,
 pico-2x2-addi-lasttile-stall,RTL defines added: CONFIG_DISABLE_BIST_CLEAR,reject,accept,,addi.S:timeout,addi.S:pass,
 pico-4x4-addi-lasttile-stall,RTL defines added: CONFIG_DISABLE_BIST_CLEAR,reject,accept,accept,addi.S:timeout,addi.S:pass,addi.S:pass
+ariane-2x2-shared-var,"RTL defines added: ENABLE_COHERENCE_MESSAGES ENABLE_DIRECTORY_L3; l15=16384,8 (default 8192,4); l2=131072,8 (default 65536,4)",reject,reject,,add_shared_var.c:timeout,add_shared_var.c:timeout,
+ariane-2x2-scatter-gather,"l15=16384,8 (default 8192,4); l1d=16384,8 (default 8192,4); l1i=16384,8 (default 16384,4); l2=65536,8 (default 65536,4)",reject,reject,,scatter_gather.c:timeout,scatter_gather.c:timeout,
+ariane-2x2-hello-many,"l15=16384,8 (default 8192,4); l2=131072,8 (default 65536,4)",reject,reject,,hello_world_many.c:timeout,hello_world_many.c:timeout,
+pico-4x4-addi,none,reject,reject,reject,addi.S:timeout,addi.S:timeout,addi.S:timeout
+ariane-2x2-barrier-amobug,"l15=16384,4 (default 8192,4); l1d=16384,4 (default 8192,4); l1i=32768,4 (default 16384,4)",reject,reject,,barrier_atomic.c:timeout,barrier_atomic.c:timeout,

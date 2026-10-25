@@ -30,3 +30,14 @@ utc,commit,item,task,changes,variant,mask,build_ok,build_reused,verdict,passed,w
 2026-10-25 16:56:07,abd377a,pico-4x4-addi-lasttile-stall#0,pico-4x4-addi-lasttile-stall,RTL defines added: CONFIG_DISABLE_BIST_CLEAR,full,default,True,False,addi.S:timeout,False,2275.8
 2026-10-25 16:57:08,abd377a,pico-4x4-addi-lasttile-stall#0,pico-4x4-addi-lasttile-stall,RTL defines added: CONFIG_DISABLE_BIST_CLEAR,tile0,0000000000000001,True,True,addi.S:pass,True,59.3
 2026-10-25 16:58:09,abd377a,pico-4x4-addi-lasttile-stall#0,pico-4x4-addi-lasttile-stall,RTL defines added: CONFIG_DISABLE_BIST_CLEAR,first8,0000000011111111,True,True,addi.S:pass,True,58.1
+2026-10-25 17:32:49,abd377a,ariane-2x2-shared-var#0,ariane-2x2-shared-var,"RTL defines added: ENABLE_COHERENCE_MESSAGES ENABLE_DIRECTORY_L3; l15=16384,8 (default 8192,4); l2=131072,8 (default 65536,4)",full,default,True,False,add_shared_var.c:timeout,False,2011.2
+2026-10-25 17:48:45,abd377a,ariane-2x2-shared-var#0,ariane-2x2-shared-var,"RTL defines added: ENABLE_COHERENCE_MESSAGES ENABLE_DIRECTORY_L3; l15=16384,8 (default 8192,4); l2=131072,8 (default 65536,4)",tile0,0001,True,True,add_shared_var.c:timeout,False,918.1
+2026-10-25 18:16:12,abd377a,ariane-2x2-scatter-gather#0,ariane-2x2-scatter-gather,"l15=16384,8 (default 8192,4); l1d=16384,8 (default 8192,4); l1i=16384,8 (default 16384,4); l2=65536,8 (default 65536,4)",full,default,True,False,scatter_gather.c:timeout,False,1575.8
+2026-10-25 18:29:37,abd377a,ariane-2x2-scatter-gather#0,ariane-2x2-scatter-gather,"l15=16384,8 (default 8192,4); l1d=16384,8 (default 8192,4); l1i=16384,8 (default 16384,4); l2=65536,8 (default 65536,4)",tile0,0001,True,True,scatter_gather.c:timeout,False,768.5
+2026-10-25 18:54:35,abd377a,ariane-2x2-hello-many#0,ariane-2x2-hello-many,"l15=16384,8 (default 8192,4); l2=131072,8 (default 65536,4)",full,default,True,False,hello_world_many.c:timeout,False,1427.5
+2026-10-25 19:06:23,abd377a,ariane-2x2-hello-many#0,ariane-2x2-hello-many,"l15=16384,8 (default 8192,4); l2=131072,8 (default 65536,4)",tile0,0001,True,True,hello_world_many.c:timeout,False,675.6
+2026-10-25 19:25:21,abd377a,pico-4x4-addi#0,pico-4x4-addi,none,full,default,True,False,addi.S:timeout,False,1080.8
+2026-10-25 19:34:16,abd377a,pico-4x4-addi#0,pico-4x4-addi,none,tile0,0000000000000001,True,True,addi.S:timeout,False,510.9
+2026-10-25 19:42:30,abd377a,pico-4x4-addi#0,pico-4x4-addi,none,first8,0000000011111111,True,True,addi.S:timeout,False,468.0
+2026-10-25 19:52:05,abd377a,ariane-2x2-barrier-amobug#1,ariane-2x2-barrier-amobug,"l15=16384,4 (default 8192,4); l1d=16384,4 (default 8192,4); l1i=32768,4 (default 16384,4)",full,default,True,False,barrier_atomic.c:timeout,False,544.3
+2026-10-25 19:54:05,abd377a,ariane-2x2-barrier-amobug#1,ariane-2x2-barrier-amobug,"l15=16384,4 (default 8192,4); l1d=16384,4 (default 8192,4); l1i=32768,4 (default 16384,4)",tile0,0001,True,True,barrier_atomic.c:timeout,False,115.3
