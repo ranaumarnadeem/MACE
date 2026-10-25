@@ -236,6 +236,19 @@ def main() -> int:
         writer.writeheader()
         writer.writerows(unparsable)
 
+    # Injected single-tile faults (examples/eval/tasks_gate.yaml): designs made to fail on one tile, rerun under each rule.
+    injected = [
+        {"design": r["run_task"], "R1": "accept" if r["full_verdict"] != "no run" else "reject", "R2": r["R2"],
+         "R3": r["R3"] or "same as R5 (mesh within 32 slots)", "R4": r["R5_rerun"], "R5": r["R5_rerun"],
+         "full_verdict": r["full_verdict"], "tile0_verdict": r["tile0_verdict"], "first8_verdict": r["first8_verdict"]}
+        for r in resim.values() if "lasttile" in r["run_task"]
+    ]
+    if injected:
+        with open(OUT / "injected.csv", "w", newline="") as fh:
+            writer = csv.DictWriter(fh, fieldnames=list(injected[0]))
+            writer.writeheader()
+            writer.writerows(injected)
+
     commit = subprocess.run(["git", "-C", str(REPO), "rev-parse", "--short", "HEAD"], capture_output=True, text=True).stdout.strip()
     dbs = population_dbs()
     (OUT / "README.md").write_text(

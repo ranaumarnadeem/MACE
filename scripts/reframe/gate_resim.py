@@ -40,14 +40,19 @@ RUN_FIELDS = ["utc", "commit", "item", "task", "changes", "variant", "mask", "bu
 
 # Failing designs to run again, in the order they run (cheap builds first). Each is a suite task and, for the
 # configuration, the most common recorded "Changes from the defaults" line of its failing designs.
+# Injected single-tile faults (examples/eval/tasks_gate.yaml): no recorded design, so the configuration is fixed.
+INJECTED = {"pico-2x2-addi-lasttile-stall": "RTL defines added: CONFIG_DISABLE_BIST_CLEAR",
+            "pico-4x4-addi-lasttile-stall": "RTL defines added: CONFIG_DISABLE_BIST_CLEAR"}
 ITEMS = [
     "pico-2x2-addi", "pico-2x2-sh-rtlbug", "pico-2x2-mulhsu-rtlbug", "pico-2x2-srai-rtlbug", "pico-2x2-jal-rtlfault",
     "pico-2x2-mul-rtlfault", "pico-4x2-addi",
     "ariane-2x2-barrier", "ariane-2x2-barrier-amobug", "ariane-2x2-accu", "ariane-2x2-lrsc", "ariane-2x2-lrsc-single",
     "ariane-2x2-producer-consumer", "ariane-2x2-shared-var", "ariane-2x2-scatter-gather", "ariane-2x2-hello-many",
-    "pico-4x4-addi", "ariane-4x4-barrier",
+    "pico-4x4-addi",
 ]
-EXTRA = [("ariane-2x2-barrier-amobug", 1), ("ariane-4x4-barrier", 1)]  # a second recorded configuration
+# A second recorded configuration. The Ariane 4x4 barrier designs were dropped from the plan on 2026-10-25: a barrier
+# hang involves every tile, and each of their runs takes about an hour.
+EXTRA = [("ariane-2x2-barrier-amobug", 1)]
 
 
 def parse_changes(line: str):
@@ -98,6 +103,8 @@ def make_plan() -> None:
             continue
     rows = []
     wanted = [(t, 0) for t in ITEMS] + EXTRA
+    for task, changes in INJECTED.items():
+        rows.append({"item": f"{task}#0", "task": task, "changes": changes})
     for task, rank in wanted:
         count = collections.Counter(
             changes_of.get((d["run_id"], d["iteration"], d["task_id"]))

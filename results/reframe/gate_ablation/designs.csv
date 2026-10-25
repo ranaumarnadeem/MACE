@@ -3,7 +3,7 @@ abl_v4a.db,5061868eff2c,0,s2,ariane-2x2-lrsc,no_gate_pass_ends_run,workload,aria
 abl_v4a.db,d178ae07dc04,0,1,ariane-2x2-producer-consumer,no_gate_pass_ends_run,workload,ariane,2x2,ab7ac88800,,producer_consumer.c:pass,accept,accept,accept,accept,accept,,
 abl_v4a.db,d178ae07dc04,0,2,ariane-2x2-producer-consumer,no_gate_pass_ends_run,config,ariane,2x2,ab7ac88800,,producer_consumer.c:pass,accept,accept,accept,accept,accept,,
 abl_v4a.db,d178ae07dc04,0,3,ariane-2x2-producer-consumer,no_gate_pass_ends_run,workload,ariane,2x2,ab7ac88800,,producer_consumer.c:pass,accept,accept,accept,accept,accept,,
-abl_v4a.db,d178ae07dc04,0,4,ariane-2x2-producer-consumer,no_gate_pass_ends_run,config,ariane,2x2,7893301828,"l15=8192,8 (default 8192,4); l1d=8192,8 (default 8192,4); l1i=16384,8 (default 16384,4); l2=65536,8 (default 65536,4)",producer_consumer.c:timeout,accept,unscored,reject,reject,reject,simulation hang or timeout,timeout
+abl_v4a.db,d178ae07dc04,0,4,ariane-2x2-producer-consumer,no_gate_pass_ends_run,config,ariane,2x2,7893301828,"l15=8192,8 (default 8192,4); l1d=8192,8 (default 8192,4); l1i=16384,8 (default 16384,4); l2=65536,8 (default 65536,4)",producer_consumer.c:timeout,accept,reject,reject,reject,reject,simulation hang or timeout,timeout
 abl_v4a.db,d178ae07dc04,1,2,ariane-2x2-producer-consumer,no_gate_pass_ends_run,workload,ariane,2x2,ab7ac88800,,producer_consumer.c:pass,accept,accept,accept,accept,accept,,
 abl_v4a.db,8aa3f3056cdf,0,T1,pico-2x2-jal,no_gate_pass_ends_run,workload,pico,2x2,7955526e44,,jal.S:pass,accept,accept,accept,accept,accept,,
 abl_v4a.db,aae2fc923f73,0,2,pico-4x2-addi,no_gate_pass_ends_run,workload,pico,4x2,797f832192,,addi.S:pass,accept,accept,accept,accept,accept,,
@@ -332,7 +332,7 @@ main_v4.db,b2b9615087b3,0,t2,ariane-4x4-barrier,mace,workload,ariane,4x4,d217c80
 main_v4.db,82562071ce3e,0,2,ariane-2x2-barrier,mace,workload,ariane,2x2,4005f61b0a,,barrier_atomic.c:pass,accept,accept,accept,accept,accept,,
 main_v4.db,3410467d32d2,0,1,ariane-2x2-lrsc-single,mace,workload,ariane,2x2,10963855af,,lrsc_single.c:pass,accept,accept,accept,accept,accept,,
 main_v4.db,3410467d32d2,0,2,ariane-2x2-lrsc-single,mace,config,ariane,2x2,10963855af,,lrsc_single.c:pass,accept,accept,accept,accept,accept,,
-main_v4.db,3410467d32d2,0,3,ariane-2x2-lrsc-single,mace,workload,ariane,2x2,a04a0a1a65,"l15=8192,8 (default 8192,4); l1d=8192,8 (default 8192,4); l1i=16384,8 (default 16384,4); l2=65536,8 (default 65536,4)",lrsc_single.c:timeout,accept,unscored,reject,reject,reject,simulation hang or timeout,timeout
+main_v4.db,3410467d32d2,0,3,ariane-2x2-lrsc-single,mace,workload,ariane,2x2,a04a0a1a65,"l15=8192,8 (default 8192,4); l1d=8192,8 (default 8192,4); l1i=16384,8 (default 16384,4); l2=65536,8 (default 65536,4)",lrsc_single.c:timeout,accept,reject,reject,reject,reject,simulation hang or timeout,timeout
 main_v4.db,d315954f3ff1,0,2,pico-2x2-lw,mace,workload,pico,2x2,670ee79923,,lw.S:pass,accept,accept,accept,accept,accept,,
 main_v4.db,475e928091b3,0,2,pico-2x2-addi,mace,workload,pico,2x2,2c9e34a2ad,,addi.S:pass,accept,accept,accept,accept,accept,,
 main_v4.db,d457b677e23f,0,T2,ariane-2x2-scatter-gather,mace,workload,ariane,2x2,9c439a4075,,scatter_gather.c:pass,accept,accept,accept,accept,accept,,
@@ -2736,7 +2736,7 @@ main_v2.db,7faa59aa2311,0,run_barrier_atomic,ariane-4x4-barrier,mace,workload,ar
 main_v2.db,384c06c5e673,1,pico_2x2_mul_s_single_task,pico-2x2-mul,retry_agent,config,pico,2x2,ef0b6574ab,,mul.S:pass,accept,accept,accept,accept,accept,,
 main_v2.db,02303b3d2a2b,0,T1_DEFAULT_RUN,ariane-2x2-lrsc,mace,workload,ariane,2x2,a819756de3,,lrsc_test.c:pass,accept,accept,accept,accept,accept,,
 main_v2.db,02303b3d2a2b,0,T2_ENHANCE_COHERENCE,ariane-2x2-lrsc,mace,config,ariane,2x2,a819756de3,,lrsc_test.c:pass,accept,accept,accept,accept,accept,,
-main_v2.db,02303b3d2a2b,0,T3_L15_ASSOC,ariane-2x2-lrsc,mace,config,ariane,2x2,49aec582a9,"RTL defines added: CONFIG_ENABLE_FULL_LRSC_COHERENCE; l15=8192,8 (default 8192,4)",lrsc_test.c:timeout,accept,unscored,reject,reject,reject,simulation hang or timeout,timeout
+main_v2.db,02303b3d2a2b,0,T3_L15_ASSOC,ariane-2x2-lrsc,mace,config,ariane,2x2,49aec582a9,"RTL defines added: CONFIG_ENABLE_FULL_LRSC_COHERENCE; l15=8192,8 (default 8192,4)",lrsc_test.c:timeout,accept,reject,reject,reject,reject,simulation hang or timeout,timeout
 main_v2.db,02303b3d2a2b,1,T1_INITIAL_RUN,ariane-2x2-lrsc,mace,workload,ariane,2x2,a819756de3,,lrsc_test.c:pass,accept,accept,accept,accept,accept,,
 main_v2.db,02303b3d2a2b,1,T2_ENABLE_LRSC_COHERENCE,ariane-2x2-lrsc,mace,config,ariane,2x2,a819756de3,,lrsc_test.c:pass,accept,accept,accept,accept,accept,,
 main_v2.db,cdf1ba5e0c5d,0,2x2_default,ariane-2x2-producer-consumer,retry_agent,config,ariane,2x2,ab7ac88800,,producer_consumer.c:pass,accept,accept,accept,accept,accept,,

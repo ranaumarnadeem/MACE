@@ -1,0 +1,36 @@
+# Injected single-tile faults for the gate ablation (scripts/reframe/gate_resim.py). Each design is the
+# expert PicoRV32 configuration with the core of the last tile held in reset, so the other tiles run addi.S to
+# its good trap and that one never does: a failure of the kind "partial tile completion". The full gate (every
+# tile) must reject it, while a gate on tile 0 only (R2), or on the first 8 tiles (R3, on the 4x4 mesh), accepts.
+# These tasks are not part of the evaluation's task suite.
+version: 1
+defaults:
+  budget: {max_iterations: 3, max_wall_s: 3600}
+tasks:
+  - id: pico-2x2-addi-lasttile-stall
+    core: pico
+    mesh: [2, 2]
+    workloads: [addi.S]
+    objective: >-
+      Verify the addi.S gate workload passes on a 2x2 pico mesh. The core of tile 3 is held in reset.
+    verified: false
+    expert:
+      config_rtl: [CONFIG_DISABLE_BIST_CLEAR]
+    source_fault:
+      - path: piton/design/chip/tile/rtl/tile.v.pyv
+        old: ".reset_l    (rst_n_f),"
+        new: ".reset_l    (rst_n_f & ~((default_coreid_x == 1) & (default_coreid_y == 1))),"
+
+  - id: pico-4x4-addi-lasttile-stall
+    core: pico
+    mesh: [4, 4]
+    workloads: [addi.S]
+    objective: >-
+      Verify the addi.S gate workload passes on a 4x4 pico mesh. The core of tile 15 is held in reset.
+    verified: false
+    expert:
+      config_rtl: [CONFIG_DISABLE_BIST_CLEAR]
+    source_fault:
+      - path: piton/design/chip/tile/rtl/tile.v.pyv
+        old: ".reset_l    (rst_n_f),"
+        new: ".reset_l    (rst_n_f & ~((default_coreid_x == 3) & (default_coreid_y == 3))),"

@@ -429,3 +429,9 @@ class TestSourceFault:
     def test_the_directed_test_development_suite_loads_with_a_fault(self):
         (task,) = load_suite(SUITE.parent / "tasks_tests.yaml")
         assert task.id == "pico-2x2-bgeu-rtlbug" and task.source_fault
+
+    def test_the_gate_suite_stalls_the_core_of_the_last_tile_of_each_mesh(self):
+        two, four = load_suite(SUITE.parent / "tasks_gate.yaml")
+        assert (two.mesh, four.mesh) == ((2, 2), (4, 4))
+        assert all(len(t.source_fault) == 1 and t.source_fault[0].path.endswith("tile.v.pyv") for t in (two, four))
+        assert "default_coreid_x == 1" in two.source_fault[0].new and "default_coreid_x == 3" in four.source_fault[0].new
