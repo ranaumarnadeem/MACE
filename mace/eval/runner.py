@@ -43,7 +43,7 @@ from mace.eval.faults import FAULTS, first_design_breaker, first_plan_breaker
 from mace.eval.source_faults import faulted, restore
 from mace.eval.suite import SuiteTask
 from mace.loop import run_gate_programs
-from mace.metrics import RunLabels, finish_run, record_resimulation
+from mace.metrics import RunLabels, error_status, finish_run, record_resimulation
 from mace.orchestrator import run_mace_loop
 from mace.spec import LoopOptions, LoopResult, MaceSpec
 from mace.workloads import RECOMMENDED_RTL_TIMEOUT, WORKLOADS_DIR
@@ -539,13 +539,28 @@ def resimulate_accepted(db, result: LoopResult, spec: MaceSpec, run_program=_run
     return checked
 
 
+def _may_start_run(llm) -> bool:
+    """Whether *llm*'s backend leaves room for another run today: always, unless it has a daily limit."""
+    if getattr(llm, "daily_run_limit", None) is None:
+        return True
+    from mace.aistudio import may_start_run
+
+    return may_start_run()
+
+
 def run_batch(jobs: list[Job], env: RunEnv, on_job=None) -> dict[str, int]:
     """Run each job in *jobs* that has no finished run yet.
 
     An exception in one job is logged and the batch moves on; the job's run
-    is already recorded as ``error``, so a later batch retries it.
+    is already recorded as ``error``, so a later batch retries it. A final
+    rate-limit error (:func:`~mace.metrics.error_status`) records the run as
+    ``rate_limited``, which a later batch retries the same way, and counts
+    apart. With a free-tier backend the batch also stops, between runs, once
+    the day's request count has reached the daily limit (see
+    :mod:`mace.aistudio`): no new run starts, and ``quota_stopped`` is 1.
     ``on_job(job, result_or_exception)`` reports each job as it ends.
-    Returns counts of ``skipped``, ``ran``, and ``errors``.
+    Returns counts of ``skipped``, ``ran``, and ``errors``, plus
+    ``rate_limited`` and ``quota_stopped`` when they happen.
     """
     done = finished_keys(env.db)
     counts = {"skipped": 0, "ran": 0, "errors": 0}
@@ -553,11 +568,16 @@ def run_batch(jobs: list[Job], env: RunEnv, on_job=None) -> dict[str, int]:
         if job.key in done:
             counts["skipped"] += 1
             continue
+        if not _may_start_run(env.llm):
+            counts["quota_stopped"] = 1
+            logger.warning("the day's request quota is used up: no new run starts until 00:00 UTC")
+            break
         try:
             result = run_job(job, env)
         except Exception as e:  # noqa: BLE001 -- one failed job must not end the batch
             logger.exception("job %s failed", job.key)
-            counts["errors"] += 1
+            key = "rate_limited" if error_status(e) == "rate_limited" else "errors"
+            counts[key] = counts.get(key, 0) + 1
             if on_job is not None:
                 on_job(job, e)
             continue

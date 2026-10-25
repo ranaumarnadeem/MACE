@@ -28,7 +28,7 @@ import os
 
 import ray
 
-from mace.llm import default_model_for_backend, make_llm
+from mace.llm import creds_resource, default_model_for_backend, make_llm
 from mace.metrics import open_db, summary
 from mace.orchestrator import run_mace_loop
 from mace.spec import Budget, MaceSpec
@@ -90,7 +90,7 @@ def main() -> int:
     # what actually recovers.
     ray.init(
         address="local",
-        resources={"openpiton": len(piton_roots), f"{args.backend}_creds": len(piton_roots)},
+        resources={"openpiton": len(piton_roots), creds_resource(args.backend): len(piton_roots)},
         include_dashboard=False,
     )
 

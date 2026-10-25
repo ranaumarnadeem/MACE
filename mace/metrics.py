@@ -394,6 +394,16 @@ def record_llm_calls(
             for c in calls
         ]
     )
+    if any(c.backend for c in calls):  # a free-tier backend's calls also go to its call log, with the run and iteration
+        from mace.aistudio import log_calls
+
+        log_calls(run_id, iteration, calls)
+
+
+def error_status(error: BaseException) -> str:
+    """The status a run that *error* ended gets: ``"rate_limited"`` for a backend's final rate-limit error
+    (see :class:`mace.aistudio.AIStudioRateLimited`), which a later batch runs again like an error, else ``"error"``."""
+    return "rate_limited" if getattr(error, "error_type", "") == "rate_limited" else "error"
 
 
 def record_evaluation(db: SQLiteNode, run_id: str, evaluation) -> None:

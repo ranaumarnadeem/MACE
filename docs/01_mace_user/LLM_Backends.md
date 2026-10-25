@@ -11,6 +11,7 @@ The planner, task execution, triage, and post-mortem see only an `LLMCallBase`, 
 | Backend | CHIA class | Credential | Default model | Cost reported |
 |---|---|---|---|---|
 | `vertex` | `mace.vertex.UsageVertexLLM`, a subclass of `chia.models.vertex.VertexGeminiLLM` | Google Application Default Credentials and `GOOGLE_CLOUD_PROJECT` | `gemini-2.5-flash` | Yes |
+| `aistudio` | `mace.aistudio.AIStudioLLM`, a subclass of `UsageVertexLLM` | `GEMINI_API_KEY` | `gemini-2.5-flash` | Yes, always 0 |
 | `opencode` | `chia.models.opencode.OpenCodeLLM` | `OPENCODE_API_KEY` | the class's own | Yes |
 | `claude` | `chia.models.claude.ClaudeCodeLLM` | `ANTHROPIC_API_KEY` | the class's own | No |
 | `antigravity` | `chia.models.antigravity.AntigravityLLM` | `ANTIGRAVITY_API_KEY` | the class's own | Yes |
@@ -23,8 +24,8 @@ For `vertex`, `mace init` writes no file and only checks for Application Default
 
 ## Selecting a backend and model
 
-`make_llm(backend=None, **overrides)` builds the backend named by `backend`, or by the `MACE_LLM` environment variable when `backend` is `None`.
-With neither set, it builds `vertex`.
+`make_llm(backend=None, **overrides)` builds the backend named by the `MACE_LLM_BACKEND` environment variable, else by `backend`, else by the `MACE_LLM` environment variable.
+With none set, it builds `vertex`.
 `MACE_LLM_MODEL`, when set, becomes the model, and a `model=` override takes precedence over it.
 With neither, `vertex` uses `gemini-2.5-flash`.
 An unknown name raises `UnknownLLMBackendError`.
@@ -52,6 +53,27 @@ The Vertex backend reads the project from `GOOGLE_CLOUD_PROJECT`.
 The scripts also take `--project`, which overrides it, and stop when neither is given.
 To authenticate with a service account instead, put `GOOGLE_APPLICATION_CREDENTIALS=<path>` in an env file and pass it with `--api`.
 With `--backend vertex`, the shell exits if that file does not set this variable.
+
+## Gemini on AI Studio's free tier
+
+`aistudio` sends the requests of the `vertex` backend, with the same model, request settings, tool loop, and token counts, to the AI Studio endpoint.
+It reads the key from `GEMINI_API_KEY` and fails with an authentication error that names the variable when it is unset.
+
+```bash
+export GEMINI_API_KEY=<your-key>
+MACE_LLM_BACKEND=aistudio python examples/eval_batch.py --piton-root ~/openpiton --methods mace --backend aistudio
+```
+
+The free tier counts `generate_content` requests, and a call with tools sends one for each model turn.
+The Ray workers share one limiter through a lock file in `results/reframe/`, or in `MACE_QUOTA_DIR` when that is set:
+
+- No more than 9 requests start in any 60 seconds.
+- `llm_quota.json` holds the count of the current UTC day.
+  Once it reaches 230, a batch starts no new run, and a run that has begun finishes.
+- A 429 is tried again up to 5 times, after waits of 10, 20, 40, 80, and 160 seconds.
+  A 429 for the daily quota is not tried again.
+  A call that is still limited ends the run with status `rate_limited`, which a batch runs again from the start.
+- `llm_calls.csv` in the same directory gets one row per call: run, iteration, request number, tokens, latency, and backend.
 
 ## Key-based backends
 

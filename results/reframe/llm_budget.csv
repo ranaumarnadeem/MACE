@@ -1,0 +1,7 @@
+category,method,runs,calls_median,calls_p90,calls_mean,requests_median,requests_p90,requests_mean,runs_per_day_at_median,runs_per_day_at_p90,requests_source
+main_suite,mace,95,1,1,1.02,1,1,1.02,230,230,log vm5/big/vm5big.log (97 of 404 request lines fall inside these runs)
+rtl_bug,mace_rtl,75,5,10,6.55,9,21,11.77,25,10,log next/next.log (883 of 2199 request lines fall inside these runs)
+rtl_bug,retry_agent_rtl,75,4,5,3.91,7,14,8.91,32,16,log next/next.log (668 of 2199 request lines fall inside these runs)
+generic_2x2,mace,40,13.5,19,11.38,24.3,34.2,20.46,9,6,estimate from calls x 1.80 requests per call of mace_rtl
+generic_4x4,mace,24,16.0,17,12.0,28.8,30.6,21.58,7,7,estimate from calls x 1.80 requests per call of mace_rtl
+generic (projected),retry_agent,0,,,,15.0,25.0,17.22,15,9,projection: retry_agent_rtl requests per iteration x 5 iterations

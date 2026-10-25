@@ -41,8 +41,8 @@ import ray
 
 from mace.eval.runner import METHODS, NO_LLM_METHODS, RunEnv, environment_meta, finished_keys, plan_jobs, run_batch
 from mace.eval.suite import load_suite
-from mace.llm import default_model_for_backend, make_llm
-from mace.metrics import DBReader, open_db
+from mace.llm import creds_resource, default_model_for_backend, make_llm
+from mace.metrics import DBReader, error_status, open_db
 
 DEFAULT_SUITE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "eval", "tasks.yaml")
 
@@ -124,7 +124,7 @@ def main() -> int:
     # when a method calls an LLM.
     resources = {"openpiton": len(piton_roots)}
     if needs_llm:
-        resources[f"{backend}_creds"] = len(piton_roots)
+        resources[creds_resource(backend)] = len(piton_roots)
     ray.init(address="local", resources=resources, include_dashboard=False)
     os.makedirs(os.path.dirname(args.db_path), exist_ok=True)
     db = open_db(args.db_path, ray_placement=False)
@@ -139,13 +139,15 @@ def main() -> int:
     )
 
     def report(job, outcome):
-        status = getattr(outcome, "status", f"error: {outcome}")
+        status = getattr(outcome, "status", f"{error_status(outcome)}: {outcome}")
         run_id = getattr(outcome, "run_id", "-")
         print(f"{job.task.id:<28} {job.method:<13} repeat {job.repeat}  {status}  run_id={run_id}", flush=True)
 
     counts = run_batch(jobs, env, on_job=report)
+    extra = (f", {counts['rate_limited']} rate limited" if counts.get("rate_limited") else "") + (
+        ", stopped at the daily request quota" if counts.get("quota_stopped") else "")
     print(f"--- ran {counts['ran']}, skipped {counts['skipped']} already finished, "
-          f"{counts['errors']} errors; db={args.db_path}")
+          f"{counts['errors']} errors{extra}; db={args.db_path}")
     ray.shutdown()
     return 0 if counts["errors"] == 0 else 1
 

@@ -49,7 +49,7 @@ from mace.cli.config import (
 )
 from mace.cli.session import KNOWN_MESH_OUTCOMES, Session
 from mace.cli.spec_file import parse_spec_file
-from mace.llm import default_model_for_backend, make_llm
+from mace.llm import creds_resource, default_model_for_backend, make_llm
 from mace.metrics import (
     DBReader,
     all_runs,
@@ -1043,7 +1043,7 @@ def shell(
             typer.echo(f"Can't read script file {script!r}: {e}")
             raise typer.Exit(code=1)
 
-    ray.init(address="local", resources={"openpiton": 1, f"{backend}_creds": 1})
+    ray.init(address="local", resources={"openpiton": 1, creds_resource(backend): 1})
     llm = make_llm(backend)
     db = open_db(os.path.abspath(db_path), ray_placement=False)
     session = Session(piton_root=piton_root)

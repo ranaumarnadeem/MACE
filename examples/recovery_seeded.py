@@ -32,7 +32,7 @@ import time
 import ray
 
 from mace.eval.faults import FAULTS, first_plan_breaker
-from mace.llm import default_model_for_backend, make_llm
+from mace.llm import creds_resource, default_model_for_backend, make_llm
 from mace.metrics import open_db, summary
 from mace.orchestrator import run_mace_loop
 from mace.spec import Budget, MaceSpec
@@ -96,7 +96,7 @@ def main() -> int:
     os.makedirs(os.path.dirname(args.db_path), exist_ok=True)
     ray.init(
         address="local",
-        resources={"openpiton": 1, f"{args.backend}_creds": 1},
+        resources={"openpiton": 1, creds_resource(args.backend): 1},
         include_dashboard=False,
     )
     spec = MaceSpec(

@@ -42,6 +42,7 @@ from mace.llm import thinking_budget
 from mace.metrics import (
     RunLabels,
     add_iteration_usd,
+    error_status,
     finish_run,
     mark_all_recovered,
     record_failure,
@@ -314,18 +315,20 @@ def run_mace_loop(
                 run_id, piton_roots, spec, llm, db, tools, on_iteration, on_task_progress, calls,
                 options or LoopOptions(), plan_hook,
             )
-    except BaseException:
-        _record_error(db, run_id)
+    except BaseException as error:
+        _record_error(db, run_id, error)
         raise
 
 
-def _record_error(db: SQLiteNode, run_id: str) -> None:
-    """Record *run_id* as ``"error"``, best-effort: a failure to write the
-    status must not replace the exception that ended the run."""
+def _record_error(db: SQLiteNode, run_id: str, error: BaseException | None = None) -> None:
+    """Record *run_id* as ``"error"`` (``"rate_limited"`` for a backend's final rate-limit error, see
+    :func:`~mace.metrics.error_status`), best-effort: a failure to write the status must not replace the
+    exception that ended the run."""
+    status = error_status(error) if error is not None else "error"
     try:
-        finish_run(db, run_id, "error")
+        finish_run(db, run_id, status)
     except Exception:
-        logger.exception("run_mace_loop: could not record run %s as 'error'", run_id)
+        logger.exception("run_mace_loop: could not record run %s as %r", run_id, status)
 
 
 def _run_started_loop(

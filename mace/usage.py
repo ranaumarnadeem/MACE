@@ -44,6 +44,12 @@ class LLMCall:
     ok: bool = True
     # The reply's text, so a run's plans and diagnoses can be read later.
     reply: str = ""
+    # Set by a free-tier backend (mace.aistudio): its name, how many requests the call sent, the day's number of
+    # the first, and the seconds the requests took. They go to the call log and not to the database.
+    backend: str = ""
+    requests: int = 0
+    request_index: int = 0
+    latency_s: float = 0.0
 
 
 def call_from(phase: str, query, wall_s: float) -> LLMCall:
@@ -58,6 +64,10 @@ def call_from(phase: str, query, wall_s: float) -> LLMCall:
         wall_s=wall_s,
         ok=bool(getattr(query, "success", False)),
         reply=str(getattr(query, "result", "") or ""),
+        backend=str(usage.get("backend", "") or ""),
+        requests=int(usage.get("requests", 0) or 0),
+        request_index=int(usage.get("request_index", 0) or 0),
+        latency_s=float(usage.get("latency_s", 0.0) or 0.0),
     )
 
 

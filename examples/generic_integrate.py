@@ -25,7 +25,7 @@ import ray
 
 from chia_openpiton.core_descriptor import load_descriptor
 from mace.baselines.retry_agent import run_retry_agent
-from mace.llm import default_model_for_backend, make_llm
+from mace.llm import creds_resource, default_model_for_backend, make_llm
 from mace.metrics import RunLabels, open_db, summary
 from mace.orchestrator import run_mace_loop
 from mace.spec import Budget, LoopOptions, MaceSpec
@@ -82,7 +82,7 @@ def main() -> int:
         budget=Budget(max_iterations=args.max_iterations, max_usd=args.max_usd, max_wall_s=args.max_wall_s),
     )
     root = os.path.abspath(args.piton_root)
-    ray.init(address="local", resources={"openpiton": 1, f"{args.backend}_creds": 1}, include_dashboard=False)
+    ray.init(address="local", resources={"openpiton": 1, creds_resource(args.backend): 1}, include_dashboard=False)
     model = default_model_for_backend(args.model, args.backend)
     llm = make_llm(args.backend, **({"model": model} if model else {}))
     os.makedirs(os.path.dirname(args.db_path), exist_ok=True)

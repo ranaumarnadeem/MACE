@@ -31,6 +31,7 @@ from mace.agents import parse_tasks
 from mace.integrator import close_nodes, integrate_parallel, open_nodes
 from mace.metrics import (
     RunLabels,
+    error_status,
     finish_run,
     mark_all_recovered,
     record_failure,
@@ -141,8 +142,8 @@ def run_retry_agent(
     try:
         with usage.recording(calls):
             return _attempts(run_id, piton_root, spec, llm, db, calls, rtl_edits, design_hook)
-    except BaseException:
-        finish_run(db, run_id, "error")
+    except BaseException as error:
+        finish_run(db, run_id, error_status(error))
         raise
 
 

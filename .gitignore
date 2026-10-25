@@ -31,3 +31,8 @@ paper/*.blg
 # AI-assistant local state, such as settings and worktrees. The rule files
 # already tracked in .claude/ stay tracked.
 .claude/
+
+# Free-tier quota state, rewritten by every LLM request of a batch (the call log and the CSVs stay tracked).
+results/reframe/llm_quota.json
+results/reframe/llm_quota.json.tmp
+results/reframe/llm_quota.lock

@@ -2,7 +2,9 @@
 
 ``MACE_LLM`` selects which real chia.models backend the loop talks to:
 ``vertex`` (default, the same default as every CLI), ``opencode``,
-``claude``, or ``antigravity``. Model and other per-backend knobs are
+``claude``, ``antigravity``, or ``aistudio`` (Gemini on AI Studio's free
+tier; see mace.aistudio). ``MACE_LLM_BACKEND`` names the same choices and
+wins over ``MACE_LLM`` and over a backend argument. Model and other per-backend knobs are
 separate (``MACE_LLM_MODEL`` env var, or keyword overrides), so switching
 backends is a config change, not a call-site change -- mace.loop and
 mace.planner only ever see an LLMCallBase, never a specific class.
@@ -108,7 +110,13 @@ def default_model_for_backend(model: str | None, backend: str) -> str | None:
     """
     if model is not None:
         return model
-    return DEFAULT_VERTEX_MODEL if backend == "vertex" else None
+    return DEFAULT_VERTEX_MODEL if backend in ("vertex", "aistudio") else None
+
+
+def creds_resource(backend: str) -> str:
+    """The Ray resource a run must provide for *backend*'s calls: ``<backend>_creds``, except that the AI Studio
+    backend inherits Vertex's ``prompt`` method, which asks for ``vertex_creds``."""
+    return "vertex_creds" if backend == "aistudio" else f"{backend}_creds"
 
 
 def extract_cost_usd(query: QueryResult) -> float:
@@ -161,28 +169,40 @@ def _build_vertex(model, overrides):
     return UsageVertexLLM(**kwargs)  # raises TypeError if no model ends up set
 
 
+def _build_aistudio(model, overrides):
+    from mace.aistudio import AIStudioLLM
+
+    kwargs = {"model": model} if model else {}
+    kwargs.update(overrides)
+    return AIStudioLLM(**kwargs)  # the key comes from GEMINI_API_KEY, read in the worker at call time
+
+
 _BACKENDS = {
     "opencode": _build_opencode,
     "claude": _build_claude,
     "antigravity": _build_antigravity,
     "vertex": _build_vertex,
+    "aistudio": _build_aistudio,
 }
 
 
 def make_llm(backend: str | None = None, **overrides) -> LLMCallBase:
-    """Construct the backend named by *backend*, or the ``MACE_LLM`` env var.
+    """Construct the backend named by the ``MACE_LLM_BACKEND`` env var, else *backend*, else ``MACE_LLM``.
 
-    With neither set, the backend is ``vertex``. ``MACE_LLM_MODEL`` (if set)
-    becomes the backend's ``model``, and vertex falls back to
-    :data:`DEFAULT_VERTEX_MODEL`; *overrides* are forwarded to the backend's
-    constructor verbatim and take precedence over both, so
-    ``make_llm(model="...")`` always wins.
+    With none set, the backend is ``vertex``. ``MACE_LLM_BACKEND`` comes first, over an explicit *backend*,
+    because every script passes ``--backend vertex`` by default and the variable must still switch a run to
+    ``aistudio``; the two differ only in who pays and in the quota (see :mod:`mace.aistudio`).
+    ``MACE_LLM_MODEL`` (if set) becomes the backend's ``model``, and vertex and aistudio fall back to
+    :data:`DEFAULT_VERTEX_MODEL`; *overrides* are forwarded to the backend's constructor verbatim and take
+    precedence over both, so ``make_llm(model="...")`` always wins.
 
     Raises:
         UnknownLLMBackendError: the backend name isn't one of opencode/
-            claude/antigravity/vertex.
+            claude/antigravity/vertex/aistudio.
     """
-    backend = (backend or os.environ.get("MACE_LLM", "vertex")).lower()
+    backend = (
+        os.environ.get("MACE_LLM_BACKEND") or backend or os.environ.get("MACE_LLM", "vertex")
+    ).lower()
     builder = _BACKENDS.get(backend)
     if builder is None:
         raise UnknownLLMBackendError(

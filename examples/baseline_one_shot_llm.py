@@ -32,7 +32,7 @@ import ray
 from chia.base.ChiaFunction import get
 from chia_openpiton.openpiton_workspace import OpenPitonWorkspaceNode
 from chia_openpiton.state_def import PitonConfig
-from mace.llm import default_model_for_backend, extract_cost_usd, make_llm
+from mace.llm import creds_resource, default_model_for_backend, extract_cost_usd, make_llm
 from mace.workloads import RECOMMENDED_RTL_TIMEOUT, WORKLOADS_DIR
 
 _PROMPT_TEMPLATE = """\
@@ -130,7 +130,7 @@ def main() -> int:
     piton_root = os.path.abspath(args.piton_root)
     # address="local": see examples/mace_end_to_end.py's ray.init() comment --
     # avoids silently attaching to a stale torn-down cluster's marker.
-    ray.init(address="local", resources={"openpiton": 1, f"{args.backend}_creds": 1})
+    ray.init(address="local", resources={"openpiton": 1, creds_resource(args.backend): 1})
 
     llm = make_llm(args.backend, **({"model": args.model} if args.model else {}))
 

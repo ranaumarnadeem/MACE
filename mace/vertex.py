@@ -18,6 +18,7 @@ failing, spends tokens that these counts miss.
 
 from __future__ import annotations
 
+import contextlib
 import threading
 
 from chia.models.vertex import VertexGeminiLLM
@@ -52,7 +53,24 @@ def usage_from_responses(model: str, responses: list) -> dict:
 
 
 class UsageVertexLLM(VertexGeminiLLM):
-    """``VertexGeminiLLM`` whose replies are :class:`~mace.llm.VertexQueryResult`."""
+    """``VertexGeminiLLM`` whose replies are :class:`~mace.llm.VertexQueryResult`.
+
+    Three hooks let a subclass talk to another Gemini endpoint with the same request config and the same
+    token accounting: :meth:`_client_patch` (how CHIA's ``genai.Client`` is made), :meth:`_issue` (each
+    ``generate_content`` request), and :meth:`_usage_extra` (fields added to the reply's ``usage``).
+    """
+
+    def _client_patch(self):
+        """A context manager around one call; the default changes nothing."""
+        return contextlib.nullcontext()
+
+    def _issue(self, original, models_self, *args, **kwargs):
+        """Send one ``generate_content`` request through *original*; the default sends it as it is."""
+        return original(models_self, *args, **kwargs)
+
+    def _usage_extra(self) -> dict:
+        """Fields merged over the reply's ``usage`` when the call ends; the default adds none."""
+        return {}
 
     def _run_generate(self, user_message, tools=None):
         from google.genai import models as genai_models
@@ -70,20 +88,22 @@ class UsageVertexLLM(VertexGeminiLLM):
                     kwargs["config"] = config.model_copy(
                         update={"thinking_config": types.ThinkingConfig(thinking_budget=budget)}
                     )
-                response = original(models_self, *args, **kwargs)
+                response = self._issue(original, models_self, *args, **kwargs)
                 responses.append(response)
                 return response
 
             genai_models.Models.generate_content = recording_generate_content
             try:
-                reply = super()._run_generate(user_message, tools)
+                with self._client_patch():
+                    reply = super()._run_generate(user_message, tools)
             finally:
                 genai_models.Models.generate_content = original
+            usage = {**usage_from_responses(self.model, responses), **self._usage_extra()}
         return VertexQueryResult(
             result=reply.result,
             returncode=reply.returncode,
             stderr=reply.stderr,
             stream_result=reply.stream_result,
             success=reply.success,
-            usage=usage_from_responses(self.model, responses),
+            usage=usage,
         )
