@@ -35,7 +35,7 @@ from chia.database.sqlite_node import SQLiteNode
 
 from chia_openpiton.state_def import PitonConfig
 from chia_openpiton.tools import PitonToolServer
-from mace import generic_core, usage
+from mace import carry, generic_core, usage
 from mace.fast_path import collapse_single_design
 from mace.integrator import close_nodes, integrate_parallel, open_nodes
 from mace.llm import thinking_budget
@@ -46,6 +46,7 @@ from mace.metrics import (
     finish_run,
     mark_all_recovered,
     record_failure,
+    record_carry,
     record_fast_path,
     record_iteration,
     record_llm_calls,
@@ -202,6 +203,38 @@ def gate_passed(spec: MaceSpec, options: LoopOptions, result: StepResult) -> boo
 def _last_built_edits(results) -> StepResult | None:
     """The last of *results* whose build carried RTL edits and succeeded."""
     return next((r for r in reversed(results) if r.edits and r.build.success), None)
+
+
+def _last_failed_edits(results) -> StepResult | None:
+    """The last of *results* whose build carried RTL edits and failed."""
+    return next((r for r in reversed(results) if r.edits and not r.build.success), None)
+
+
+def _carry_failed_edits(
+    db, run_id: str, iteration: int, result: StepResult, carried: dict[str, str],
+    previous_errors: tuple[carry.BuildError, ...] | None,
+) -> tuple[dict[str, str], str]:
+    """Decide whether the edits of *result*, whose build failed, stay applied (see :mod:`mace.carry`), record the
+    decision, and return the edits for the next iteration with the note the planner reads ("" when they drop)."""
+    if carry.enabled():
+        decision = carry.decide(result.edits, previous_errors, carry.parse_errors(result.build.errors))
+    else:
+        decision = carry.CarryDecision(False, "MACE_CARRY_FAILED_EDITS is 0", None, None)
+    record_carry(db, run_id, iteration, result.task.id, decision, tuple(result.edits))
+    logger.info(
+        "run %s iteration %d: %s %d edited file(s) of task %s: %s", run_id, iteration,
+        "carrying" if decision.carry else "dropping", len(result.edits), result.task.id, decision.reason,
+    )
+    if not decision.carry:
+        return carried, ""
+    files = ", ".join(sorted(result.edits))
+    opening = f"Task {result.task.id}'s RTL edits fixed the build error at {decision.before}, and the build"
+    if decision.before is None:
+        opening = f"Task {result.task.id}'s RTL edits changed the build, which"
+    return dict(result.edits), (
+        f"{opening} now stops at {decision.after}. The edits stay applied to {files} for every task of the next "
+        "plan. Fix the new error; do not redo them."
+    )
 
 
 def _rtl_context(feedback_history: list[str], last_evidence: str) -> str:
@@ -374,6 +407,8 @@ def _run_started_loop(
     required = objective_defines(spec.objective)
     # RTL edits the next iteration's tasks start from (options.carry_edits).
     carried: dict[str, str] = {}
+    # The errors of the last iteration's first failed build (None when it built), what mace.carry compares to.
+    previous_errors: tuple[carry.BuildError, ...] | None = None
 
     # Built on first use, inside the loop below (not here): a run that
     # fails at the planning stage before ever reaching integrate_parallel
@@ -471,12 +506,23 @@ def _run_started_loop(
                     status = "passed"
                     break
                 built = _last_built_edits(results) if options.carry_edits else None
-                if built is not None and built.edits != carried:
-                    carried = dict(built.edits)
-                    feedback_history.append(
-                        f"Task {built.task.id}'s RTL edits built, so they stay applied for every task of the next "
-                        f"plan: {', '.join(sorted(carried))}. Change them with an rtl task; do not start over."
+                if built is not None:
+                    record_carry(
+                        db, run_id, iteration, built.task.id,
+                        carry.CarryDecision(True, "the build succeeded", None, None), tuple(built.edits),
                     )
+                    if built.edits != carried:
+                        carried = dict(built.edits)
+                        feedback_history.append(
+                            f"Task {built.task.id}'s RTL edits built, so they stay applied for every task of the next "
+                            f"plan: {', '.join(sorted(carried))}. Change them with an rtl task; do not start over."
+                        )
+                elif options.carry_edits and (unbuilt := _last_failed_edits(results)) is not None:
+                    carried, note = _carry_failed_edits(
+                        db, run_id, iteration, unbuilt, carried, previous_errors
+                    )
+                    if note:
+                        feedback_history.append(note)
 
                 failed = next((r for r in results if not r.passed), None)
                 if failed is None:
@@ -488,6 +534,7 @@ def _run_started_loop(
 
                 had_a_failure = True
                 last_evidence = failure_evidence(failed)
+                previous_errors = None if failed.build.success else carry.parse_errors(failed.build.errors)
                 if options.triage == "llm":
                     narrowed = Narrowing(SKIPPED)
                     if options.narrowing and nodes:

@@ -37,7 +37,7 @@ from mace.codesign.area import area_notes, design_area
 from mace.codesign.run import run_codesign
 from mace.codesign.rtlsearch import RtlProposer, run_rtlsearch
 from mace.codesign.search import BayesianSearch, GridSearch, LLMProposer, RandomSearch
-from mace import directed
+from mace import carry, directed
 from mace.eval.directed import check_tests, compose, keep_defines, run_testgen, test_first
 from mace.eval.faults import FAULTS, first_design_breaker, first_plan_breaker
 from mace.eval.source_faults import faulted, restore
@@ -293,6 +293,7 @@ def environment_meta(piton_roots: tuple[str, ...], backend: str | None, model: s
         "model": model,
         "host": socket.gethostname(),
         "makeflags": os.environ.get("MAKEFLAGS", ""),
+        "carry_failed_edits": carry.enabled(),
     }
     meta["mace_commit"] = _probe(lambda: _git(repo, "rev-parse", "HEAD"))
     meta["mace_dirty"] = _probe(lambda: bool(_git(repo, "status", "--porcelain", "--untracked-files=no")))

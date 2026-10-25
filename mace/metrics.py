@@ -153,6 +153,18 @@ CREATE TABLE IF NOT EXISTS probes (
     PRIMARY KEY (run_id, iteration, probe)
 );
 
+CREATE TABLE IF NOT EXISTS carried_edits (
+    run_id TEXT NOT NULL,
+    iteration INTEGER NOT NULL,
+    task_id TEXT NOT NULL,
+    carried INTEGER NOT NULL,
+    reason TEXT NOT NULL,
+    files TEXT NOT NULL,
+    error_before TEXT,
+    error_after TEXT,
+    PRIMARY KEY (run_id, iteration)
+);
+
 CREATE TABLE IF NOT EXISTS fast_paths (
     run_id TEXT NOT NULL,
     iteration INTEGER NOT NULL,
@@ -486,6 +498,22 @@ def record_fast_path(db: SQLiteNode, run_id: str, iteration: int, kept: str, dro
     db.execute(
         "INSERT OR REPLACE INTO fast_paths (run_id, iteration, kept, dropped) VALUES (?, ?, ?, ?)",
         (run_id, iteration, kept, json.dumps(list(dropped))),
+    )
+
+
+def record_carry(
+    db: SQLiteNode, run_id: str, iteration: int, task_id: str, decision, files: tuple[str, ...]
+) -> None:
+    """What the loop did with the RTL edits of an iteration's last task that carried any: kept them for the next
+    iteration or dropped them, why, which files they touch, and the first build error before and after
+    (see :mod:`mace.carry`)."""
+    db.execute(
+        "INSERT OR REPLACE INTO carried_edits "
+        "(run_id, iteration, task_id, carried, reason, files, error_before, error_after) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+        (
+            run_id, iteration, task_id, int(decision.carry), decision.reason, json.dumps(sorted(files)),
+            str(decision.before) if decision.before else None, str(decision.after) if decision.after else None,
+        ),
     )
 
 
