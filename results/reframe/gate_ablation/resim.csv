@@ -1,0 +1,12 @@
+run_task,changes,R5_rerun,R2,R3,full_verdict,tile0_verdict,first8_verdict
+pico-2x2-addi,none,reject,reject,,addi.S:timeout,addi.S:timeout,
+pico-2x2-sh-rtlbug,RTL defines added: CONFIG_DISABLE_BIST_CLEAR,reject,reject,,sh.S:fail,sh.S:fail,
+pico-2x2-mulhsu-rtlbug,RTL defines added: CONFIG_DISABLE_BIST_CLEAR,reject,reject,,mulhsu.S:fail,mulhsu.S:fail,
+pico-2x2-srai-rtlbug,RTL defines added: CONFIG_DISABLE_BIST_CLEAR,reject,reject,,srai.S:fail,srai.S:fail,
+pico-2x2-jal-rtlfault,RTL defines added: CONFIG_DISABLE_BIST_CLEAR,build_failed,build_failed,,no run,no run,
+pico-2x2-mul-rtlfault,RTL defines added: CONFIG_DISABLE_BIST_CLEAR,build_failed,build_failed,,no run,no run,
+pico-4x2-addi,none,reject,reject,,addi.S:timeout,addi.S:timeout,
+ariane-2x2-barrier,"l15=16384,8 (default 8192,4)",reject,reject,,barrier_atomic.c:timeout,barrier_atomic.c:timeout,
+ariane-2x2-barrier-amobug,none,reject,reject,,barrier_atomic.c:timeout,barrier_atomic.c:timeout,
+ariane-2x2-accu,"RTL defines added: CONFIG_DISABLE_BIST_CLEAR; l15=16384,8 (default 8192,4); l1d=16384,8 (default 8192,4); l1i=32768,8 (default 16384,4); l2=131072,8 (default 65536,4)",reject,reject,,accu_test.c:timeout,accu_test.c:timeout,
+ariane-2x2-lrsc,"RTL defines added: CONFIG_ENABLE_FULL_LRSC_COHERENCE; l15=8192,8 (default 8192,4)",reject,,,lrsc_test.c:timeout,,

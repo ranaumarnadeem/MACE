@@ -1,0 +1,88 @@
+db,task,core,mesh,method,repeat,run_id,status,iterations,wall_s,failed_iterations,pattern,build_error_iterations,no_fetch_iterations,fetched_hang_iterations
+v4,integrate-ibex-2x2,ibex,2x2,mace,1,abf2e4474b3d,passed,5,841,4,,2,2,0
+v4,integrate-ibex-2x2,ibex,2x2,mace,2,34e5adcaecbc,passed,1,572,0,,0,0,0
+v4,integrate-ibex-2x2,ibex,2x2,mace,3,462681d24e7c,budget_exceeded,5,573,5,"mixed: no core fetched, wrapper build error",4,1,0
+v4,integrate-ibex-2x2,ibex,2x2,mace,4,6a8a387e9331,budget_exceeded,5,466,5,every iteration: no core fetched,0,5,0
+v4,integrate-ibex-2x2,ibex,2x2,mace,5,e5befd8639a3,budget_exceeded,5,474,5,every iteration: no core fetched,0,5,0
+v4,integrate-ibex-4x4,ibex,4x4,mace,1,8218eedb4567,budget_exceeded,5,1745,5,"mixed: wrapper build error, no core fetched",3,2,0
+v4,integrate-ibex-4x4,ibex,4x4,mace,2,378812020629,budget_exceeded,5,4028,5,"mixed: wrapper build error, no core fetched",1,4,0
+v4,integrate-ibex-4x4,ibex,4x4,mace,3,30ce6e5d23c5,budget_exceeded,5,745,5,every iteration: wrapper build error,5,0,0
+v4,integrate-picorv32_wb-2x2,picorv32_wb,2x2,mace,1,f0884bb6db5b,budget_exceeded,5,635,5,"mixed: no core fetched, wrapper build error",4,1,0
+v4,integrate-picorv32_wb-2x2,picorv32_wb,2x2,mace,2,0dcfd2024657,passed,1,254,0,,0,0,0
+v4,integrate-picorv32_wb-2x2,picorv32_wb,2x2,mace,3,c7e4c28ae6ac,passed,3,365,2,,2,0,0
+v4,integrate-picorv32_wb-2x2,picorv32_wb,2x2,mace,4,8005adf448a9,budget_exceeded,5,437,5,"mixed: no core fetched, wrapper build error",3,2,0
+v4,integrate-picorv32_wb-2x2,picorv32_wb,2x2,mace,5,7e7bc7115b47,passed,2,414,1,,1,0,0
+v4,integrate-picorv32_wb-4x4,picorv32_wb,4x4,mace,1,ef8c89d5733c,passed,3,1037,2,,2,0,0
+v4,integrate-picorv32_wb-4x4,picorv32_wb,4x4,mace,2,ac0ec0f46764,budget_exceeded,5,1968,5,"mixed: wrapper build error, no core fetched",2,3,0
+v4,integrate-picorv32_wb-4x4,picorv32_wb,4x4,mace,3,8d4bb7450f40,budget_exceeded,5,1470,5,"mixed: wrapper build error, fetched, never finished",4,0,1
+v4,integrate-serv-2x2,serv,2x2,mace,1,dec5210ef455,passed,4,981,3,,0,1,2
+v4,integrate-serv-2x2,serv,2x2,mace,2,3f111b889701,passed,1,314,0,,0,0,0
+v4,integrate-serv-2x2,serv,2x2,mace,3,fcfb1dffa0e3,budget_exceeded,5,1062,5,"mixed: no core fetched, fetched, never finished",0,3,2
+v4,integrate-serv-2x2,serv,2x2,mace,4,b89cfd8b90b1,budget_exceeded,5,833,5,"mixed: wrapper build error, fetched, never finished",2,0,3
+v4,integrate-serv-2x2,serv,2x2,mace,5,914051c29b5a,passed,5,791,5,,2,2,1
+v4,integrate-serv-2x2,serv,2x2,no_carry_edits,1,62201f54842a,passed,2,396,1,,0,1,0
+v4,integrate-serv-2x2,serv,2x2,no_carry_edits,2,1f81977f4d5a,passed,2,643,2,,1,1,0
+v4,integrate-serv-2x2,serv,2x2,no_carry_edits,3,d2d8f22ad05f,passed,2,367,1,,0,1,0
+v4,integrate-serv-2x2,serv,2x2,no_carry_edits,4,c113e93f7fc8,budget_exceeded,5,1451,5,"mixed: no core fetched, fetched, never finished",0,2,3
+v4,integrate-serv-2x2,serv,2x2,no_carry_edits,5,4c149d4c9ce9,passed,4,835,4,,3,1,0
+v4,integrate-serv-4x4,serv,4x4,mace,1,aaf140be8a41,passed,1,1843,0,,0,0,0
+v4,integrate-serv-4x4,serv,4x4,mace,2,9e8c5f912025,passed,2,1853,1,,1,0,0
+v4,integrate-serv-4x4,serv,4x4,mace,3,a6a636cb684a,passed,3,2065,2,,1,1,0
+v4,integrate-vexriscv-2x2,vexriscv,2x2,mace,1,70722d441364,passed,1,262,0,,0,0,0
+v4,integrate-vexriscv-2x2,vexriscv,2x2,mace,2,6c77849faa39,passed,2,523,1,,0,1,0
+v4,integrate-vexriscv-2x2,vexriscv,2x2,mace,3,c05d8cefd200,passed,5,835,4,,3,1,0
+v4,integrate-vexriscv-2x2,vexriscv,2x2,mace,4,339efa213bcd,budget_exceeded,5,626,5,"mixed: wrapper build error, no core fetched",4,1,0
+v4,integrate-vexriscv-2x2,vexriscv,2x2,mace,5,24eedb9cd273,passed,1,684,1,,0,1,0
+v4,integrate-vexriscv-4x4,vexriscv,4x4,mace,1,623bc12fdf0f,passed,1,869,0,,0,0,0
+v4,integrate-vexriscv-4x4,vexriscv,4x4,mace,2,8cf29361f264,passed,2,950,2,,2,0,0
+v4,integrate-vexriscv-4x4,vexriscv,4x4,mace,3,f066b1d5b133,budget_exceeded,5,1824,5,"mixed: no core fetched, wrapper build error",3,2,0
+v5,integrate-ibex-2x2,ibex,2x2,mace,1,0ab1ea1b9ee6,budget_exceeded,5,1035,5,"mixed: no core fetched, wrapper build error",3,2,0
+v5,integrate-ibex-2x2,ibex,2x2,mace,2,eed43adef883,budget_exceeded,5,1120,5,"mixed: no core fetched, wrapper build error",1,4,0
+v5,integrate-ibex-2x2,ibex,2x2,mace,3,b28bcbc2307b,passed,3,463,2,,2,0,0
+v5,integrate-ibex-2x2,ibex,2x2,mace,4,43f43153eec7,budget_exceeded,5,468,5,"mixed: wrapper build error, no core fetched",1,4,0
+v5,integrate-ibex-2x2,ibex,2x2,mace,5,0866047bda87,passed,4,929,3,,0,3,0
+v5,integrate-serv-2x2,serv,2x2,mace,1,15ac51d79044,budget_exceeded,5,1103,5,"mixed: no core fetched, fetched, never finished",0,3,2
+v5,integrate-serv-2x2,serv,2x2,mace,2,e499c00b8135,budget_exceeded,5,698,8,"mixed: no core fetched, wrapper build error",3,5,0
+v5,integrate-serv-2x2,serv,2x2,mace,3,006d3fbb51a4,passed,4,498,3,,3,0,0
+v5,integrate-serv-2x2,serv,2x2,mace,4,f4a29d719a1b,budget_exceeded,5,665,5,"mixed: fetched, never finished, wrapper build error",2,0,3
+v5,integrate-serv-2x2,serv,2x2,mace,5,a55b07bc3187,passed,2,618,4,,0,4,0
+v5,integrate-serv-4x4,serv,4x4,mace,1,e33e20103029,budget_exceeded,5,2346,5,"mixed: fetched, never finished, wrapper build error",3,0,2
+v5,integrate-serv-4x4,serv,4x4,mace,2,6305f5701a90,passed,1,4839,0,,0,0,0
+v5,integrate-serv-4x4,serv,4x4,mace,3,5b8269360457,budget_exceeded,5,4418,8,"mixed: no core fetched, fetched, never finished, wrapper build error",2,4,2
+v6,integrate-ibex-2x2,ibex,2x2,mace,1,a27e52ae06ff,budget_exceeded,5,714,5,every iteration: no core fetched,0,5,0
+v6,integrate-ibex-2x2,ibex,2x2,mace,2,96b03af5ab76,passed,2,397,1,,1,0,0
+v6,integrate-ibex-2x2,ibex,2x2,mace,3,44e4760489bb,budget_exceeded,5,884,5,"mixed: wrapper build error, no core fetched",1,4,0
+v6,integrate-ibex-2x2,ibex,2x2,mace,4,3276cc53df47,passed,3,492,2,,2,0,0
+v6,integrate-ibex-2x2,ibex,2x2,mace,5,1c6627bb47c3,passed,1,166,0,,0,0,0
+v6,integrate-ibex-4x4,ibex,4x4,mace,1,b93828d6309a,budget_exceeded,5,644,5,every iteration: wrapper build error,5,0,0
+v6,integrate-ibex-4x4,ibex,4x4,mace,2,eb35ee9d1020,budget_exceeded,5,2484,5,every iteration: no core fetched,0,5,0
+v6,integrate-ibex-4x4,ibex,4x4,mace,3,4243a52bd540,budget_exceeded,5,63459,5,"mixed: wrapper build error, no core fetched",2,3,0
+v6,integrate-picorv32_wb-2x2,picorv32_wb,2x2,mace,1,d887d1bea0dc,passed,2,363,1,,1,0,0
+v6,integrate-picorv32_wb-2x2,picorv32_wb,2x2,mace,2,89c08fbfefa1,budget_exceeded,5,544,5,every iteration: wrapper build error,5,0,0
+v6,integrate-picorv32_wb-2x2,picorv32_wb,2x2,mace,3,a1fd4716dd48,passed,2,623,1,,1,0,0
+v6,integrate-picorv32_wb-2x2,picorv32_wb,2x2,mace,4,18b67b486da1,budget_exceeded,5,2238,5,"mixed: wrapper build error, no core fetched",3,2,0
+v6,integrate-picorv32_wb-2x2,picorv32_wb,2x2,mace,5,39c230e5863b,budget_exceeded,5,11159,5,"mixed: wrapper build error, no core fetched, build timeout",1,3,0
+v6,integrate-picorv32_wb-4x4,picorv32_wb,4x4,mace,1,d93d896ef1d9,budget_exceeded,5,614,5,every iteration: wrapper build error,5,0,0
+v6,integrate-picorv32_wb-4x4,picorv32_wb,4x4,mace,2,4347a021defa,passed,1,598,0,,0,0,0
+v6,integrate-picorv32_wb-4x4,picorv32_wb,4x4,mace,3,22268509cdbd,budget_exceeded,5,1300,5,"mixed: wrapper build error, no core fetched",4,1,0
+v6,integrate-serv-2x2,serv,2x2,mace,1,33dc70113656,passed,1,159,0,,0,0,0
+v6,integrate-serv-2x2,serv,2x2,mace,2,7702e007a8df,budget_exceeded,5,986,5,"mixed: fetched, never finished, wrapper build error",2,0,3
+v6,integrate-serv-2x2,serv,2x2,mace,3,2a177bdf6415,budget_exceeded,5,702,5,"mixed: wrapper build error, fetched, never finished",3,0,2
+v6,integrate-serv-2x2,serv,2x2,mace,4,5665e24af9ef,budget_exceeded,5,555,5,"mixed: wrapper build error, fetched, never finished",2,0,3
+v6,integrate-serv-2x2,serv,2x2,mace,5,dd2a05566df6,passed,1,210,0,,0,0,0
+v6,integrate-serv-2x2,serv,2x2,no_carry_edits,1,2af353a7c69c,passed,2,381,1,,1,0,0
+v6,integrate-serv-2x2,serv,2x2,no_carry_edits,2,762f1179ef50,passed,5,1677,4,,1,1,2
+v6,integrate-serv-2x2,serv,2x2,no_carry_edits,3,d75057141c2f,budget_exceeded,5,1376,5,"mixed: fetched, never finished, wrapper build error",2,0,3
+v6,integrate-serv-2x2,serv,2x2,no_carry_edits,4,0b6fbf21e76b,budget_exceeded,5,745,5,"mixed: wrapper build error, no core fetched",4,1,0
+v6,integrate-serv-2x2,serv,2x2,no_carry_edits,5,056d35a14699,budget_exceeded,5,1568,5,"mixed: wrapper build error, fetched, never finished",2,0,3
+v6,integrate-serv-4x4,serv,4x4,mace,1,e1267f0164fb,budget_exceeded,5,2226,5,"mixed: wrapper build error, no core fetched, fetched, never finished",2,1,2
+v6,integrate-serv-4x4,serv,4x4,mace,2,c75afa39406f,budget_exceeded,5,2770,5,"every iteration: fetched, never finished",0,0,5
+v6,integrate-serv-4x4,serv,4x4,mace,3,bcb3c942426a,budget_exceeded,5,514,5,every iteration: wrapper build error,5,0,0
+v6,integrate-vexriscv-2x2,vexriscv,2x2,mace,1,534ce6bdf7d7,passed,5,892,4,,3,1,0
+v6,integrate-vexriscv-2x2,vexriscv,2x2,mace,2,688c13aeb442,passed,1,1565,0,,0,0,0
+v6,integrate-vexriscv-2x2,vexriscv,2x2,mace,3,835886f91342,passed,2,1651,1,,1,0,0
+v6,integrate-vexriscv-2x2,vexriscv,2x2,mace,4,4126b4a660c9,budget_exceeded,5,1112,5,"mixed: wrapper build error, no core fetched",4,1,0
+v6,integrate-vexriscv-2x2,vexriscv,2x2,mace,5,b5c6de83734b,budget_exceeded,5,1024,5,every iteration: wrapper build error,5,0,0
+v6,integrate-vexriscv-4x4,vexriscv,4x4,mace,1,d72c8d8afa7b,budget_exceeded,5,1803,5,"mixed: wrapper build error, no core fetched",4,1,0
+v6,integrate-vexriscv-4x4,vexriscv,4x4,mace,2,250a9b4ecb48,passed,1,912,0,,0,0,0
+v6,integrate-vexriscv-4x4,vexriscv,4x4,mace,3,5af38c64bc09,passed,1,597,0,,0,0,0

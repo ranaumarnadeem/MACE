@@ -1,0 +1,27 @@
+suite,task,passed,status,wall_s,build_s,run_s,date,commit,host,verilator,source,run_id
+main suite,ariane-2x2-barrier,True,passed,222.7,209.4,13.2,2026-10-02,28d8231,Umar,Verilator 5.020 2024-01-01 rev (Debian 5.020-1),expert.db,38c6dd92a88d
+main suite,ariane-4x4-barrier,True,passed,934.1,833.8,100.2,2026-10-02,28d8231,Umar,Verilator 5.020 2024-01-01 rev (Debian 5.020-1),expert.db,d7c676e6ef23
+main suite,pico-2x2-addi,True,passed,75.3,74.4,0.7,2026-10-02,28d8231,Umar,Verilator 5.020 2024-01-01 rev (Debian 5.020-1),expert.db,9e3e6914b9f7
+main suite,pico-4x4-addi,True,passed,259.3,241.8,17.3,2026-10-02,28d8231,Umar,Verilator 5.020 2024-01-01 rev (Debian 5.020-1),expert.db,a6f1684d0b81
+main suite,ariane-4x2-barrier,True,passed,426.6,393.3,33.1,2026-10-02,28d8231,Umar,Verilator 5.020 2024-01-01 rev (Debian 5.020-1),expert.db,e2971eac74db
+main suite,pico-4x2-addi,True,passed,131.6,129.6,1.8,2026-10-02,28d8231,Umar,Verilator 5.020 2024-01-01 rev (Debian 5.020-1),expert.db,9c05c14dd797
+main suite,ariane-2x2-scatter-gather,True,passed,220.7,208.3,12.3,2026-10-02,28d8231,Umar,Verilator 5.020 2024-01-01 rev (Debian 5.020-1),expert.db,e7a2dd37d51a
+main suite,ariane-2x2-producer-consumer,True,passed,224.5,209.8,14.6,2026-10-02,28d8231,Umar,Verilator 5.020 2024-01-01 rev (Debian 5.020-1),expert.db,c66c1571061d
+main suite,ariane-2x2-hello,True,passed,469.8,209.3,260.3,2026-10-02,28d8231,Umar,Verilator 5.020 2024-01-01 rev (Debian 5.020-1),expert.db,3c667e4ff72c
+main suite,ariane-2x2-lrsc-single,True,passed,237.1,206.8,29.9,2026-10-02,28d8231,Umar,Verilator 5.020 2024-01-01 rev (Debian 5.020-1),expert.db,737370603f8f
+main suite,ariane-2x2-accu,True,passed,360.6,208.6,151.7,2026-10-02,28d8231,Umar,Verilator 5.020 2024-01-01 rev (Debian 5.020-1),expert.db,9354297fa32c
+main suite,pico-2x2-lw,True,passed,76.6,75.5,0.8,2026-10-02,28d8231,Umar,Verilator 5.020 2024-01-01 rev (Debian 5.020-1),expert.db,370c17ebde9f
+main suite,pico-2x2-jal,True,passed,76.1,75.5,0.5,2026-10-02,28d8231,Umar,Verilator 5.020 2024-01-01 rev (Debian 5.020-1),expert.db,ec61dd37ba6e
+main suite,pico-2x2-mul,True,passed,75.7,74.7,0.8,2026-10-02,28d8231,Umar,Verilator 5.020 2024-01-01 rev (Debian 5.020-1),expert.db,3b3fe3e6dbc0
+main suite,pico-2x2-beq,True,passed,75.8,74.9,0.7,2026-10-02,28d8231,Umar,Verilator 5.020 2024-01-01 rev (Debian 5.020-1),expert.db,1a45ea8cff84
+main suite,ariane-2x2-hello-many,True,passed,236.9,213.6,23.0,2026-10-02,28d8231,Umar,Verilator 5.020 2024-01-01 rev (Debian 5.020-1),expert.db,b591694bc08b
+main suite,ariane-2x2-shared-var,True,passed,273.6,213.2,60.2,2026-10-02,28d8231,Umar,Verilator 5.020 2024-01-01 rev (Debian 5.020-1),expert.db,e5858cfab377
+main suite,ariane-2x2-lrsc,True,passed,256.1,209.1,46.8,2026-10-02,28d8231,Umar,Verilator 5.020 2024-01-01 rev (Debian 5.020-1),expert.db,314e0a3f5688
+main suite,ariane-2x2-two-programs,True,passed,243.9,207.8,35.9,2026-10-02,28d8231,Umar,Verilator 5.020 2024-01-01 rev (Debian 5.020-1),expert.db,49f98198d33a
+T1,sparc-1x1-princeton,True,passed,64.7,61.9,2.5,2026-10-21,666d5e8,mace-eval-5small,Verilator 5.052 2026-09-05 rev v5.052,vm5/small/t1_expert_v4b.db,473759754a31
+T1,sparc-1x1-uart,True,passed,66.0,58.7,7.0,2026-10-21,666d5e8,mace-eval-5small,Verilator 5.052 2026-09-05 rev v5.052,vm5/small/t1_expert_v4b.db,eaed2f4b0bd1
+T1,sparc-2x1-exu-add,True,passed,96.0,89.2,6.5,2026-10-21,666d5e8,mace-eval-5small,Verilator 5.052 2026-09-05 rev v5.052,vm5/small/t1_expert_v4b.db,f1af1e67cd20
+T1,sparc-2x1-isameline,True,passed,98.1,92.8,5.0,2026-10-21,666d5e8,mace-eval-5small,Verilator 5.052 2026-09-05 rev v5.052,vm5/small/t1_expert_v4b.db,c936ceb99553
+T1,sparc-4x1-mutex,True,passed,184.6,153.9,29.9,2026-10-21,666d5e8,mace-eval-5small,Verilator 5.052 2026-09-05 rev v5.052,vm5/small/t1_expert_v4b.db,7d4c02879de9
+T1,sparc-4x1-prod-cons,True,passed,192.3,154.3,37.4,2026-10-21,666d5e8,mace-eval-5small,Verilator 5.052 2026-09-05 rev v5.052,vm5/small/t1_expert_v4b.db,84fbc2c73188
+T1,sparc-2x2-mutex,True,passed,195.3,160.5,34.4,2026-10-21,666d5e8,mace-eval-5small,Verilator 5.052 2026-09-05 rev v5.052,vm5/small/t1_expert_v4b.db,f0cc5d99ab05

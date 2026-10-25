@@ -1,0 +1,22 @@
+utc,commit,item,task,changes,variant,mask,build_ok,build_reused,verdict,passed,wall_s
+2026-10-25 10:58:32,e1af9b1,pico-2x2-addi#0,pico-2x2-addi,none,full,default,True,False,addi.S:timeout,False,130.5
+2026-10-25 10:59:06,e1af9b1,pico-2x2-addi#0,pico-2x2-addi,none,tile0,0001,True,True,addi.S:timeout,False,33.9
+2026-10-25 11:00:39,e1af9b1,pico-2x2-sh-rtlbug#0,pico-2x2-sh-rtlbug,RTL defines added: CONFIG_DISABLE_BIST_CLEAR,full,default,True,False,sh.S:fail,False,92.8
+2026-10-25 11:00:40,e1af9b1,pico-2x2-sh-rtlbug#0,pico-2x2-sh-rtlbug,RTL defines added: CONFIG_DISABLE_BIST_CLEAR,tile0,0001,True,True,sh.S:fail,False,0.8
+2026-10-25 11:02:07,e1af9b1,pico-2x2-mulhsu-rtlbug#0,pico-2x2-mulhsu-rtlbug,RTL defines added: CONFIG_DISABLE_BIST_CLEAR,full,default,True,False,mulhsu.S:fail,False,87.1
+2026-10-25 11:02:08,e1af9b1,pico-2x2-mulhsu-rtlbug#0,pico-2x2-mulhsu-rtlbug,RTL defines added: CONFIG_DISABLE_BIST_CLEAR,tile0,0001,True,True,mulhsu.S:fail,False,0.8
+2026-10-25 11:03:38,e1af9b1,pico-2x2-srai-rtlbug#0,pico-2x2-srai-rtlbug,RTL defines added: CONFIG_DISABLE_BIST_CLEAR,full,default,True,False,srai.S:fail,False,89.9
+2026-10-25 11:03:39,e1af9b1,pico-2x2-srai-rtlbug#0,pico-2x2-srai-rtlbug,RTL defines added: CONFIG_DISABLE_BIST_CLEAR,tile0,0001,True,True,srai.S:fail,False,0.8
+2026-10-25 11:03:50,e1af9b1,pico-2x2-jal-rtlfault#0,pico-2x2-jal-rtlfault,RTL defines added: CONFIG_DISABLE_BIST_CLEAR,full,default,False,False,no run,False,11.5
+2026-10-25 11:04:04,e1af9b1,pico-2x2-jal-rtlfault#0,pico-2x2-jal-rtlfault,RTL defines added: CONFIG_DISABLE_BIST_CLEAR,tile0,0001,False,False,no run,False,14.2
+2026-10-25 11:04:18,e1af9b1,pico-2x2-mul-rtlfault#0,pico-2x2-mul-rtlfault,RTL defines added: CONFIG_DISABLE_BIST_CLEAR,full,default,False,False,no run,False,14.0
+2026-10-25 11:04:33,e1af9b1,pico-2x2-mul-rtlfault#0,pico-2x2-mul-rtlfault,RTL defines added: CONFIG_DISABLE_BIST_CLEAR,tile0,0001,False,False,no run,False,14.2
+2026-10-25 11:10:15,e1af9b1,pico-4x2-addi#0,pico-4x2-addi,none,full,default,True,False,addi.S:timeout,False,340.6
+2026-10-25 11:12:11,e1af9b1,pico-4x2-addi#0,pico-4x2-addi,none,tile0,00000001,True,True,addi.S:timeout,False,113.5
+2026-10-25 11:25:47,e1af9b1,ariane-2x2-barrier#0,ariane-2x2-barrier,"l15=16384,8 (default 8192,4)",full,default,True,False,barrier_atomic.c:timeout,False,791.3
+2026-10-25 11:33:33,e1af9b1,ariane-2x2-barrier#0,ariane-2x2-barrier,"l15=16384,8 (default 8192,4)",tile0,0001,True,True,barrier_atomic.c:timeout,False,451.5
+2026-10-25 11:40:52,e1af9b1,ariane-2x2-barrier-amobug#0,ariane-2x2-barrier-amobug,none,full,default,True,False,barrier_atomic.c:timeout,False,420.8
+2026-10-25 11:42:34,e1af9b1,ariane-2x2-barrier-amobug#0,ariane-2x2-barrier-amobug,none,tile0,0001,True,True,barrier_atomic.c:timeout,False,98.8
+2026-10-25 11:56:36,e1af9b1,ariane-2x2-accu#0,ariane-2x2-accu,"RTL defines added: CONFIG_DISABLE_BIST_CLEAR; l15=16384,8 (default 8192,4); l1d=16384,8 (default 8192,4); l1i=32768,8 (default 16384,4); l2=131072,8 (default 65536,4)",full,default,True,False,accu_test.c:timeout,False,811.6
+2026-10-25 12:07:57,e1af9b1,ariane-2x2-accu#0,ariane-2x2-accu,"RTL defines added: CONFIG_DISABLE_BIST_CLEAR; l15=16384,8 (default 8192,4); l1d=16384,8 (default 8192,4); l1i=32768,8 (default 16384,4); l2=131072,8 (default 65536,4)",tile0,0001,True,True,accu_test.c:timeout,False,659.6
+2026-10-25 12:37:51,e1af9b1,ariane-2x2-lrsc#0,ariane-2x2-lrsc,"RTL defines added: CONFIG_ENABLE_FULL_LRSC_COHERENCE; l15=8192,8 (default 8192,4)",full,default,True,False,lrsc_test.c:timeout,False,1729.8

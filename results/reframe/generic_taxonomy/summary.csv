@@ -1,0 +1,22 @@
+db,core,mesh,method,runs,passed,failed_runs,wrapper build error (iterations),wrapper build error (runs hit),build timeout (iterations),build timeout (runs hit),no core fetched (iterations),no core fetched (runs hit),"fetched, never finished (iterations)","fetched, never finished (runs hit)"
+v4,ibex,2x2,mace,5,2,3,6,2,0,0,13,4,0,0
+v4,ibex,4x4,mace,3,0,3,9,3,0,0,6,2,0,0
+v4,picorv32_wb,2x2,mace,5,3,2,10,4,0,0,3,2,0,0
+v4,picorv32_wb,4x4,mace,3,1,2,8,3,0,0,3,1,1,1
+v4,serv,2x2,mace,5,3,2,4,2,0,0,5,3,8,4
+v4,serv,2x2,no_carry_edits,5,4,1,4,2,0,0,6,5,3,1
+v4,serv,4x4,mace,3,3,0,2,2,0,0,1,1,0,0
+v4,vexriscv,2x2,mace,5,4,1,7,2,0,0,4,4,0,0
+v4,vexriscv,4x4,mace,3,2,1,5,2,0,0,2,1,0,0
+v5,ibex,2x2,mace,5,2,3,7,4,0,0,13,4,0,0
+v5,serv,2x2,mace,5,2,3,8,3,0,0,6,3,5,2
+v5,serv,4x4,mace,3,1,2,5,2,0,0,1,1,4,2
+v6,ibex,2x2,mace,5,3,2,4,3,0,0,9,2,0,0
+v6,ibex,4x4,mace,3,0,3,7,2,0,0,8,2,0,0
+v6,picorv32_wb,2x2,mace,5,2,3,11,5,1,1,5,2,0,0
+v6,picorv32_wb,4x4,mace,3,1,2,9,2,0,0,1,1,0,0
+v6,serv,2x2,mace,5,2,3,7,3,0,0,0,0,8,3
+v6,serv,2x2,no_carry_edits,5,2,3,10,5,0,0,2,2,8,3
+v6,serv,4x4,mace,3,0,3,7,2,0,0,1,1,7,2
+v6,vexriscv,2x2,mace,5,3,2,13,4,0,0,2,2,0,0
+v6,vexriscv,4x4,mace,3,2,1,4,1,0,0,1,1,0,0

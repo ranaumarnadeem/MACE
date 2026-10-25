@@ -1,0 +1,295 @@
+db,task,core,mesh,method,repeat,run_id,status,iteration,task_id,class,detail,first_error,edited_files
+v4,integrate-ibex-2x2,ibex,2x2,mace,1,abf2e4474b3d,passed,0,1,wrapper build error,PORTSHORT,"ibex/generic_core_wrapper.sv:103:10: Output port is connected to a constant pin, electrical short",generic_core_wrapper.sv
+v4,integrate-ibex-2x2,ibex,2x2,mace,1,abf2e4474b3d,passed,1,1,wrapper build error,PINNOTFOUND,ibex/generic_core_wrapper.sv:107:10: Pin not found: 'irq_i',generic_core_wrapper.sv
+v4,integrate-ibex-2x2,ibex,2x2,mace,1,abf2e4474b3d,passed,2,1,no core fetched,4 tile(s) made no memory request,,generic_core_wrapper.sv
+v4,integrate-ibex-2x2,ibex,2x2,mace,1,abf2e4474b3d,passed,3,1,no core fetched,4 tile(s) made no memory request,,generic_core_wrapper.sv
+v4,integrate-ibex-2x2,ibex,2x2,mace,3,462681d24e7c,budget_exceeded,0,t1,no core fetched,4 tile(s) made no memory request,,
+v4,integrate-ibex-2x2,ibex,2x2,mace,3,462681d24e7c,budget_exceeded,1,t2,wrapper build error,other,ibex/generic_core_wrapper.sv:64:18: Implicit conversion to enum 'ibex_pkg::base_isa_e' from 'logic[31:0]' (IEEE 1800-2017 6.19.3),generic_core_wrapper.sv
+v4,integrate-ibex-2x2,ibex,2x2,mace,3,462681d24e7c,budget_exceeded,2,t1,wrapper build error,undefined name,ibex/generic_core_wrapper.sv:64:28: Can't find definition of scope/variable/func: 'BaseIsaRV32IMC',generic_core_wrapper.sv
+v4,integrate-ibex-2x2,ibex,2x2,mace,3,462681d24e7c,budget_exceeded,3,t1,wrapper build error,undefined name,ibex/generic_core_wrapper.sv:64:48: Can't find definition of scope/variable/func: 'BaseIsaRV32IMC',generic_core_wrapper.sv
+v4,integrate-ibex-2x2,ibex,2x2,mace,3,462681d24e7c,budget_exceeded,4,1,wrapper build error,other,"ibex/generic_core_wrapper.sv:67:48: Package/class 'base_isa_t' not found, and needs to be predeclared (IEEE 1800-2017 26.3)",generic_core_wrapper.sv
+v4,integrate-ibex-2x2,ibex,2x2,mace,4,6a8a387e9331,budget_exceeded,0,config_ibex_tile,no core fetched,4 tile(s) made no memory request,,
+v4,integrate-ibex-2x2,ibex,2x2,mace,4,6a8a387e9331,budget_exceeded,1,1,no core fetched,4 tile(s) made no memory request,,
+v4,integrate-ibex-2x2,ibex,2x2,mace,4,6a8a387e9331,budget_exceeded,2,config_initial,no core fetched,4 tile(s) made no memory request,,
+v4,integrate-ibex-2x2,ibex,2x2,mace,4,6a8a387e9331,budget_exceeded,3,config_01,no core fetched,4 tile(s) made no memory request,,
+v4,integrate-ibex-2x2,ibex,2x2,mace,4,6a8a387e9331,budget_exceeded,4,config_0,no core fetched,4 tile(s) made no memory request,,
+v4,integrate-ibex-2x2,ibex,2x2,mace,5,e5befd8639a3,budget_exceeded,0,1,no core fetched,4 tile(s) made no memory request,,
+v4,integrate-ibex-2x2,ibex,2x2,mace,5,e5befd8639a3,budget_exceeded,1,1,no core fetched,4 tile(s) made no memory request,,
+v4,integrate-ibex-2x2,ibex,2x2,mace,5,e5befd8639a3,budget_exceeded,2,0,no core fetched,4 tile(s) made no memory request,,
+v4,integrate-ibex-2x2,ibex,2x2,mace,5,e5befd8639a3,budget_exceeded,3,0,no core fetched,4 tile(s) made no memory request,,
+v4,integrate-ibex-2x2,ibex,2x2,mace,5,e5befd8639a3,budget_exceeded,4,0,no core fetched,4 tile(s) made no memory request,,
+v4,integrate-ibex-4x4,ibex,4x4,mace,1,8218eedb4567,budget_exceeded,0,T1,wrapper build error,other,"ibex/generic_core_wrapper.sv:76:27: Expecting expression to be constant, but variable isn't const: 'RV32MFast'",generic_core_wrapper.sv
+v4,integrate-ibex-4x4,ibex,4x4,mace,1,8218eedb4567,budget_exceeded,1,T1,wrapper build error,PINNOTFOUND,ibex/generic_core_wrapper.sv:117:10: Pin not found: 'irq_i',generic_core_wrapper.sv
+v4,integrate-ibex-4x4,ibex,4x4,mace,1,8218eedb4567,budget_exceeded,2,T1,no core fetched,8 tile(s) made no memory request,,generic_core_wrapper.sv
+v4,integrate-ibex-4x4,ibex,4x4,mace,1,8218eedb4567,budget_exceeded,3,T1,no core fetched,8 tile(s) made no memory request,,generic_core_wrapper.sv
+v4,integrate-ibex-4x4,ibex,4x4,mace,1,8218eedb4567,budget_exceeded,4,T1,wrapper build error,other,ibex/generic_core_wrapper.sv:92:27: Implicit conversion to enum 'ibex_pkg::rv32m_e' from 'logic[0:0]' (IEEE 1800-2017 6.19.3),generic_core_wrapper.sv
+v4,integrate-ibex-4x4,ibex,4x4,mace,2,378812020629,budget_exceeded,0,010,wrapper build error,PORTSHORT,"ibex/generic_core_wrapper.sv:95:10: Output port is connected to a constant pin, electrical short",generic_core_wrapper.sv
+v4,integrate-ibex-4x4,ibex,4x4,mace,2,378812020629,budget_exceeded,1,011,no core fetched,8 tile(s) made no memory request,,
+v4,integrate-ibex-4x4,ibex,4x4,mace,2,378812020629,budget_exceeded,2,010,no core fetched,8 tile(s) made no memory request,,generic_core_wrapper.sv
+v4,integrate-ibex-4x4,ibex,4x4,mace,2,378812020629,budget_exceeded,3,010,no core fetched,8 tile(s) made no memory request,,generic_core_wrapper.sv
+v4,integrate-ibex-4x4,ibex,4x4,mace,2,378812020629,budget_exceeded,4,010,no core fetched,8 tile(s) made no memory request,,generic_core_wrapper.sv
+v4,integrate-ibex-4x4,ibex,4x4,mace,3,30ce6e5d23c5,budget_exceeded,0,1,wrapper build error,syntax error,"ibex/generic_core_wrapper.sv:54:23: syntax error, unexpected IDENTIFIER, expecting ',' or ';'",generic_core_wrapper.sv
+v4,integrate-ibex-4x4,ibex,4x4,mace,3,30ce6e5d23c5,budget_exceeded,1,1,wrapper build error,syntax error,"ibex/generic_core_wrapper.sv:91:1: syntax error, unexpected endmodule, expecting ')'",generic_core_wrapper.sv
+v4,integrate-ibex-4x4,ibex,4x4,mace,3,30ce6e5d23c5,budget_exceeded,2,1,wrapper build error,other,ibex/generic_core_wrapper.sv:53:5: Cannot find file containing module: 'crash_dump_t',generic_core_wrapper.sv
+v4,integrate-ibex-4x4,ibex,4x4,mace,3,30ce6e5d23c5,budget_exceeded,3,1,wrapper build error,PINNOTFOUND,ibex/generic_core_wrapper.sv:108:10: Pin not found: 'irq_i',generic_core_wrapper.sv
+v4,integrate-ibex-4x4,ibex,4x4,mace,3,30ce6e5d23c5,budget_exceeded,4,T1,wrapper build error,undefined name,ibex/generic_core_wrapper.sv:176:49: Can't find definition of scope/variable/func: 'IbexMuBiTrue',generic_core_wrapper.sv
+v4,integrate-picorv32_wb-2x2,picorv32_wb,2x2,mace,1,f0884bb6db5b,budget_exceeded,0,1,no core fetched,4 tile(s) made no memory request,,
+v4,integrate-picorv32_wb-2x2,picorv32_wb,2x2,mace,1,f0884bb6db5b,budget_exceeded,1,1,wrapper build error,PINNOTFOUND,picorv32_wb/generic_core_wrapper.v:37:10: Pin not found: 'wb_cyc_o',generic_core_wrapper.v
+v4,integrate-picorv32_wb-2x2,picorv32_wb,2x2,mace,1,f0884bb6db5b,budget_exceeded,2,1,wrapper build error,PINNOTFOUND,picorv32_wb/generic_core_wrapper.v:37:10: Pin not found: 'wb_cyc',generic_core_wrapper.v
+v4,integrate-picorv32_wb-2x2,picorv32_wb,2x2,mace,1,f0884bb6db5b,budget_exceeded,3,1,wrapper build error,PINNOTFOUND,picorv32_wb/generic_core_wrapper.v:37:10: Pin not found: 'wb_cyc_o',generic_core_wrapper.v
+v4,integrate-picorv32_wb-2x2,picorv32_wb,2x2,mace,1,f0884bb6db5b,budget_exceeded,4,1,wrapper build error,PINNOTFOUND,picorv32_wb/generic_core_wrapper.v:38:10: Pin not found: 'wb_cyc',generic_core_wrapper.v
+v4,integrate-picorv32_wb-2x2,picorv32_wb,2x2,mace,3,c7e4c28ae6ac,passed,0,1,wrapper build error,instance port missing,"picorv32_wb/generic_core_wrapper.v:60:10: Instance attempts to connect to 'clk', but it is a variable",generic_core_wrapper.v
+v4,integrate-picorv32_wb-2x2,picorv32_wb,2x2,mace,3,c7e4c28ae6ac,passed,1,2,wrapper build error,PINNOTFOUND,picorv32_wb/generic_core_wrapper.v:63:10: Pin not found: 'clock',generic_core_wrapper.v
+v4,integrate-picorv32_wb-2x2,picorv32_wb,2x2,mace,4,8005adf448a9,budget_exceeded,0,1,no core fetched,4 tile(s) made no memory request,,
+v4,integrate-picorv32_wb-2x2,picorv32_wb,2x2,mace,4,8005adf448a9,budget_exceeded,1,1,wrapper build error,instance port missing,"picorv32_wb/generic_core_wrapper.v:34:10: Instance attempts to connect to 'clk', but it is a variable",generic_core_wrapper.v
+v4,integrate-picorv32_wb-2x2,picorv32_wb,2x2,mace,4,8005adf448a9,budget_exceeded,2,1,wrapper build error,PINNOTFOUND,picorv32_wb/generic_core_wrapper.v:33:10: Pin not found: 'clk_i',generic_core_wrapper.v
+v4,integrate-picorv32_wb-2x2,picorv32_wb,2x2,mace,4,8005adf448a9,budget_exceeded,3,1,no core fetched,4 tile(s) made no memory request,,
+v4,integrate-picorv32_wb-2x2,picorv32_wb,2x2,mace,4,8005adf448a9,budget_exceeded,4,1,wrapper build error,instance port missing,"picorv32_wb/generic_core_wrapper.v:34:10: Instance attempts to connect to 'clk', but it is a variable",generic_core_wrapper.v
+v4,integrate-picorv32_wb-2x2,picorv32_wb,2x2,mace,5,7e7bc7115b47,passed,0,1,wrapper build error,PORTSHORT,"picorv32_wb/generic_core_wrapper.v:49:10: Output port is connected to a constant pin, electrical short",generic_core_wrapper.v
+v4,integrate-picorv32_wb-4x4,picorv32_wb,4x4,mace,1,ef8c89d5733c,passed,0,1,wrapper build error,PINNOTFOUND,picorv32_wb/generic_core_wrapper.v:40:10: Pin not found: 'wbm_err_i',generic_core_wrapper.v
+v4,integrate-picorv32_wb-4x4,picorv32_wb,4x4,mace,1,ef8c89d5733c,passed,1,1,wrapper build error,PORTSHORT,"picorv32_wb/generic_core_wrapper.v:41:10: Output port is connected to a constant pin, electrical short",generic_core_wrapper.v
+v4,integrate-picorv32_wb-4x4,picorv32_wb,4x4,mace,2,ac0ec0f46764,budget_exceeded,0,001,wrapper build error,instance port missing,"picorv32_wb/generic_core_wrapper.v:34:10: Instance attempts to connect to 'clk', but it is a variable",generic_core_wrapper.v
+v4,integrate-picorv32_wb-4x4,picorv32_wb,4x4,mace,2,ac0ec0f46764,budget_exceeded,1,002,wrapper build error,PINNOTFOUND,picorv32_wb/generic_core_wrapper.v:69:10: Pin not found: 'wb_err',generic_core_wrapper.v
+v4,integrate-picorv32_wb-4x4,picorv32_wb,4x4,mace,2,ac0ec0f46764,budget_exceeded,2,003,no core fetched,8 tile(s) made no memory request,,
+v4,integrate-picorv32_wb-4x4,picorv32_wb,4x4,mace,2,ac0ec0f46764,budget_exceeded,3,004,no core fetched,8 tile(s) made no memory request,,
+v4,integrate-picorv32_wb-4x4,picorv32_wb,4x4,mace,2,ac0ec0f46764,budget_exceeded,4,005,no core fetched,8 tile(s) made no memory request,,
+v4,integrate-picorv32_wb-4x4,picorv32_wb,4x4,mace,3,8d4bb7450f40,budget_exceeded,0,1,wrapper build error,instance port missing,"picorv32_wb/generic_core_wrapper.v:35:10: Instance attempts to connect to 'clk', but it is a variable",generic_core_wrapper.v
+v4,integrate-picorv32_wb-4x4,picorv32_wb,4x4,mace,3,8d4bb7450f40,budget_exceeded,1,1,wrapper build error,PINNOTFOUND,picorv32_wb/generic_core_wrapper.v:35:10: Pin not found: 'i_clk',generic_core_wrapper.v
+v4,integrate-picorv32_wb-4x4,picorv32_wb,4x4,mace,3,8d4bb7450f40,budget_exceeded,2,1,wrapper build error,PORTSHORT,"picorv32_wb/generic_core_wrapper.v:46:10: Output port is connected to a constant pin, electrical short",generic_core_wrapper.v
+v4,integrate-picorv32_wb-4x4,picorv32_wb,4x4,mace,3,8d4bb7450f40,budget_exceeded,3,1,wrapper build error,PINNOTFOUND,picorv32_wb/generic_core_wrapper.v:45:10: Pin not found: 'wbm_err_i',generic_core_wrapper.v
+v4,integrate-picorv32_wb-4x4,picorv32_wb,4x4,mace,3,8d4bb7450f40,budget_exceeded,4,1,"fetched, never finished",timeout,,generic_core_wrapper.v
+v4,integrate-serv-2x2,serv,2x2,mace,1,dec5210ef455,passed,0,1,"fetched, never finished",timeout,,generic_core_wrapper.v
+v4,integrate-serv-2x2,serv,2x2,mace,1,dec5210ef455,passed,1,1,no core fetched,4 tile(s) made no memory request,,generic_core_wrapper.v
+v4,integrate-serv-2x2,serv,2x2,mace,1,dec5210ef455,passed,2,1,"fetched, never finished",timeout,,generic_core_wrapper.v
+v4,integrate-serv-2x2,serv,2x2,mace,3,fcfb1dffa0e3,budget_exceeded,0,1,no core fetched,4 tile(s) made no memory request,,
+v4,integrate-serv-2x2,serv,2x2,mace,3,fcfb1dffa0e3,budget_exceeded,1,1,"fetched, never finished",timeout,,generic_core_wrapper.v
+v4,integrate-serv-2x2,serv,2x2,mace,3,fcfb1dffa0e3,budget_exceeded,2,1,no core fetched,4 tile(s) made no memory request,,generic_core_wrapper.v
+v4,integrate-serv-2x2,serv,2x2,mace,3,fcfb1dffa0e3,budget_exceeded,3,1,"fetched, never finished",timeout,,generic_core_wrapper.v
+v4,integrate-serv-2x2,serv,2x2,mace,3,fcfb1dffa0e3,budget_exceeded,4,1,no core fetched,4 tile(s) made no memory request,,generic_core_wrapper.v
+v4,integrate-serv-2x2,serv,2x2,mace,4,b89cfd8b90b1,budget_exceeded,0,1,wrapper build error,PORTSHORT,"serv/generic_core_wrapper.v:66:10: Output port is connected to a constant pin, electrical short",generic_core_wrapper.v
+v4,integrate-serv-2x2,serv,2x2,mace,4,b89cfd8b90b1,budget_exceeded,1,1,"fetched, never finished",timeout,,generic_core_wrapper.v
+v4,integrate-serv-2x2,serv,2x2,mace,4,b89cfd8b90b1,budget_exceeded,2,1,"fetched, never finished",timeout,,generic_core_wrapper.v
+v4,integrate-serv-2x2,serv,2x2,mace,4,b89cfd8b90b1,budget_exceeded,3,1,wrapper build error,PORTSHORT,"serv/generic_core_wrapper.v:68:10: Output port is connected to a constant pin, electrical short",generic_core_wrapper.v
+v4,integrate-serv-2x2,serv,2x2,mace,4,b89cfd8b90b1,budget_exceeded,4,1,"fetched, never finished",timeout,,generic_core_wrapper.v
+v4,integrate-serv-2x2,serv,2x2,mace,5,914051c29b5a,passed,0,1,no core fetched,4 tile(s) made no memory request,,
+v4,integrate-serv-2x2,serv,2x2,mace,5,914051c29b5a,passed,0,2,no core fetched,4 tile(s) made no memory request,,
+v4,integrate-serv-2x2,serv,2x2,mace,5,914051c29b5a,passed,1,1,wrapper build error,syntax error,"serv/generic_core_wrapper.v:77:19: syntax error, unexpected invalid token, expecting ')'",generic_core_wrapper.v
+v4,integrate-serv-2x2,serv,2x2,mace,5,914051c29b5a,passed,2,1,"fetched, never finished",timeout,,generic_core_wrapper.v
+v4,integrate-serv-2x2,serv,2x2,mace,5,914051c29b5a,passed,3,1,wrapper build error,PINNOTFOUND,serv/generic_core_wrapper.v:107:10: Pin not found: 'i_hart_id',generic_core_wrapper.v
+v4,integrate-serv-2x2,serv,2x2,no_carry_edits,1,62201f54842a,passed,0,0,no core fetched,4 tile(s) made no memory request,,
+v4,integrate-serv-2x2,serv,2x2,no_carry_edits,2,1f81977f4d5a,passed,0,01_config_core_type,no core fetched,4 tile(s) made no memory request,,
+v4,integrate-serv-2x2,serv,2x2,no_carry_edits,2,1f81977f4d5a,passed,1,05_rtl_wrapper_full_obi,wrapper build error,other,serv/generic_core_wrapper.v:55:21: Unsupported/Illegal: empty queue ('{}') in this context,generic_core_wrapper.v
+v4,integrate-serv-2x2,serv,2x2,no_carry_edits,3,d2d8f22ad05f,passed,0,1,no core fetched,4 tile(s) made no memory request,,
+v4,integrate-serv-2x2,serv,2x2,no_carry_edits,4,c113e93f7fc8,budget_exceeded,0,1,no core fetched,4 tile(s) made no memory request,,
+v4,integrate-serv-2x2,serv,2x2,no_carry_edits,4,c113e93f7fc8,budget_exceeded,1,2,"fetched, never finished",timeout,,generic_core_wrapper.v
+v4,integrate-serv-2x2,serv,2x2,no_carry_edits,4,c113e93f7fc8,budget_exceeded,2,1,no core fetched,4 tile(s) made no memory request,,generic_core_wrapper.v
+v4,integrate-serv-2x2,serv,2x2,no_carry_edits,4,c113e93f7fc8,budget_exceeded,3,1,"fetched, never finished",timeout,,generic_core_wrapper.v
+v4,integrate-serv-2x2,serv,2x2,no_carry_edits,4,c113e93f7fc8,budget_exceeded,4,1,"fetched, never finished",timeout,,generic_core_wrapper.v
+v4,integrate-serv-2x2,serv,2x2,no_carry_edits,5,4c149d4c9ce9,passed,0,1,no core fetched,4 tile(s) made no memory request,,
+v4,integrate-serv-2x2,serv,2x2,no_carry_edits,5,4c149d4c9ce9,passed,1,1,wrapper build error,PORTSHORT,"serv/generic_core_wrapper.v:78:10: Output port is connected to a constant pin, electrical short",generic_core_wrapper.v
+v4,integrate-serv-2x2,serv,2x2,no_carry_edits,5,4c149d4c9ce9,passed,2,1,wrapper build error,PORTSHORT,"serv/generic_core_wrapper.v:87:10: Output port is connected to a constant pin, electrical short",generic_core_wrapper.v
+v4,integrate-serv-2x2,serv,2x2,no_carry_edits,5,4c149d4c9ce9,passed,3,7,wrapper build error,other,serv/generic_core_wrapper.v:111:12: Assigning to input/const variable: 'bus_ready',generic_core_wrapper.v
+v4,integrate-serv-4x4,serv,4x4,mace,2,9e8c5f912025,passed,0,1,wrapper build error,PORTSHORT,"serv/generic_core_wrapper.v:85:10: Output port is connected to a constant pin, electrical short",generic_core_wrapper.v
+v4,integrate-serv-4x4,serv,4x4,mace,3,a6a636cb684a,passed,0,T1,wrapper build error,syntax error,"serv/generic_core_wrapper.v:36:19: syntax error, unexpected invalid token, expecting ')'",generic_core_wrapper.v
+v4,integrate-serv-4x4,serv,4x4,mace,3,a6a636cb684a,passed,1,T2,no core fetched,8 tile(s) made no memory request,,
+v4,integrate-vexriscv-2x2,vexriscv,2x2,mace,2,6c77849faa39,passed,0,1,no core fetched,4 tile(s) made no memory request,,
+v4,integrate-vexriscv-2x2,vexriscv,2x2,mace,3,c05d8cefd200,passed,0,1,no core fetched,4 tile(s) made no memory request,,
+v4,integrate-vexriscv-2x2,vexriscv,2x2,mace,3,c05d8cefd200,passed,1,1,wrapper build error,PORTSHORT,"vexriscv/generic_core_wrapper.v:80:10: Output port is connected to a constant pin, electrical short",generic_core_wrapper.v
+v4,integrate-vexriscv-2x2,vexriscv,2x2,mace,3,c05d8cefd200,passed,2,1,wrapper build error,PORTSHORT,"vexriscv/generic_core_wrapper.v:107:10: Output port is connected to a constant pin, electrical short",generic_core_wrapper.v
+v4,integrate-vexriscv-2x2,vexriscv,2x2,mace,3,c05d8cefd200,passed,3,1,wrapper build error,PINNOTFOUND,vexriscv/generic_core_wrapper.v:57:10: Pin not found: 'iwb_we',generic_core_wrapper.v
+v4,integrate-vexriscv-2x2,vexriscv,2x2,mace,4,339efa213bcd,budget_exceeded,0,1,wrapper build error,PORTSHORT,"vexriscv/generic_core_wrapper.v:59:10: Output port is connected to a constant pin, electrical short",generic_core_wrapper.v
+v4,integrate-vexriscv-2x2,vexriscv,2x2,mace,4,339efa213bcd,budget_exceeded,1,1,wrapper build error,PORTSHORT,"vexriscv/generic_core_wrapper.v:61:10: Output port is connected to a constant pin, electrical short",generic_core_wrapper.v
+v4,integrate-vexriscv-2x2,vexriscv,2x2,mace,4,339efa213bcd,budget_exceeded,2,1,wrapper build error,PINNOTFOUND,vexriscv/generic_core_wrapper.v:89:10: Pin not found: 'iwb_dat_w',generic_core_wrapper.v
+v4,integrate-vexriscv-2x2,vexriscv,2x2,mace,4,339efa213bcd,budget_exceeded,3,1,no core fetched,4 tile(s) made no memory request,,
+v4,integrate-vexriscv-2x2,vexriscv,2x2,mace,4,339efa213bcd,budget_exceeded,4,1,wrapper build error,PORTSHORT,"vexriscv/generic_core_wrapper.v:63:10: Output port is connected to a constant pin, electrical short",generic_core_wrapper.v
+v4,integrate-vexriscv-2x2,vexriscv,2x2,mace,5,24eedb9cd273,passed,0,6,no core fetched,4 tile(s) made no memory request,,generic_core_wrapper.v
+v4,integrate-vexriscv-4x4,vexriscv,4x4,mace,2,8cf29361f264,passed,0,1,wrapper build error,PORTSHORT,"vexriscv/generic_core_wrapper.v:51:10: Output port is connected to a constant pin, electrical short",generic_core_wrapper.v
+v4,integrate-vexriscv-4x4,vexriscv,4x4,mace,2,8cf29361f264,passed,1,vex_rtl_wrapper_connect_bus,wrapper build error,PINNOTFOUND,vexriscv/generic_core_wrapper.v:127:10: Pin not found: 'wb_cyc_i',generic_core_wrapper.v
+v4,integrate-vexriscv-4x4,vexriscv,4x4,mace,3,f066b1d5b133,budget_exceeded,0,1,no core fetched,8 tile(s) made no memory request,,
+v4,integrate-vexriscv-4x4,vexriscv,4x4,mace,3,f066b1d5b133,budget_exceeded,1,1,wrapper build error,PORTSHORT,"vexriscv/generic_core_wrapper.v:75:10: Output port is connected to a constant pin, electrical short",generic_core_wrapper.v
+v4,integrate-vexriscv-4x4,vexriscv,4x4,mace,3,f066b1d5b133,budget_exceeded,2,1,no core fetched,8 tile(s) made no memory request,,
+v4,integrate-vexriscv-4x4,vexriscv,4x4,mace,3,f066b1d5b133,budget_exceeded,3,1,wrapper build error,PORTSHORT,"vexriscv/generic_core_wrapper.v:81:10: Output port is connected to a constant pin, electrical short",generic_core_wrapper.v
+v4,integrate-vexriscv-4x4,vexriscv,4x4,mace,3,f066b1d5b133,budget_exceeded,4,1,wrapper build error,PORTSHORT,"vexriscv/generic_core_wrapper.v:78:10: Output port is connected to a constant pin, electrical short",generic_core_wrapper.v
+v5,integrate-ibex-2x2,ibex,2x2,mace,1,0ab1ea1b9ee6,budget_exceeded,0,1,no core fetched,4 tile(s) made no memory request,,
+v5,integrate-ibex-2x2,ibex,2x2,mace,1,0ab1ea1b9ee6,budget_exceeded,1,1,wrapper build error,undefined name,ibex/generic_core_wrapper.sv:57:49: Can't find definition of scope/variable/func: 'Mubi4False',generic_core_wrapper.sv
+v5,integrate-ibex-2x2,ibex,2x2,mace,1,0ab1ea1b9ee6,budget_exceeded,2,1,wrapper build error,undefined name,ibex/generic_core_wrapper.sv:53:49: Can't find definition of scope/variable/func: 'Mubi4False',generic_core_wrapper.sv
+v5,integrate-ibex-2x2,ibex,2x2,mace,1,0ab1ea1b9ee6,budget_exceeded,3,1,wrapper build error,PORTSHORT,"ibex/generic_core_wrapper.sv:136:10: Output port is connected to a constant pin, electrical short",generic_core_wrapper.sv
+v5,integrate-ibex-2x2,ibex,2x2,mace,1,0ab1ea1b9ee6,budget_exceeded,4,T1,no core fetched,4 tile(s) made no memory request,,
+v5,integrate-ibex-2x2,ibex,2x2,mace,2,eed43adef883,budget_exceeded,0,T0,no core fetched,4 tile(s) made no memory request,,
+v5,integrate-ibex-2x2,ibex,2x2,mace,2,eed43adef883,budget_exceeded,1,T1,wrapper build error,PINNOTFOUND,ibex/generic_core_wrapper.sv:94:10: Pin not found: 'rvfi_valid',generic_core_wrapper.sv
+v5,integrate-ibex-2x2,ibex,2x2,mace,2,eed43adef883,budget_exceeded,2,T2,no core fetched,4 tile(s) made no memory request,,generic_core_wrapper.sv
+v5,integrate-ibex-2x2,ibex,2x2,mace,2,eed43adef883,budget_exceeded,3,T3,no core fetched,4 tile(s) made no memory request,,generic_core_wrapper.sv
+v5,integrate-ibex-2x2,ibex,2x2,mace,2,eed43adef883,budget_exceeded,4,T4,no core fetched,4 tile(s) made no memory request,,generic_core_wrapper.sv
+v5,integrate-ibex-2x2,ibex,2x2,mace,3,b28bcbc2307b,passed,0,T1,wrapper build error,PORTSHORT,"ibex/generic_core_wrapper.sv:96:10: Output port is connected to a constant pin, electrical short",generic_core_wrapper.sv
+v5,integrate-ibex-2x2,ibex,2x2,mace,3,b28bcbc2307b,passed,1,T1,wrapper build error,PINNOTFOUND,ibex/generic_core_wrapper.sv:99:10: Pin not found: 'irq_i',generic_core_wrapper.sv
+v5,integrate-ibex-2x2,ibex,2x2,mace,4,43f43153eec7,budget_exceeded,0,01,wrapper build error,undefined name,ibex/generic_core_wrapper.sv:48:49: Can't find definition of scope/variable/func: 'IbexMuBi4Off',generic_core_wrapper.sv
+v5,integrate-ibex-2x2,ibex,2x2,mace,4,43f43153eec7,budget_exceeded,1,01,no core fetched,4 tile(s) made no memory request,,
+v5,integrate-ibex-2x2,ibex,2x2,mace,4,43f43153eec7,budget_exceeded,2,01,no core fetched,4 tile(s) made no memory request,,
+v5,integrate-ibex-2x2,ibex,2x2,mace,4,43f43153eec7,budget_exceeded,3,01,no core fetched,4 tile(s) made no memory request,,
+v5,integrate-ibex-2x2,ibex,2x2,mace,4,43f43153eec7,budget_exceeded,4,01,no core fetched,4 tile(s) made no memory request,,
+v5,integrate-ibex-2x2,ibex,2x2,mace,5,0866047bda87,passed,0,baseline_run,no core fetched,4 tile(s) made no memory request,,
+v5,integrate-ibex-2x2,ibex,2x2,mace,5,0866047bda87,passed,1,rtl_ibex_wrapper_init,no core fetched,4 tile(s) made no memory request,,generic_core_wrapper.sv
+v5,integrate-ibex-2x2,ibex,2x2,mace,5,0866047bda87,passed,2,1,no core fetched,4 tile(s) made no memory request,,generic_core_wrapper.sv
+v5,integrate-serv-2x2,serv,2x2,mace,1,15ac51d79044,budget_exceeded,0,1,no core fetched,4 tile(s) made no memory request,,
+v5,integrate-serv-2x2,serv,2x2,mace,1,15ac51d79044,budget_exceeded,1,1,"fetched, never finished",timeout,,generic_core_wrapper.v
+v5,integrate-serv-2x2,serv,2x2,mace,1,15ac51d79044,budget_exceeded,2,1,no core fetched,4 tile(s) made no memory request,,generic_core_wrapper.v
+v5,integrate-serv-2x2,serv,2x2,mace,1,15ac51d79044,budget_exceeded,3,1,"fetched, never finished",timeout,,generic_core_wrapper.v
+v5,integrate-serv-2x2,serv,2x2,mace,1,15ac51d79044,budget_exceeded,4,1,no core fetched,4 tile(s) made no memory request,,generic_core_wrapper.v
+v5,integrate-serv-2x2,serv,2x2,mace,2,e499c00b8135,budget_exceeded,0,1,no core fetched,4 tile(s) made no memory request,,
+v5,integrate-serv-2x2,serv,2x2,mace,2,e499c00b8135,budget_exceeded,0,2,no core fetched,4 tile(s) made no memory request,,
+v5,integrate-serv-2x2,serv,2x2,mace,2,e499c00b8135,budget_exceeded,0,3,no core fetched,4 tile(s) made no memory request,,
+v5,integrate-serv-2x2,serv,2x2,mace,2,e499c00b8135,budget_exceeded,0,4,no core fetched,4 tile(s) made no memory request,,
+v5,integrate-serv-2x2,serv,2x2,mace,2,e499c00b8135,budget_exceeded,1,1,wrapper build error,syntax error,"serv/generic_core_wrapper.v:36:19: syntax error, unexpected invalid token, expecting ')'",generic_core_wrapper.v
+v5,integrate-serv-2x2,serv,2x2,mace,2,e499c00b8135,budget_exceeded,2,fix_wrapper_syntax,no core fetched,4 tile(s) made no memory request,,
+v5,integrate-serv-2x2,serv,2x2,mace,2,e499c00b8135,budget_exceeded,3,fix_wrapper_syntax_again,wrapper build error,syntax error,"serv/generic_core_wrapper.v:95:1: syntax error, unexpected endmodule, expecting ')'",generic_core_wrapper.v
+v5,integrate-serv-2x2,serv,2x2,mace,2,e499c00b8135,budget_exceeded,4,fix_wrapper_syntax_parenthesis,wrapper build error,undefined name,serv/generic_core_wrapper.v:93:37: Can't find definition of 'bus_req' in dotted variable: 'core_bridge.bus_req',generic_core_wrapper.v
+v5,integrate-serv-2x2,serv,2x2,mace,3,006d3fbb51a4,passed,0,1,wrapper build error,syntax error,"serv/generic_core_wrapper.v:35:19: syntax error, unexpected invalid token, expecting ')'",generic_core_wrapper.v
+v5,integrate-serv-2x2,serv,2x2,mace,3,006d3fbb51a4,passed,1,1,wrapper build error,PINNOTFOUND,serv/generic_core_wrapper.v:99:10: Pin not found: 'bus_cmd_valid',generic_core_wrapper.v
+v5,integrate-serv-2x2,serv,2x2,mace,3,006d3fbb51a4,passed,2,1,wrapper build error,PINNOTFOUND,serv/generic_core_wrapper.v:92:10: Pin not found: 'bus_cmd_valid',generic_core_wrapper.v
+v5,integrate-serv-2x2,serv,2x2,mace,4,f4a29d719a1b,budget_exceeded,0,1,"fetched, never finished",timeout,,generic_core_wrapper.v
+v5,integrate-serv-2x2,serv,2x2,mace,4,f4a29d719a1b,budget_exceeded,1,fix_wrapper_ports,"fetched, never finished",timeout,,generic_core_wrapper.v
+v5,integrate-serv-2x2,serv,2x2,mace,4,f4a29d719a1b,budget_exceeded,2,1,"fetched, never finished",timeout,,generic_core_wrapper.v
+v5,integrate-serv-2x2,serv,2x2,mace,4,f4a29d719a1b,budget_exceeded,3,1,wrapper build error,syntax error,"serv/generic_core_wrapper.v:100:9: syntax error, unexpected '.'",generic_core_wrapper.v
+v5,integrate-serv-2x2,serv,2x2,mace,4,f4a29d719a1b,budget_exceeded,4,1,wrapper build error,syntax error,"serv/generic_core_wrapper.v:100:9: syntax error, unexpected '.'",generic_core_wrapper.v
+v5,integrate-serv-2x2,serv,2x2,mace,5,a55b07bc3187,passed,0,1,no core fetched,4 tile(s) made no memory request,,
+v5,integrate-serv-2x2,serv,2x2,mace,5,a55b07bc3187,passed,0,2,no core fetched,4 tile(s) made no memory request,,
+v5,integrate-serv-2x2,serv,2x2,mace,5,a55b07bc3187,passed,0,3,no core fetched,4 tile(s) made no memory request,,
+v5,integrate-serv-2x2,serv,2x2,mace,5,a55b07bc3187,passed,0,4,no core fetched,4 tile(s) made no memory request,,
+v5,integrate-serv-4x4,serv,4x4,mace,1,e33e20103029,budget_exceeded,0,1,"fetched, never finished",timeout,,generic_core_wrapper.v
+v5,integrate-serv-4x4,serv,4x4,mace,1,e33e20103029,budget_exceeded,1,fix_wrapper_signals,wrapper build error,other,serv/generic_core_wrapper.v:74:24: Assigning to input/const variable: 'bus_ready',generic_core_wrapper.v
+v5,integrate-serv-4x4,serv,4x4,mace,1,e33e20103029,budget_exceeded,2,fix_bus_ready,wrapper build error,other,serv/generic_core_wrapper.v:70:12: Assigning to input/const variable: 'bus_ready',generic_core_wrapper.v
+v5,integrate-serv-4x4,serv,4x4,mace,1,e33e20103029,budget_exceeded,3,1,"fetched, never finished",timeout,,generic_core_wrapper.v
+v5,integrate-serv-4x4,serv,4x4,mace,1,e33e20103029,budget_exceeded,4,initial_rtl,wrapper build error,PORTSHORT,"serv/generic_core_wrapper.v:77:10: Output port is connected to a constant pin, electrical short",generic_core_wrapper.v
+v5,integrate-serv-4x4,serv,4x4,mace,3,5b8269360457,budget_exceeded,0,1,no core fetched,8 tile(s) made no memory request,,
+v5,integrate-serv-4x4,serv,4x4,mace,3,5b8269360457,budget_exceeded,0,2,no core fetched,8 tile(s) made no memory request,,
+v5,integrate-serv-4x4,serv,4x4,mace,3,5b8269360457,budget_exceeded,0,3,no core fetched,8 tile(s) made no memory request,,
+v5,integrate-serv-4x4,serv,4x4,mace,3,5b8269360457,budget_exceeded,0,4,no core fetched,8 tile(s) made no memory request,,
+v5,integrate-serv-4x4,serv,4x4,mace,3,5b8269360457,budget_exceeded,1,1,"fetched, never finished",timeout,,generic_core_wrapper.v
+v5,integrate-serv-4x4,serv,4x4,mace,3,5b8269360457,budget_exceeded,2,1,"fetched, never finished",timeout,,generic_core_wrapper.v
+v5,integrate-serv-4x4,serv,4x4,mace,3,5b8269360457,budget_exceeded,3,1,wrapper build error,syntax error,"serv/generic_core_wrapper.v:126:11: syntax error, unexpected ')', expecting IDENTIFIER or randomize",generic_core_wrapper.v
+v5,integrate-serv-4x4,serv,4x4,mace,3,5b8269360457,budget_exceeded,4,1,wrapper build error,syntax error,"serv/generic_core_wrapper.v:124:11: syntax error, unexpected ')', expecting IDENTIFIER or randomize",generic_core_wrapper.v
+v6,integrate-ibex-2x2,ibex,2x2,mace,1,a27e52ae06ff,budget_exceeded,0,T1,no core fetched,4 tile(s) made no memory request,,generic_core_wrapper.sv
+v6,integrate-ibex-2x2,ibex,2x2,mace,1,a27e52ae06ff,budget_exceeded,1,T2,no core fetched,4 tile(s) made no memory request,,generic_core_wrapper.sv
+v6,integrate-ibex-2x2,ibex,2x2,mace,1,a27e52ae06ff,budget_exceeded,2,1,no core fetched,4 tile(s) made no memory request,,generic_core_wrapper.sv
+v6,integrate-ibex-2x2,ibex,2x2,mace,1,a27e52ae06ff,budget_exceeded,3,2,no core fetched,4 tile(s) made no memory request,,generic_core_wrapper.sv
+v6,integrate-ibex-2x2,ibex,2x2,mace,1,a27e52ae06ff,budget_exceeded,4,ibex_rst_neg_again,no core fetched,4 tile(s) made no memory request,,generic_core_wrapper.sv
+v6,integrate-ibex-2x2,ibex,2x2,mace,2,96b03af5ab76,passed,0,001,wrapper build error,other,"ibex/generic_core_wrapper.sv:45:10: Instance attempts to override 'boot_addr_i' as a parameter, but it is a port",generic_core_wrapper.sv
+v6,integrate-ibex-2x2,ibex,2x2,mace,3,44e4760489bb,budget_exceeded,0,1,wrapper build error,PINNOTFOUND,ibex/generic_core_wrapper.sv:70:10: Parameter not found: 'BootAddr',generic_core_wrapper.sv
+v6,integrate-ibex-2x2,ibex,2x2,mace,3,44e4760489bb,budget_exceeded,1,1,no core fetched,4 tile(s) made no memory request,,generic_core_wrapper.sv
+v6,integrate-ibex-2x2,ibex,2x2,mace,3,44e4760489bb,budget_exceeded,2,1,no core fetched,4 tile(s) made no memory request,,generic_core_wrapper.sv
+v6,integrate-ibex-2x2,ibex,2x2,mace,3,44e4760489bb,budget_exceeded,3,T1,no core fetched,4 tile(s) made no memory request,,generic_core_wrapper.sv
+v6,integrate-ibex-2x2,ibex,2x2,mace,3,44e4760489bb,budget_exceeded,4,T1,no core fetched,4 tile(s) made no memory request,,generic_core_wrapper.sv
+v6,integrate-ibex-2x2,ibex,2x2,mace,4,3276cc53df47,passed,0,1,wrapper build error,PINNOTFOUND,ibex/generic_core_wrapper.sv:102:10: Pin not found: 'irq_pending_o',generic_core_wrapper.sv
+v6,integrate-ibex-2x2,ibex,2x2,mace,4,3276cc53df47,passed,1,1,wrapper build error,PINNOTFOUND,ibex/generic_core_wrapper.sv:74:10: Pin not found: 'irq_pending_o',generic_core_wrapper.sv
+v6,integrate-ibex-4x4,ibex,4x4,mace,1,b93828d6309a,budget_exceeded,0,001,wrapper build error,PINNOTFOUND,ibex/generic_core_wrapper.sv:116:10: Pin not found: 'rvfi_valid',generic_core_wrapper.sv
+v6,integrate-ibex-4x4,ibex,4x4,mace,1,b93828d6309a,budget_exceeded,1,001,wrapper build error,PINNOTFOUND,ibex/generic_core_wrapper.sv:91:10: Pin not found: 'clk_i',generic_core_wrapper.sv
+v6,integrate-ibex-4x4,ibex,4x4,mace,1,b93828d6309a,budget_exceeded,2,001,wrapper build error,PORTSHORT,"ibex/generic_core_wrapper.sv:113:10: Output port is connected to a constant pin, electrical short",generic_core_wrapper.sv
+v6,integrate-ibex-4x4,ibex,4x4,mace,1,b93828d6309a,budget_exceeded,3,001,wrapper build error,PINNOTFOUND,ibex/generic_core_wrapper.sv:101:10: Pin not found: 'scramble_gnt_i',generic_core_wrapper.sv
+v6,integrate-ibex-4x4,ibex,4x4,mace,1,b93828d6309a,budget_exceeded,4,001,wrapper build error,PINNOTFOUND,ibex/generic_core_wrapper.sv:96:10: Pin not found: 'trvk_revbm_addr_i',generic_core_wrapper.sv
+v6,integrate-ibex-4x4,ibex,4x4,mace,2,eb35ee9d1020,budget_exceeded,0,1,no core fetched,8 tile(s) made no memory request,,generic_core_wrapper.sv
+v6,integrate-ibex-4x4,ibex,4x4,mace,2,eb35ee9d1020,budget_exceeded,1,1,no core fetched,8 tile(s) made no memory request,,generic_core_wrapper.sv
+v6,integrate-ibex-4x4,ibex,4x4,mace,2,eb35ee9d1020,budget_exceeded,2,1,no core fetched,8 tile(s) made no memory request,,generic_core_wrapper.sv
+v6,integrate-ibex-4x4,ibex,4x4,mace,2,eb35ee9d1020,budget_exceeded,3,1,no core fetched,8 tile(s) made no memory request,,generic_core_wrapper.sv
+v6,integrate-ibex-4x4,ibex,4x4,mace,2,eb35ee9d1020,budget_exceeded,4,1,no core fetched,8 tile(s) made no memory request,,generic_core_wrapper.sv
+v6,integrate-ibex-4x4,ibex,4x4,mace,3,4243a52bd540,budget_exceeded,0,1,wrapper build error,syntax error,ibex/generic_core_wrapper.sv:74:37: Illegal character in decimal constant: e,generic_core_wrapper.sv
+v6,integrate-ibex-4x4,ibex,4x4,mace,3,4243a52bd540,budget_exceeded,1,1,wrapper build error,PINNOTFOUND,ibex/generic_core_wrapper.sv:100:10: Pin not found: 'irq_i',generic_core_wrapper.sv
+v6,integrate-ibex-4x4,ibex,4x4,mace,3,4243a52bd540,budget_exceeded,2,1,no core fetched,8 tile(s) made no memory request,,generic_core_wrapper.sv
+v6,integrate-ibex-4x4,ibex,4x4,mace,3,4243a52bd540,budget_exceeded,3,1,no core fetched,8 tile(s) made no memory request,,generic_core_wrapper.sv
+v6,integrate-ibex-4x4,ibex,4x4,mace,3,4243a52bd540,budget_exceeded,4,1,no core fetched,8 tile(s) made no memory request,,generic_core_wrapper.sv
+v6,integrate-picorv32_wb-2x2,picorv32_wb,2x2,mace,1,d887d1bea0dc,passed,0,1,wrapper build error,instance port missing,"picorv32_wb/generic_core_wrapper.v:37:10: Instance attempts to connect to 'clk', but it is a variable",generic_core_wrapper.v
+v6,integrate-picorv32_wb-2x2,picorv32_wb,2x2,mace,2,89c08fbfefa1,budget_exceeded,0,1,wrapper build error,instance port missing,"picorv32_wb/generic_core_wrapper.v:33:10: Instance attempts to connect to 'clk', but it is a variable",generic_core_wrapper.v
+v6,integrate-picorv32_wb-2x2,picorv32_wb,2x2,mace,2,89c08fbfefa1,budget_exceeded,1,1,wrapper build error,instance port missing,"picorv32_wb/generic_core_wrapper.v:40:10: Instance attempts to connect to 'clk', but it is a variable",generic_core_wrapper.v
+v6,integrate-picorv32_wb-2x2,picorv32_wb,2x2,mace,2,89c08fbfefa1,budget_exceeded,2,1,wrapper build error,PINNOTFOUND,picorv32_wb/generic_core_wrapper.v:33:10: Pin not found: 'i_clk',generic_core_wrapper.v
+v6,integrate-picorv32_wb-2x2,picorv32_wb,2x2,mace,2,89c08fbfefa1,budget_exceeded,3,1,wrapper build error,instance port missing,"picorv32_wb/generic_core_wrapper.v:31:10: Instance attempts to connect to 'clk', but it is a variable",generic_core_wrapper.v
+v6,integrate-picorv32_wb-2x2,picorv32_wb,2x2,mace,2,89c08fbfefa1,budget_exceeded,4,1,wrapper build error,PINNOTFOUND,picorv32_wb/generic_core_wrapper.v:33:10: Pin not found: 'i_clk',generic_core_wrapper.v
+v6,integrate-picorv32_wb-2x2,picorv32_wb,2x2,mace,3,a1fd4716dd48,passed,0,1,wrapper build error,instance port missing,"picorv32_wb/generic_core_wrapper.v:35:10: Instance attempts to connect to 'clk', but it is a variable",generic_core_wrapper.v
+v6,integrate-picorv32_wb-2x2,picorv32_wb,2x2,mace,4,18b67b486da1,budget_exceeded,0,1,wrapper build error,instance port missing,"picorv32_wb/generic_core_wrapper.v:35:10: Instance attempts to connect to 'clk', but it is a variable",generic_core_wrapper.v
+v6,integrate-picorv32_wb-2x2,picorv32_wb,2x2,mace,4,18b67b486da1,budget_exceeded,1,1,wrapper build error,PORTSHORT,"picorv32_wb/generic_core_wrapper.v:45:10: Output port is connected to a constant pin, electrical short",generic_core_wrapper.v
+v6,integrate-picorv32_wb-2x2,picorv32_wb,2x2,mace,4,18b67b486da1,budget_exceeded,2,1,no core fetched,4 tile(s) made no memory request,,
+v6,integrate-picorv32_wb-2x2,picorv32_wb,2x2,mace,4,18b67b486da1,budget_exceeded,3,1,wrapper build error,PORTSHORT,"picorv32_wb/generic_core_wrapper.v:88:10: Output port is connected to a constant pin, electrical short",generic_core_wrapper.v
+v6,integrate-picorv32_wb-2x2,picorv32_wb,2x2,mace,4,18b67b486da1,budget_exceeded,4,1,no core fetched,4 tile(s) made no memory request,,generic_core_wrapper.v
+v6,integrate-picorv32_wb-2x2,picorv32_wb,2x2,mace,5,39c230e5863b,budget_exceeded,0,T1,wrapper build error,PINNOTFOUND,picorv32_wb/generic_core_wrapper.v:36:10: Pin not found: 'debug_mode',generic_core_wrapper.v
+v6,integrate-picorv32_wb-2x2,picorv32_wb,2x2,mace,5,39c230e5863b,budget_exceeded,1,T1,no core fetched,4 tile(s) made no memory request,,generic_core_wrapper.v
+v6,integrate-picorv32_wb-2x2,picorv32_wb,2x2,mace,5,39c230e5863b,budget_exceeded,2,T1,no core fetched,4 tile(s) made no memory request,,generic_core_wrapper.v
+v6,integrate-picorv32_wb-2x2,picorv32_wb,2x2,mace,5,39c230e5863b,budget_exceeded,3,T1,no core fetched,4 tile(s) made no memory request,,generic_core_wrapper.v
+v6,integrate-picorv32_wb-2x2,picorv32_wb,2x2,mace,5,39c230e5863b,budget_exceeded,4,T1,build timeout,build_timeout,,generic_core_wrapper.v
+v6,integrate-picorv32_wb-4x4,picorv32_wb,4x4,mace,1,d93d896ef1d9,budget_exceeded,0,1,wrapper build error,instance port missing,"picorv32_wb/generic_core_wrapper.v:58:10: Instance attempts to connect to 'clk', but it is a variable",generic_core_wrapper.v
+v6,integrate-picorv32_wb-4x4,picorv32_wb,4x4,mace,1,d93d896ef1d9,budget_exceeded,1,1,wrapper build error,PINNOTFOUND,picorv32_wb/generic_core_wrapper.v:58:10: Pin not found: 'clk_i',generic_core_wrapper.v
+v6,integrate-picorv32_wb-4x4,picorv32_wb,4x4,mace,1,d93d896ef1d9,budget_exceeded,2,1,wrapper build error,instance port missing,"picorv32_wb/generic_core_wrapper.v:58:10: Instance attempts to connect to 'clk', but it is a variable",generic_core_wrapper.v
+v6,integrate-picorv32_wb-4x4,picorv32_wb,4x4,mace,1,d93d896ef1d9,budget_exceeded,3,1,wrapper build error,instance port missing,"picorv32_wb/generic_core_wrapper.v:62:10: Instance attempts to connect to 'clk', but it is a variable",generic_core_wrapper.v
+v6,integrate-picorv32_wb-4x4,picorv32_wb,4x4,mace,1,d93d896ef1d9,budget_exceeded,4,1,wrapper build error,PINNOTFOUND,picorv32_wb/generic_core_wrapper.v:62:10: Pin not found: 'i_clk',generic_core_wrapper.v
+v6,integrate-picorv32_wb-4x4,picorv32_wb,4x4,mace,3,22268509cdbd,budget_exceeded,0,1,wrapper build error,instance port missing,"picorv32_wb/generic_core_wrapper.v:35:10: Instance attempts to connect to 'clk', but it is a variable",generic_core_wrapper.v
+v6,integrate-picorv32_wb-4x4,picorv32_wb,4x4,mace,3,22268509cdbd,budget_exceeded,1,1,wrapper build error,instance port missing,"picorv32_wb/generic_core_wrapper.v:35:10: Instance attempts to connect to 'clk', but it is a variable",generic_core_wrapper.v
+v6,integrate-picorv32_wb-4x4,picorv32_wb,4x4,mace,3,22268509cdbd,budget_exceeded,2,1,wrapper build error,PINNOTFOUND,picorv32_wb/generic_core_wrapper.v:39:10: Pin not found: 'irq_i',generic_core_wrapper.v
+v6,integrate-picorv32_wb-4x4,picorv32_wb,4x4,mace,3,22268509cdbd,budget_exceeded,3,1,wrapper build error,PINNOTFOUND,picorv32_wb/generic_core_wrapper.v:37:10: Pin not found: 'irq_i',generic_core_wrapper.v
+v6,integrate-picorv32_wb-4x4,picorv32_wb,4x4,mace,3,22268509cdbd,budget_exceeded,4,1,no core fetched,8 tile(s) made no memory request,,
+v6,integrate-serv-2x2,serv,2x2,mace,2,7702e007a8df,budget_exceeded,0,1,"fetched, never finished",timeout,,generic_core_wrapper.v
+v6,integrate-serv-2x2,serv,2x2,mace,2,7702e007a8df,budget_exceeded,1,101,wrapper build error,syntax error,"serv/generic_core_wrapper.v:121:16: syntax error, unexpected ')', expecting IDENTIFIER or randomize",generic_core_wrapper.v
+v6,integrate-serv-2x2,serv,2x2,mace,2,7702e007a8df,budget_exceeded,2,201,"fetched, never finished",timeout,,generic_core_wrapper.v
+v6,integrate-serv-2x2,serv,2x2,mace,2,7702e007a8df,budget_exceeded,3,1,wrapper build error,PINNOTFOUND,serv/generic_core_wrapper.v:114:10: Pin not found: 'obi_req',generic_core_wrapper.v
+v6,integrate-serv-2x2,serv,2x2,mace,2,7702e007a8df,budget_exceeded,4,301,"fetched, never finished",timeout,,generic_core_wrapper.v
+v6,integrate-serv-2x2,serv,2x2,mace,3,2a177bdf6415,budget_exceeded,0,1,wrapper build error,syntax error,"serv/generic_core_wrapper.v:34:19: syntax error, unexpected invalid token, expecting ')'",generic_core_wrapper.v
+v6,integrate-serv-2x2,serv,2x2,mace,3,2a177bdf6415,budget_exceeded,1,1,"fetched, never finished",timeout,,generic_core_wrapper.v
+v6,integrate-serv-2x2,serv,2x2,mace,3,2a177bdf6415,budget_exceeded,2,1,wrapper build error,syntax error,"serv/generic_core_wrapper.v:109:5: syntax error, unexpected ')'",generic_core_wrapper.v
+v6,integrate-serv-2x2,serv,2x2,mace,3,2a177bdf6415,budget_exceeded,3,1,"fetched, never finished",timeout,,generic_core_wrapper.v
+v6,integrate-serv-2x2,serv,2x2,mace,3,2a177bdf6415,budget_exceeded,4,1,wrapper build error,syntax error,"serv/generic_core_wrapper.v:108:55: syntax error, unexpected '=', expecting IDENTIFIER or randomize",generic_core_wrapper.v
+v6,integrate-serv-2x2,serv,2x2,mace,4,5665e24af9ef,budget_exceeded,0,1,wrapper build error,syntax error,"serv/generic_core_wrapper.v:41:325: syntax error, unexpected IDENTIFIER, expecting ')'",generic_core_wrapper.v
+v6,integrate-serv-2x2,serv,2x2,mace,4,5665e24af9ef,budget_exceeded,1,fix_wrapper_syntax,"fetched, never finished",timeout,,generic_core_wrapper.v
+v6,integrate-serv-2x2,serv,2x2,mace,4,5665e24af9ef,budget_exceeded,2,fix_wrapper_syntax_2,"fetched, never finished",timeout,,generic_core_wrapper.v
+v6,integrate-serv-2x2,serv,2x2,mace,4,5665e24af9ef,budget_exceeded,3,fix_wrapper_syntax_3,wrapper build error,syntax error,"serv/generic_core_wrapper.v:98:9: syntax error, unexpected '.'",generic_core_wrapper.v
+v6,integrate-serv-2x2,serv,2x2,mace,4,5665e24af9ef,budget_exceeded,4,fix_wrapper_instance,"fetched, never finished",timeout,,generic_core_wrapper.v
+v6,integrate-serv-2x2,serv,2x2,no_carry_edits,1,2af353a7c69c,passed,0,1,wrapper build error,syntax error,"serv/generic_core_wrapper.v:71:19: syntax error, unexpected invalid token, expecting ')'",generic_core_wrapper.v
+v6,integrate-serv-2x2,serv,2x2,no_carry_edits,2,762f1179ef50,passed,0,1,wrapper build error,PORTSHORT,"serv/generic_core_wrapper.v:76:10: Output port is connected to a constant pin, electrical short",generic_core_wrapper.v
+v6,integrate-serv-2x2,serv,2x2,no_carry_edits,2,762f1179ef50,passed,1,1,"fetched, never finished",timeout,,generic_core_wrapper.v
+v6,integrate-serv-2x2,serv,2x2,no_carry_edits,2,762f1179ef50,passed,2,1,"fetched, never finished",timeout,,generic_core_wrapper.v
+v6,integrate-serv-2x2,serv,2x2,no_carry_edits,2,762f1179ef50,passed,3,2,no core fetched,4 tile(s) made no memory request,,
+v6,integrate-serv-2x2,serv,2x2,no_carry_edits,3,d75057141c2f,budget_exceeded,0,1,"fetched, never finished",timeout,,generic_core_wrapper.v
+v6,integrate-serv-2x2,serv,2x2,no_carry_edits,3,d75057141c2f,budget_exceeded,1,1,wrapper build error,PINNOTFOUND,serv/generic_core_wrapper.v:111:10: Pin not found: 'obi_valid_o',generic_core_wrapper.v
+v6,integrate-serv-2x2,serv,2x2,no_carry_edits,3,d75057141c2f,budget_exceeded,2,1,wrapper build error,PINNOTFOUND,serv/generic_core_wrapper.v:104:10: Pin not found: 'obi_valid_o',generic_core_wrapper.v
+v6,integrate-serv-2x2,serv,2x2,no_carry_edits,3,d75057141c2f,budget_exceeded,3,1,"fetched, never finished",timeout,,generic_core_wrapper.v
+v6,integrate-serv-2x2,serv,2x2,no_carry_edits,3,d75057141c2f,budget_exceeded,4,1,"fetched, never finished",timeout,,generic_core_wrapper.v
+v6,integrate-serv-2x2,serv,2x2,no_carry_edits,4,0b6fbf21e76b,budget_exceeded,0,1,wrapper build error,PORTSHORT,"serv/generic_core_wrapper.v:51:10: Output port is connected to a constant pin, electrical short",generic_core_wrapper.v
+v6,integrate-serv-2x2,serv,2x2,no_carry_edits,4,0b6fbf21e76b,budget_exceeded,1,1,wrapper build error,other,serv/generic_core_wrapper.v:102:1: `ifdef not terminated at EOF,generic_core_wrapper.v
+v6,integrate-serv-2x2,serv,2x2,no_carry_edits,4,0b6fbf21e76b,budget_exceeded,2,1,wrapper build error,syntax error,"serv/generic_core_wrapper.v:101:1: syntax error, unexpected endmodule, expecting ')'",generic_core_wrapper.v
+v6,integrate-serv-2x2,serv,2x2,no_carry_edits,4,0b6fbf21e76b,budget_exceeded,3,1,no core fetched,4 tile(s) made no memory request,,
+v6,integrate-serv-2x2,serv,2x2,no_carry_edits,4,0b6fbf21e76b,budget_exceeded,4,1,wrapper build error,other,serv/generic_core_wrapper.v:99:5: Mixing positional and .*/named instantiation connection (IEEE 1800-2017 23.3.2),generic_core_wrapper.v
+v6,integrate-serv-2x2,serv,2x2,no_carry_edits,5,056d35a14699,budget_exceeded,0,01,wrapper build error,PORTSHORT,"serv/generic_core_wrapper.v:90:10: Output port is connected to a constant pin, electrical short",generic_core_wrapper.v
+v6,integrate-serv-2x2,serv,2x2,no_carry_edits,5,056d35a14699,budget_exceeded,1,01,"fetched, never finished",timeout,,generic_core_wrapper.v
+v6,integrate-serv-2x2,serv,2x2,no_carry_edits,5,056d35a14699,budget_exceeded,2,01,"fetched, never finished",timeout,,generic_core_wrapper.v
+v6,integrate-serv-2x2,serv,2x2,no_carry_edits,5,056d35a14699,budget_exceeded,3,01,wrapper build error,other,"serv/generic_core_wrapper.v:117:23: Wire inputs its own output, creating circular logic (wire x=x)",generic_core_wrapper.v
+v6,integrate-serv-2x2,serv,2x2,no_carry_edits,5,056d35a14699,budget_exceeded,4,01,"fetched, never finished",timeout,,generic_core_wrapper.v
+v6,integrate-serv-4x4,serv,4x4,mace,1,e1267f0164fb,budget_exceeded,0,1,wrapper build error,PORTSHORT,"serv/generic_core_wrapper.v:71:38: Output port is connected to a constant pin, electrical short",generic_core_wrapper.v
+v6,integrate-serv-4x4,serv,4x4,mace,1,e1267f0164fb,budget_exceeded,1,2,wrapper build error,PORTSHORT,"serv/generic_core_wrapper.v:77:38: Output port is connected to a constant pin, electrical short",generic_core_wrapper.v
+v6,integrate-serv-4x4,serv,4x4,mace,1,e1267f0164fb,budget_exceeded,2,1,no core fetched,8 tile(s) made no memory request,,
+v6,integrate-serv-4x4,serv,4x4,mace,1,e1267f0164fb,budget_exceeded,3,1,"fetched, never finished",timeout,,generic_core_wrapper.v
+v6,integrate-serv-4x4,serv,4x4,mace,1,e1267f0164fb,budget_exceeded,4,1,"fetched, never finished",timeout,,generic_core_wrapper.v
+v6,integrate-serv-4x4,serv,4x4,mace,2,c75afa39406f,budget_exceeded,0,1,"fetched, never finished",timeout,,generic_core_wrapper.v
+v6,integrate-serv-4x4,serv,4x4,mace,2,c75afa39406f,budget_exceeded,1,1,"fetched, never finished",timeout,,generic_core_wrapper.v
+v6,integrate-serv-4x4,serv,4x4,mace,2,c75afa39406f,budget_exceeded,2,1,"fetched, never finished",timeout,,generic_core_wrapper.v
+v6,integrate-serv-4x4,serv,4x4,mace,2,c75afa39406f,budget_exceeded,3,1,"fetched, never finished",timeout,,generic_core_wrapper.v
+v6,integrate-serv-4x4,serv,4x4,mace,2,c75afa39406f,budget_exceeded,4,1,"fetched, never finished",timeout,,generic_core_wrapper.v
+v6,integrate-serv-4x4,serv,4x4,mace,3,bcb3c942426a,budget_exceeded,0,1,wrapper build error,syntax error,"serv/generic_core_wrapper.v:34:19: syntax error, unexpected invalid token, expecting ')'",generic_core_wrapper.v
+v6,integrate-serv-4x4,serv,4x4,mace,3,bcb3c942426a,budget_exceeded,1,1,wrapper build error,syntax error,"serv/generic_core_wrapper.v:61:28: syntax error, unexpected invalid token, expecting ')'",generic_core_wrapper.v
+v6,integrate-serv-4x4,serv,4x4,mace,3,bcb3c942426a,budget_exceeded,2,1,wrapper build error,syntax error,"serv/generic_core_wrapper.v:34:35: syntax error, unexpected invalid token, expecting ')'",generic_core_wrapper.v
+v6,integrate-serv-4x4,serv,4x4,mace,3,bcb3c942426a,budget_exceeded,3,1,wrapper build error,syntax error,"serv/generic_core_wrapper.v:35:34: syntax error, unexpected invalid token, expecting ')'",generic_core_wrapper.v
+v6,integrate-serv-4x4,serv,4x4,mace,3,bcb3c942426a,budget_exceeded,4,1,wrapper build error,PINNOTFOUND,serv/generic_core_wrapper.v:57:10: Pin not found: 'rvfi_valid',generic_core_wrapper.v
+v6,integrate-vexriscv-2x2,vexriscv,2x2,mace,1,534ce6bdf7d7,passed,0,1,wrapper build error,PORTSHORT,"vexriscv/generic_core_wrapper.v:57:10: Output port is connected to a constant pin, electrical short",generic_core_wrapper.v
+v6,integrate-vexriscv-2x2,vexriscv,2x2,mace,1,534ce6bdf7d7,passed,1,1,wrapper build error,PINNOTFOUND,vexriscv/generic_core_wrapper.v:90:10: Pin not found: 'iwb_err',generic_core_wrapper.v
+v6,integrate-vexriscv-2x2,vexriscv,2x2,mace,1,534ce6bdf7d7,passed,2,1,wrapper build error,other,vexriscv/generic_core_wrapper.v:126:12: Assigning to input/const variable: 'wake',generic_core_wrapper.v
+v6,integrate-vexriscv-2x2,vexriscv,2x2,mace,1,534ce6bdf7d7,passed,3,1,no core fetched,4 tile(s) made no memory request,,
+v6,integrate-vexriscv-2x2,vexriscv,2x2,mace,3,835886f91342,passed,0,1,wrapper build error,PORTSHORT,"vexriscv/generic_core_wrapper.v:61:10: Output port is connected to a constant pin, electrical short",generic_core_wrapper.v
+v6,integrate-vexriscv-2x2,vexriscv,2x2,mace,4,4126b4a660c9,budget_exceeded,0,1,wrapper build error,PORTSHORT,"vexriscv/generic_core_wrapper.v:79:10: Output port is connected to a constant pin, electrical short",generic_core_wrapper.v
+v6,integrate-vexriscv-2x2,vexriscv,2x2,mace,4,4126b4a660c9,budget_exceeded,1,1,wrapper build error,PORTSHORT,"vexriscv/generic_core_wrapper.v:82:10: Output port is connected to a constant pin, electrical short",generic_core_wrapper.v
+v6,integrate-vexriscv-2x2,vexriscv,2x2,mace,4,4126b4a660c9,budget_exceeded,2,1,wrapper build error,undefined name,vexriscv/generic_core_wrapper.v:42:11: Can't find definition of variable: 'A_WIDTH',generic_core_wrapper.v
+v6,integrate-vexriscv-2x2,vexriscv,2x2,mace,4,4126b4a660c9,budget_exceeded,3,1,wrapper build error,PINNOTFOUND,vexriscv/generic_core_wrapper.v:72:10: Pin not found: 'iwb_err',generic_core_wrapper.v
+v6,integrate-vexriscv-2x2,vexriscv,2x2,mace,4,4126b4a660c9,budget_exceeded,4,1,no core fetched,4 tile(s) made no memory request,,
+v6,integrate-vexriscv-2x2,vexriscv,2x2,mace,5,b5c6de83734b,budget_exceeded,0,1,wrapper build error,PINNOTFOUND,vexriscv/generic_core_wrapper.v:91:10: Pin not found: 'clk_i',generic_core_wrapper.v
+v6,integrate-vexriscv-2x2,vexriscv,2x2,mace,5,b5c6de83734b,budget_exceeded,1,1,wrapper build error,PINNOTFOUND,vexriscv/generic_core_wrapper.v:42:10: Pin not found: 'clk_i',generic_core_wrapper.v
+v6,integrate-vexriscv-2x2,vexriscv,2x2,mace,5,b5c6de83734b,budget_exceeded,2,1,wrapper build error,PORTSHORT,"vexriscv/generic_core_wrapper.v:58:10: Output port is connected to a constant pin, electrical short",generic_core_wrapper.v
+v6,integrate-vexriscv-2x2,vexriscv,2x2,mace,5,b5c6de83734b,budget_exceeded,3,1,wrapper build error,PINNOTFOUND,vexriscv/generic_core_wrapper.v:97:10: Pin not found: 'wb_clk_i',generic_core_wrapper.v
+v6,integrate-vexriscv-2x2,vexriscv,2x2,mace,5,b5c6de83734b,budget_exceeded,4,1,wrapper build error,PORTSHORT,"vexriscv/generic_core_wrapper.v:65:10: Output port is connected to a constant pin, electrical short",generic_core_wrapper.v
+v6,integrate-vexriscv-4x4,vexriscv,4x4,mace,1,d72c8d8afa7b,budget_exceeded,0,1,wrapper build error,PORTSHORT,"vexriscv/generic_core_wrapper.v:62:10: Output port is connected to a constant pin, electrical short",generic_core_wrapper.v
+v6,integrate-vexriscv-4x4,vexriscv,4x4,mace,1,d72c8d8afa7b,budget_exceeded,1,2,no core fetched,8 tile(s) made no memory request,,
+v6,integrate-vexriscv-4x4,vexriscv,4x4,mace,1,d72c8d8afa7b,budget_exceeded,2,1,wrapper build error,PORTSHORT,"vexriscv/generic_core_wrapper.v:65:10: Output port is connected to a constant pin, electrical short",generic_core_wrapper.v
+v6,integrate-vexriscv-4x4,vexriscv,4x4,mace,1,d72c8d8afa7b,budget_exceeded,3,1,wrapper build error,PINNOTFOUND,vexriscv/generic_core_wrapper.v:82:10: Pin not found: 'reset',generic_core_wrapper.v
+v6,integrate-vexriscv-4x4,vexriscv,4x4,mace,1,d72c8d8afa7b,budget_exceeded,4,vexriscv_1,wrapper build error,PORTSHORT,"vexriscv/generic_core_wrapper.v:65:10: Output port is connected to a constant pin, electrical short",generic_core_wrapper.v

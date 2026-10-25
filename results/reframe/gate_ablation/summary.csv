@@ -1,0 +1,21 @@
+rule,class,r5_rejects,r5_rejects_designs,false_accepts,false_accept_designs,unscored,unscored_designs
+R1,build error,892,298,0,0,0,0
+R1,environment fault,125,30,117,24,0,0
+R1,no verdict,5,4,5,4,0,0
+R1,simulation hang or timeout,585,220,585,220,0,0
+R1,wrong result on some tile,138,28,138,28,0,0
+R2,build error,892,298,0,0,0,0
+R2,environment fault,125,30,0,0,0,0
+R2,no verdict,5,4,0,0,5,4
+R2,simulation hang or timeout,585,220,0,0,499,205
+R2,wrong result on some tile,138,28,0,0,3,3
+R3,build error,892,298,0,0,0,0
+R3,environment fault,125,30,0,0,0,0
+R3,no verdict,5,4,0,0,0,0
+R3,simulation hang or timeout,585,220,0,0,5,3
+R3,wrong result on some tile,138,28,0,0,0,0
+R4,build error,892,298,0,0,0,0
+R4,environment fault,125,30,0,0,0,0
+R4,no verdict,5,4,0,0,0,0
+R4,simulation hang or timeout,585,220,0,0,0,0
+R4,wrong result on some tile,138,28,0,0,0,0
