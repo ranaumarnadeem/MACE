@@ -70,6 +70,8 @@ The Ray workers share one limiter through a lock file in `results/reframe/`, or 
 - No more than 9 requests start in any 60 seconds.
 - `llm_quota.json` holds the count of the current UTC day.
   Once it reaches 230, a batch starts no new run, and a run that has begun finishes.
+  Google sets the daily quota for each model: `gemini-2.5-flash` allowed 250, and `gemini-3.6-flash` allows 20 (checked on 2026-10-26).
+  `MACE_FREE_TIER_DAILY_LIMIT` replaces the 230 for a model with a smaller quota. A new key can no longer use `gemini-2.5-flash`.
 - A request that the server does not answer within 120 seconds fails.
 - A 429, a 500, 502, 503, or 504 (such as "high demand"), and a timeout are each tried again up to 5 times, after waits of 10, 20, 40, 80, and 160 seconds.
   A 429 for the daily quota is not tried again.

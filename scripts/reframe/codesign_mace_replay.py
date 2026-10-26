@@ -48,6 +48,31 @@ def load_lookup(path: Path = OUT / "sweep.csv") -> dict:
     return lookup
 
 
+class RetryingLLM:
+    """*llm* whose prompt waits and asks again when the backend rate-limits it, as mace.usage.prompt_retrying does for
+    the planner: the proposer's own calls go through mace.usage.prompt, which does not, and a search spends minutes
+    and cents before its last call."""
+
+    def __init__(self, llm):
+        self._llm = llm
+
+    def prompt(self, message, tools=()):
+        import time
+
+        from mace import usage
+
+        for wait in (*usage.RATE_LIMIT_WAITS, None):
+            try:
+                return self._llm.prompt(message, tools=tools)
+            except Exception as e:
+                if wait is None or not usage.is_rate_limit(e):
+                    raise
+                time.sleep(wait)
+
+    def __getattr__(self, name):
+        return getattr(self._llm, name)
+
+
 def replay_search(llm, spec, space, lookup, area_budget_um2, area_notes_text, simulations=20, batch=2, area_fn=None):
     """One search as mace.codesign.run._search runs it, with *lookup* in place of builds. Returns (evaluations, calls),
     the calls being the UsageLog's LLM calls, one per round."""
@@ -141,7 +166,7 @@ def main() -> int:
     from mace.llm import creds_resource
 
     ray.init(address="local", resources={creds_resource(args.backend): 4}, include_dashboard=False)
-    llm = make_llm(args.backend, model=args.model)
+    llm = RetryingLLM(make_llm(args.backend, model=args.model))
     OUT.mkdir(parents=True, exist_ok=True)
     started_any = 0
     for run in range(args.runs):

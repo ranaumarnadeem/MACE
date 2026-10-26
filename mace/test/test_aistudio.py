@@ -103,6 +103,11 @@ class TestLimiter:
         assert aistudio.daily_count() == 230
         assert aistudio.may_start_run() is False
 
+    def test_the_limit_can_be_set_for_a_model_with_a_small_free_quota(self, quota, monkeypatch):
+        monkeypatch.setenv(aistudio.LIMIT_ENV, "3")
+        assert [aistudio.reserve_request() for _ in range(3)] == [1, 2, 3]
+        assert aistudio.may_start_run() is False
+
     def test_seconds_until_reset_counts_to_midnight_utc(self, quota):
         quota.now = datetime(2026, 10, 26, 23, 0, 0, tzinfo=timezone.utc).timestamp()
         assert aistudio.seconds_until_reset() == pytest.approx(3600.0)

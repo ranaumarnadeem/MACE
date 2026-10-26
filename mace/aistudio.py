@@ -35,7 +35,8 @@ from chia.models.vertex import AuthenticationError, RateLimitError
 from mace.vertex import UsageVertexLLM
 
 REQUESTS_PER_MINUTE = 9
-DAILY_RUN_LIMIT = 230  # the free tier allows 250 a day; 20 stay free for the runs under way
+DAILY_RUN_LIMIT = 230  # the free tier allowed 250 a day for gemini-2.5-flash; 20 stay free for the runs under way
+LIMIT_ENV = "MACE_FREE_TIER_DAILY_LIMIT"  # newer models allow far fewer: gemini-3.6-flash, 20 a day (2026-10-26)
 MAX_RETRIES = 5
 BACKOFF_BASE_S = 10  # waits of 10, 20, 40, 80 and 160 seconds
 REQUEST_TIMEOUT_MS = 120_000  # a request the server never answers fails after this, instead of hanging the run
@@ -98,8 +99,10 @@ def daily_count() -> int:
 
 
 def may_start_run() -> bool:
-    """Whether a batch may start another run: the day's count is under :data:`DAILY_RUN_LIMIT`."""
-    return daily_count() < DAILY_RUN_LIMIT
+    """Whether a batch may start another run: the day's count is under the limit, :data:`DAILY_RUN_LIMIT` unless
+    ``MACE_FREE_TIER_DAILY_LIMIT`` names another. The count is for every model together, while Google counts each
+    model apart, so a limit for a model with a small quota is only a stop and a model with its own quota is not tracked."""
+    return daily_count() < int(os.environ.get(LIMIT_ENV) or DAILY_RUN_LIMIT)
 
 
 def seconds_until_reset() -> float:
