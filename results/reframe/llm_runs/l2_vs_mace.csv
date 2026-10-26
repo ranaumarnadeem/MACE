@@ -1,0 +1,6 @@
+core,minimal,mace,fisher_p,minimal_non_wrapper,mace_non_wrapper,minimal_error_attempts
+serv,3/5,2/5,1.0,0,0,0
+ibex,3/5,3/5,1.0,0,0,3
+picorv32_wb,1/5,2/5,1.0,0,0,0
+vexriscv,2/5,3/5,1.0,0,0,2
+all four,9/20 (Wilson 0.26-0.66),10/20 (Wilson 0.30-0.70),1.0,0,0,5
