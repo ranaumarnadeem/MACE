@@ -91,3 +91,68 @@ class TestQuartiles:
     def test_first_optimum_is_one_based_and_none_when_missed(self):
         assert replay.first_optimum([5, 4, 3], 4) == 2
         assert replay.first_optimum([5, 6], 4) is None
+
+
+# --- the table-backed MACE search --------------------------------------------------------------------------------
+
+mace_replay = load("codesign_mace_replay")
+
+
+def real_task():
+    from mace.codesign.area import area_notes, design_area
+    from mace.codesign.space import Design
+    from mace.eval.suite import load_suite
+
+    suite = SCRIPTS.parents[1] / "examples" / "eval" / "tasks.yaml"
+    task = next(t for t in load_suite(suite) if t.id == "ariane-2x2-matmul-codesign")
+    tiles = task.mesh[0] * task.mesh[1]
+    budget = task.codesign.area_budget_ratio * design_area(Design.of({}), tiles).area_um2
+    return task, budget, area_notes(task.codesign.space, tiles)
+
+
+class TestMaceReplay:
+    def designs(self, task, budget):
+        """The space's designs split into those inside the area budget and those over it."""
+        import itertools
+
+        from mace.codesign.area import design_area
+
+        space = task.codesign.space
+        every = [space.design(dict(zip(space.knobs, c))) for c in itertools.product(*space.knobs.values())]
+        inside = [d for d in every if design_area(d, 4).area_um2 <= budget]
+        return inside, [d for d in every if design_area(d, 4).area_um2 > budget]
+
+    def test_twenty_simulations_in_ten_rounds_with_an_over_budget_design_costing_none(self):
+        from mace.test.conftest import FakeLLM
+
+        task, budget, notes = real_task()
+        inside, over = self.designs(task, budget)
+        lookup = {d: 1_000_000 - 1000 * i for i, d in enumerate(inside)}
+        lines = lambda ds: "\n".join(f"DESIGN: {d.describe()}" for d in ds)  # noqa: E731
+        replies = [lines([over[0], inside[0]])] + [lines(inside[1 + 2 * i:3 + 2 * i]) for i in range(10)]
+        llm = FakeLLM(responses=replies)
+        history, calls = mace_replay.replay_search(llm, task.spec(), task.codesign.space, lookup, budget, notes)
+        assert sum(e.simulated for e in history) == 20
+        rejected = [e for e in history if e.rejected]
+        assert [e.design for e in rejected] == [over[0]] and rejected[0].rejected == "over the area budget"
+        assert len(calls) == 11  # the rejection did not use a simulation, so the search asked once more
+        best = min(e.sim_time for e in history if e.feasible)
+        assert best == lookup[inside[20 - 1]] or best <= lookup[inside[19]]
+
+    def test_a_design_with_no_finish_time_is_not_feasible(self):
+        from mace.test.conftest import FakeLLM
+
+        task, budget, notes = real_task()
+        inside, _ = self.designs(task, budget)
+        lookup = {d: None for d in inside}
+        llm = FakeLLM(responses=[f"DESIGN: {inside[0].describe()}"] * 3)
+        history, _ = mace_replay.replay_search(llm, task.spec(), task.codesign.space, lookup, budget, notes, simulations=2)
+        assert history and not any(e.feasible for e in history)
+
+    def test_two_replies_with_no_new_design_end_the_search(self):
+        from mace.test.conftest import FakeLLM
+
+        task, budget, notes = real_task()
+        history, calls = mace_replay.replay_search(
+            FakeLLM(responses=["no designs here", "still none"]), task.spec(), task.codesign.space, {}, budget, notes)
+        assert history == [] and len(calls) == 2

@@ -196,6 +196,16 @@ def main() -> int:
         "mace": recorded(BACKUP / "vm5" / "small" / "codesign_v4.db", "codesign_mace"),
         "mace_earlier": recorded(BACKUP / "vm2" / "codesign_mace.db", "codesign_mace"),
     }
+    # MACE searches answered from the table (codesign_mace_replay.py), alone and pooled with the recorded three.
+    replayed_path = OUT / "mace_replay_runs.csv"
+    if replayed_path.exists():
+        per_run: dict[str, list[tuple[int, int | None]]] = {}
+        for r in csv.DictReader(open(replayed_path, newline="")):
+            if r["simulated"] == "True":
+                per_run.setdefault(r["run"], []).append((int(r["idx"]), int(r["sim_time"]) if r["sim_time"] else None))
+        runs["mace_replay"] = {k: [t for _, t in sorted(v)] for k, v in per_run.items()}
+        runs["mace_pooled"] = {**{f"rec-{k}": v for k, v in runs["mace"].items()},
+                               **{f"rep-{k}": v for k, v in runs["mace_replay"].items()}}
     for method, seeds in (("recorded_random", "codesign_random"), ("recorded_bayes", "codesign_bayes"),
                           ("recorded_grid", "codesign_grid")):
         runs[method] = recorded(BACKUP / "codesign.db", seeds)
@@ -227,14 +237,18 @@ def main() -> int:
     from stats import fisher
 
     comparisons = []
-    for method in ("random_feasible", "tpe_feasible", "tpe_plain", "grid18", "largest_capacity", "largest_area"):
-        hit = {m: sum(1 for t in runs[m].values() if first_optimum(t, optimum) is not None) for m in ("mace", method)}
-        n = {m: len(runs[m]) for m in ("mace", method)}
-        comparisons.append({
-            "baseline": method, "mace_reached": f"{hit['mace']}/{n['mace']}", "baseline_reached": f"{hit[method]}/{n[method]}",
-            "fisher_p_two_sided": f"{fisher(hit['mace'], n['mace'], hit[method], n[method]):.4g}",
-            "mace_first_optimum": ",".join(str(first_optimum(t, optimum)) for t in runs["mace"].values()),
-        })
+    for variant in [v for v in ("mace", "mace_replay", "mace_pooled") if v in runs]:
+        for method in ("random_feasible", "tpe_feasible", "tpe_plain", "grid18", "largest_capacity", "largest_area"):
+            hit = {m: sum(1 for t in runs[m].values() if first_optimum(t, optimum) is not None) for m in (variant, method)}
+            n = {m: len(runs[m]) for m in (variant, method)}
+            firsts = [first_optimum(t, optimum) for t in runs[variant].values()]
+            comparisons.append({
+                "mace_runs": variant, "baseline": method, "mace_reached": f"{hit[variant]}/{n[variant]}",
+                "baseline_reached": f"{hit[method]}/{n[method]}",
+                "fisher_p_two_sided": f"{fisher(hit[variant], n[variant], hit[method], n[method]):.4g}",
+                "mace_first_optimum_median": statistics.median([f if f is not None else INF for f in firsts]),
+                "mace_first_optimum_all": ",".join(str(f) for f in firsts),
+            })
     spread = sorted(r["time"] for r in feasible)
     landscape = {
         "designs": len(spread), "optimum": optimum, "second_best": next((t for t in spread if t > optimum), optimum),
