@@ -1,0 +1,21 @@
+run,idx,round,design,simulated,feasible,sim_time,rejected,utc,commit,backend,model
+0,0,0,"l15=8192,4 l1d=8192,4 l1i=16384,4 l2=65536,4 network=2dmesh_config",True,True,136656750,,2026-10-26 07:19:16,a76f6a4,aistudio,gemini-3.6-flash
+0,1,0,"l15=8192,4 l1d=4096,4 l1i=16384,4 l2=65536,8 network=2dmesh_config",True,True,137995250,,2026-10-26 07:19:16,a76f6a4,aistudio,gemini-3.6-flash
+0,2,1,"l15=8192,4 l1d=8192,2 l1i=16384,4 l2=65536,4 network=2dmesh_config",True,True,134616250,,2026-10-26 07:19:16,a76f6a4,aistudio,gemini-3.6-flash
+0,3,1,"l15=8192,4 l1d=8192,1 l1i=16384,4 l2=65536,8 network=2dmesh_config",True,True,120594750,,2026-10-26 07:19:16,a76f6a4,aistudio,gemini-3.6-flash
+0,4,2,"l15=8192,4 l1d=8192,1 l1i=16384,4 l2=65536,4 network=2dmesh_config",True,True,120578750,,2026-10-26 07:19:16,a76f6a4,aistudio,gemini-3.6-flash
+0,5,2,"l15=8192,4 l1d=4096,1 l1i=16384,4 l2=65536,8 network=2dmesh_config",True,True,143208250,,2026-10-26 07:19:16,a76f6a4,aistudio,gemini-3.6-flash
+0,6,3,"l15=8192,4 l1d=16384,1 l1i=16384,4 l2=32768,4 network=2dmesh_config",True,True,101301750,,2026-10-26 07:19:16,a76f6a4,aistudio,gemini-3.6-flash
+0,7,3,"l15=16384,4 l1d=8192,1 l1i=16384,4 l2=32768,4 network=2dmesh_config",True,True,111070250,,2026-10-26 07:19:16,a76f6a4,aistudio,gemini-3.6-flash
+0,8,4,"l15=16384,4 l1d=16384,1 l1i=16384,4 l2=32768,4 network=2dmesh_config",True,True,101259250,,2026-10-26 07:19:16,a76f6a4,aistudio,gemini-3.6-flash
+0,9,4,"l15=8192,4 l1d=16384,1 l1i=16384,4 l2=32768,8 network=2dmesh_config",True,True,101301750,,2026-10-26 07:19:16,a76f6a4,aistudio,gemini-3.6-flash
+0,10,5,"l15=16384,4 l1d=16384,1 l1i=16384,4 l2=32768,8 network=2dmesh_config",True,True,101258750,,2026-10-26 07:19:16,a76f6a4,aistudio,gemini-3.6-flash
+0,11,5,"l15=4096,4 l1d=16384,1 l1i=16384,4 l2=32768,4 network=2dmesh_config",True,True,101295250,,2026-10-26 07:19:16,a76f6a4,aistudio,gemini-3.6-flash
+0,12,6,"l15=16384,4 l1d=16384,2 l1i=16384,4 l2=32768,4 network=2dmesh_config",True,True,101258750,,2026-10-26 07:19:16,a76f6a4,aistudio,gemini-3.6-flash
+0,13,6,"l15=16384,4 l1d=16384,4 l1i=16384,4 l2=32768,4 network=2dmesh_config",True,True,101149750,,2026-10-26 07:19:16,a76f6a4,aistudio,gemini-3.6-flash
+0,14,7,"l15=16384,4 l1d=16384,4 l1i=16384,4 l2=32768,8 network=2dmesh_config",True,True,101149250,,2026-10-26 07:19:16,a76f6a4,aistudio,gemini-3.6-flash
+0,15,7,"l15=8192,4 l1d=16384,4 l1i=16384,4 l2=32768,4 network=2dmesh_config",True,True,125207750,,2026-10-26 07:19:16,a76f6a4,aistudio,gemini-3.6-flash
+0,16,8,"l15=16384,4 l1d=16384,2 l1i=16384,4 l2=32768,8 network=2dmesh_config",True,True,101258250,,2026-10-26 07:19:16,a76f6a4,aistudio,gemini-3.6-flash
+0,17,8,"l15=4096,4 l1d=16384,4 l1i=16384,4 l2=32768,8 network=2dmesh_config",True,True,125847750,,2026-10-26 07:19:16,a76f6a4,aistudio,gemini-3.6-flash
+0,18,9,"l15=16384,4 l1d=8192,4 l1i=16384,4 l2=32768,8 network=2dmesh_config",True,True,105573750,,2026-10-26 07:19:16,a76f6a4,aistudio,gemini-3.6-flash
+0,19,9,"l15=8192,4 l1d=16384,2 l1i=16384,4 l2=32768,8 network=2dmesh_config",True,True,103050250,,2026-10-26 07:19:16,a76f6a4,aistudio,gemini-3.6-flash

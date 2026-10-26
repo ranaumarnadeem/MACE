@@ -70,9 +70,10 @@ The Ray workers share one limiter through a lock file in `results/reframe/`, or 
 - No more than 9 requests start in any 60 seconds.
 - `llm_quota.json` holds the count of the current UTC day.
   Once it reaches 230, a batch starts no new run, and a run that has begun finishes.
-- A 429 is tried again up to 5 times, after waits of 10, 20, 40, 80, and 160 seconds.
+- A request that the server does not answer within 120 seconds fails.
+- A 429, a 500, 502, 503, or 504 (such as "high demand"), and a timeout are each tried again up to 5 times, after waits of 10, 20, 40, 80, and 160 seconds.
   A 429 for the daily quota is not tried again.
-  A call that is still limited ends the run with status `rate_limited`, which a batch runs again from the start.
+  A call that is still rate-limited after the last wait ends the run with status `rate_limited`, which a batch runs again from the start; any other error that lasts is raised as it came.
 - `llm_calls.csv` in the same directory gets one row per call: run, iteration, request number, tokens, latency, and backend.
 
 ## Key-based backends

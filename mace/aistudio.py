@@ -38,6 +38,8 @@ REQUESTS_PER_MINUTE = 9
 DAILY_RUN_LIMIT = 230  # the free tier allows 250 a day; 20 stay free for the runs under way
 MAX_RETRIES = 5
 BACKOFF_BASE_S = 10  # waits of 10, 20, 40, 80 and 160 seconds
+REQUEST_TIMEOUT_MS = 120_000  # a request the server never answers fails after this, instead of hanging the run
+TRANSIENT_CODES = (500, 502, 503, 504)  # "high demand", "deadline expired": sent again like a 429, after the same waits
 
 CALL_LOG_FIELDS = (
     "utc", "run_id", "iteration", "phase", "request_index", "requests", "input_tokens", "output_tokens",
@@ -172,6 +174,13 @@ class AIStudioLLM(UsageVertexLLM):
             for name in ("vertexai", "project", "location"):
                 kwargs.pop(name, None)
             kwargs["api_key"] = key
+            options = kwargs.get("http_options")
+            if options is None:
+                kwargs["http_options"] = {"timeout": REQUEST_TIMEOUT_MS}
+            elif isinstance(options, dict):
+                options.setdefault("timeout", REQUEST_TIMEOUT_MS)
+            elif getattr(options, "timeout", None) is None:
+                options.timeout = REQUEST_TIMEOUT_MS
             return original(*args, **kwargs)
 
         genai.Client = client
@@ -181,7 +190,10 @@ class AIStudioLLM(UsageVertexLLM):
             genai.Client = original
 
     def _issue(self, original, models_self, *args, **kwargs):
-        """One request under the limiter; a 429 waits and sends it again, up to :data:`MAX_RETRIES` times."""
+        """One request under the limiter; a 429, a transient server error (:data:`TRANSIENT_CODES`) or a client
+        timeout waits and sends it again, up to :data:`MAX_RETRIES` times. After the last wait a 429 ends the call
+        with :class:`AIStudioRateLimited` and the other errors are raised as they came."""
+        import httpx
         from google.genai import errors as genai_errors
 
         for attempt in range(MAX_RETRIES + 1):
@@ -189,9 +201,17 @@ class AIStudioLLM(UsageVertexLLM):
             started = time.monotonic()
             try:
                 response = original(models_self, *args, **kwargs)
-            except genai_errors.APIError as exc:
+            except (httpx.TimeoutException, genai_errors.APIError) as exc:
                 self._requests.append({"index": index, "latency_s": time.monotonic() - started, "ok": False})
-                if getattr(exc, "code", None) != 429:
+                code = getattr(exc, "code", None)
+                if isinstance(exc, httpx.TimeoutException) or code in TRANSIENT_CODES:
+                    if attempt == MAX_RETRIES:
+                        raise
+                    self.logger.warning("AI Studio %s on attempt %d/%d; waiting", code or "timeout", attempt + 1,
+                                        MAX_RETRIES + 1)
+                    _sleep(BACKOFF_BASE_S * 2 ** attempt)
+                    continue
+                if code != 429:
                     raise
                 message = (getattr(exc, "message", None) or str(exc))[:300]
                 if "PerDay" in str(exc) or attempt == MAX_RETRIES:

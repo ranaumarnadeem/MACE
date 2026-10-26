@@ -29,6 +29,8 @@ The paper and the docs site were written and revised under them.
 
 ## Paper
 
-- The paper uses the IEEEtran class. The text, figures, and tables fit in 6 pages, and a 7th page holds the references and nothing else.
+- The paper uses the IEEE Access template (double column, single spaced). IEEE Access has no page limit and recommends under 20 pages, so the paper stays under 20, and extra material goes in supplementary files.
+- The paper names its authors and gives each author a short biography under the references, as the template shows.
+- The paper discloses AI-generated text in the acknowledgements, with a citation to the AI system, and defines every abbreviation at first use.
 - The text refers to every figure and table.
 - Limitations and Future Directions stay brief, as two subsections.

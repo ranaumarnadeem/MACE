@@ -183,9 +183,27 @@ class TestIssue:
             llm._issue(original, None, model="m")
         assert len(calls) == 1 and quota.sleeps == []
 
-    def test_any_other_error_goes_through_unchanged(self, llm, quota):
-        original, calls = self.flaky(99, genai_errors.ServerError(503, {"error": {"code": 503, "message": "down"}}))
+    def test_a_503_high_demand_is_sent_again_after_the_same_waits(self, llm, quota):
+        original, calls = self.flaky(2, genai_errors.ServerError(503, {"error": {"code": 503, "message": "high demand"}}))
+        assert llm._issue(original, None, model="m") is not None
+        assert len(calls) == 3 and quota.sleeps == [10, 20]
+
+    def test_a_503_that_lasts_is_raised_as_it_came_after_the_last_wait(self, llm, quota):
+        original, calls = self.flaky(99, genai_errors.ServerError(503, {"error": {"code": 503, "message": "high demand"}}))
         with pytest.raises(genai_errors.ServerError):
+            llm._issue(original, None, model="m")
+        assert len(calls) == aistudio.MAX_RETRIES + 1
+
+    def test_a_client_timeout_is_sent_again(self, llm, quota):
+        import httpx
+
+        original, calls = self.flaky(1, httpx.ReadTimeout("slow"))
+        assert llm._issue(original, None, model="m") is not None
+        assert len(calls) == 2 and quota.sleeps == [10]
+
+    def test_any_other_error_goes_through_unchanged(self, llm, quota):
+        original, calls = self.flaky(99, genai_errors.ClientError(400, {"error": {"code": 400, "message": "bad request"}}))
+        with pytest.raises(genai_errors.ClientError):
             llm._issue(original, None, model="m")
         assert len(calls) == 1
 
@@ -207,6 +225,14 @@ class TestClientAndUsage:
             client = genai.Client(vertexai=True, project="p", location="l")  # as CHIA calls it
         assert client._api_client.api_key == "test-key"
         assert genai.Client is before  # put back when the call ends
+
+    def test_a_request_the_server_never_answers_times_out(self, llm, monkeypatch):
+        monkeypatch.setenv("GEMINI_API_KEY", "test-key")
+        with llm._client_patch():
+            client = genai.Client(vertexai=True, project="p", location="l")
+            with_options = genai.Client(vertexai=True, project="p", http_options={"api_version": "v1"})
+        assert client._api_client._http_options.timeout == aistudio.REQUEST_TIMEOUT_MS
+        assert with_options._api_client._http_options.timeout == aistudio.REQUEST_TIMEOUT_MS
 
     def test_the_client_is_put_back_when_the_call_raises(self, llm, monkeypatch):
         monkeypatch.setenv("GEMINI_API_KEY", "test-key")

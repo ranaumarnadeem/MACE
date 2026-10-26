@@ -4,8 +4,9 @@ MACE's co-design search asks an LLM (mace.codesign.search.LLMProposer) for two d
 them, and tells it what happened. The lookup table (results/reframe/codesign/sweep.csv) holds the finish time of every
 feasible design, so a search can run with no build: the proposer, its prompt, the area budget, the way rule, the batch
 of two, the 20 simulations, and the rule that a design the rules forbid is rejected without using a simulation are
-those of mace.codesign.run, only the simulation is a table lookup. The LLM is Gemini 2.5 Flash on AI Studio's free tier
-(the recorded searches used the same model on Vertex).
+those of mace.codesign.run, only the simulation is a table lookup. The LLM is Gemini 3.6 Flash on AI Studio's free tier
+(Gemini 3.8 Flash was overloaded on 2026-10-26): the recorded searches used Gemini 2.5 Flash on Vertex, which new
+AI Studio keys can no longer use.
 
 Run, in WSL, from the repo root, with GEMINI_API_KEY exported:
     python scripts/reframe/codesign_mace_replay.py --runs 20
@@ -29,7 +30,7 @@ REPO = Path(__file__).resolve().parents[2]
 OUT = REPO / "results" / "reframe" / "codesign"
 RUNS = OUT / "mace_replay_runs.csv"
 CALLS = OUT / "mace_replay_calls.csv"
-RUN_FIELDS = ["run", "idx", "round", "design", "simulated", "feasible", "sim_time", "rejected", "utc", "commit", "backend"]
+RUN_FIELDS = ["run", "idx", "round", "design", "simulated", "feasible", "sim_time", "rejected", "utc", "commit", "backend", "model"]
 CALL_FIELDS = ["run", "round", "requests", "input_tokens", "output_tokens", "latency_s", "ok", "utc"]
 
 
@@ -105,7 +106,8 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--runs", type=int, default=20)
     ap.add_argument("--backend", default="aistudio")
-    ap.add_argument("--model", default="gemini-2.5-flash")
+    ap.add_argument("--model", default="gemini-3.6-flash",
+                    help="gemini-2.5-flash is closed to new AI Studio keys; the recorded searches used it on Vertex")
     args = ap.parse_args()
 
     from mace import aistudio
@@ -125,6 +127,13 @@ def main() -> int:
     done = set()
     if RUNS.exists():
         done = {int(r["run"]) for r in csv.DictReader(open(RUNS, newline=""))}
+    # The LLM call is a CHIA function that asks for the backend's credentials resource, so Ray starts with it, as in
+    # examples/eval_batch.py.
+    import ray
+
+    from mace.llm import creds_resource
+
+    ray.init(address="local", resources={creds_resource(args.backend): 4}, include_dashboard=False)
     llm = make_llm(args.backend, model=args.model)
     OUT.mkdir(parents=True, exist_ok=True)
     started_any = 0
@@ -149,7 +158,7 @@ def main() -> int:
                 writer.writerow({"run": run, "idx": e.index, "round": e.round, "design": e.design.describe(),
                                  "simulated": e.simulated, "feasible": e.feasible,
                                  "sim_time": e.sim_time if e.sim_time is not None else "", "rejected": e.rejected,
-                                 "utc": utc, "commit": commit, "backend": args.backend})
+                                 "utc": utc, "commit": commit, "backend": args.backend, "model": args.model})
         write_header = not CALLS.exists()
         with open(CALLS, "a", newline="") as fh:
             writer = csv.DictWriter(fh, fieldnames=CALL_FIELDS)

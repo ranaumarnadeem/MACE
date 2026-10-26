@@ -15,7 +15,7 @@ The authors set them while building MACE with Claude Code; `plan.md` in this dir
 | `examples/` | The end-to-end driver, the baselines, and the seeded-failure runs |
 | `scripts/` | `patch_openpiton.sh` and standalone build and run scripts |
 | `docs/` | Sphinx site, published to GitHub Pages |
-| `paper/` | The 4-page paper |
+| `paper/` | The paper, in the IEEE Access template |
 | `cluster/`, `flake.nix` | CHIA cluster config and the Nix toolchain shell |
 
 ## Commands
