@@ -31,7 +31,8 @@ OUT = REPO / "results" / "reframe" / "codesign"
 RUNS = OUT / "mace_replay_runs.csv"
 CALLS = OUT / "mace_replay_calls.csv"
 RUN_FIELDS = ["run", "idx", "round", "design", "simulated", "feasible", "sim_time", "rejected", "utc", "commit", "backend", "model"]
-CALL_FIELDS = ["run", "round", "requests", "input_tokens", "output_tokens", "latency_s", "ok", "utc"]
+CALL_FIELDS = ["run", "round", "requests", "input_tokens", "output_tokens", "thinking_tokens", "usd", "latency_s", "ok", "utc",
+               "backend", "model"]
 
 
 def load_lookup(path: Path = OUT / "sweep.csv") -> dict:
@@ -106,9 +107,15 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--runs", type=int, default=20)
     ap.add_argument("--backend", default="aistudio")
+    ap.add_argument("--limit-usd", type=float, default=None,
+                    help="stop before a run when the reframe's paid spend (scripts/reframe/spend.py) plus --reserve passes this")
+    ap.add_argument("--reserve", type=float, default=0.3, help="the most one search can cost, for --limit-usd")
     ap.add_argument("--model", default="gemini-3.6-flash",
                     help="gemini-2.5-flash is closed to new AI Studio keys; the recorded searches used it on Vertex")
     args = ap.parse_args()
+
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import spend
 
     from mace import aistudio
     from mace.codesign.area import area_notes, design_area
@@ -140,6 +147,12 @@ def main() -> int:
     for run in range(args.runs):
         if run in done:
             continue
+        if args.limit_usd is not None:
+            spent, _ = spend.total()
+            if spent + args.reserve > args.limit_usd:
+                print(f"spent ${spent:.2f} and a search can cost ${args.reserve:.2f}: the ${args.limit_usd:.2f} limit stops the replay",
+                      flush=True)
+                break
         if args.backend == "aistudio" and not aistudio.may_start_run():
             print(f"the day's free-tier count is {aistudio.daily_count()}: no new run starts until the UTC day changes", flush=True)
             break
@@ -166,11 +179,13 @@ def main() -> int:
                 writer.writeheader()
             for i, c in enumerate(calls):
                 writer.writerow({"run": run, "round": i, "requests": c.requests or 1, "input_tokens": c.input_tokens,
-                                 "output_tokens": c.output_tokens, "latency_s": round(c.latency_s, 2), "ok": c.ok,
-                                 "utc": utc})
+                                 "output_tokens": c.output_tokens, "thinking_tokens": c.thinking_tokens,
+                                 "usd": round(c.usd, 6), "latency_s": round(c.latency_s or c.wall_s, 2), "ok": c.ok,
+                                 "utc": utc, "backend": args.backend, "model": args.model})
         best = min((e.sim_time for e in history if e.feasible), default=None)
         print(f"{datetime.now():%F %T} run {run}: {sum(e.simulated for e in history)} simulated, "
-              f"{sum(bool(e.rejected) for e in history)} rejected, best {best}, {len(calls)} LLM calls", flush=True)
+              f"{sum(bool(e.rejected) for e in history)} rejected, best {best}, {len(calls)} LLM calls, "
+              f"${sum(c.usd for c in calls):.4f}", flush=True)
         started_any += 1
     print(f"{started_any} runs written; {len(done) + started_any} of {args.runs} done")
     return 0

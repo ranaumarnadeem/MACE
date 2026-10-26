@@ -199,13 +199,18 @@ def main() -> int:
     # MACE searches answered from the table (codesign_mace_replay.py), alone and pooled with the recorded three.
     replayed_path = OUT / "mace_replay_runs.csv"
     if replayed_path.exists():
-        per_run: dict[str, list[tuple[int, int | None]]] = {}
+        by_model: dict[str, dict[str, list[tuple[int, int | None]]]] = {}
         for r in csv.DictReader(open(replayed_path, newline="")):
             if r["simulated"] == "True":
-                per_run.setdefault(r["run"], []).append((int(r["idx"]), int(r["sim_time"]) if r["sim_time"] else None))
-        runs["mace_replay"] = {k: [t for _, t in sorted(v)] for k, v in per_run.items()}
-        runs["mace_pooled"] = {**{f"rec-{k}": v for k, v in runs["mace"].items()},
-                               **{f"rep-{k}": v for k, v in runs["mace_replay"].items()}}
+                by_model.setdefault(r.get("model", ""), {}).setdefault(r["run"], []).append(
+                    (int(r["idx"]), int(r["sim_time"]) if r["sim_time"] else None))
+        # The recorded searches used Gemini 2.5 Flash; only its replays pool with them.
+        for model, per_run in by_model.items():
+            key = "mace_replay" if model == "gemini-2.5-flash" else f"mace_replay_{model}"
+            runs[key] = {k: [t for _, t in sorted(v)] for k, v in per_run.items()}
+        if "mace_replay" in runs:
+            runs["mace_pooled"] = {**{f"rec-{k}": v for k, v in runs["mace"].items()},
+                                   **{f"rep-{k}": v for k, v in runs["mace_replay"].items()}}
     for method, seeds in (("recorded_random", "codesign_random"), ("recorded_bayes", "codesign_bayes"),
                           ("recorded_grid", "codesign_grid")):
         runs[method] = recorded(BACKUP / "codesign.db", seeds)
