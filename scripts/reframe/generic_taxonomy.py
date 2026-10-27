@@ -1,7 +1,7 @@
 """Failure taxonomy of the generic-tile runs: why each failed run and each failed iteration failed.
 
 Reads the three generic-tile databases of the paper (generic_v4 on the VM, generic_v5 stopped after 14 runs,
-generic_v6 on the laptop, the final code), keeps the latest run of each (task, method, repeat), and classifies every
+generic_v6 on the laptop, the final code) and the minimal loop's runs on the generic tile (Phase 5 L2, l2.db), keeps the latest run of each (task, method, repeat), and classifies every
 failed task row from what its evidence records:
 
     wrapper build error       the generated wrapper does not build; the code is Verilator's (PINNOTFOUND, PORTSHORT,
@@ -32,7 +32,8 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[2]
 BACKUP = REPO / "runs" / "eval_backup" / "vm5"
 OUT = REPO / "results" / "reframe" / "generic_taxonomy"
-DBS = (("small/generic_v4.db", "v4"), ("small/generic_v5.db", "v5"), ("local/generic_v6.db", "v6"))
+DBS = (("small/generic_v4.db", "v4"), ("small/generic_v5.db", "v5"), ("local/generic_v6.db", "v6"),
+       ("../p5/l2.db", "l2"))
 CLASSES = ("wrapper build error", "build timeout", "no core fetched", "fetched, never finished")
 ERROR_KINDS = (
     ("PINNOTFOUND", re.compile(r"PINNOTFOUND|Pin not found")),
@@ -186,12 +187,17 @@ def main() -> int:
         "# Generic-tile failure taxonomy", "",
         f"Date: {date.today().isoformat()}  ", f"Commit: {commit or 'unknown'}  ",
         "Command: `python scripts/reframe/generic_taxonomy.py` (in WSL, from the repo root)", "",
-        "Inputs: `runs/eval_backup/vm5/small/generic_v4.db`, `generic_v5.db` and `vm5/local/generic_v6.db`; the latest run "
-        "of each (task, method, repeat).", "",
+        "Inputs: `runs/eval_backup/vm5/small/generic_v4.db`, `generic_v5.db`, `vm5/local/generic_v6.db` and "
+        "`p5/l2.db` (the minimal loop, `retry_agent_rtl`); the latest run of each (task, method, repeat).", "",
         f"`generic_v6.db`, method `mace`: {len(v6)} runs, {len(failed)} failed (status `budget_exceeded`).", "",
         "| failed-run pattern | runs |", "|---|---|",
     ]
     lines += [f"| {p} | {n} |" for p, n in by_pattern.most_common()]
+    l2 = [r for r in runs_out if r["db"] == "l2"]
+    l2_failed = [r for r in l2 if r["status"] != "passed"]
+    lines += ["", f"`l2.db`, method `retry_agent_rtl` (the minimal loop, 2x2): {len(l2)} runs, {len(l2_failed)} failed.", "",
+              "| failed-run pattern | runs |", "|---|---|"]
+    lines += [f"| {p} | {n} |" for p, n in collections.Counter(r["pattern"] for r in l2_failed).most_common()]
     long = [r for r in runs_out if r["wall_s"] > 10800]
     lines += ["", "Runs longer than the 3-hour budget (the laptop was asleep; they are in the tables as they ended): "
               + (", ".join(f"{r['db']} {r['task']} #{r['repeat']} ({r['wall_s']} s)" for r in long) or "none") + ".", ""]

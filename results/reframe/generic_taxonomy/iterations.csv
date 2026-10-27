@@ -293,3 +293,53 @@ v6,integrate-vexriscv-4x4,vexriscv,4x4,mace,1,d72c8d8afa7b,budget_exceeded,1,2,n
 v6,integrate-vexriscv-4x4,vexriscv,4x4,mace,1,d72c8d8afa7b,budget_exceeded,2,1,wrapper build error,PORTSHORT,"vexriscv/generic_core_wrapper.v:65:10: Output port is connected to a constant pin, electrical short",generic_core_wrapper.v
 v6,integrate-vexriscv-4x4,vexriscv,4x4,mace,1,d72c8d8afa7b,budget_exceeded,3,1,wrapper build error,PINNOTFOUND,vexriscv/generic_core_wrapper.v:82:10: Pin not found: 'reset',generic_core_wrapper.v
 v6,integrate-vexriscv-4x4,vexriscv,4x4,mace,1,d72c8d8afa7b,budget_exceeded,4,vexriscv_1,wrapper build error,PORTSHORT,"vexriscv/generic_core_wrapper.v:65:10: Output port is connected to a constant pin, electrical short",generic_core_wrapper.v
+l2,integrate-ibex-2x2,ibex,2x2,retry_agent_rtl,2,862b154d7d49,passed,0,design,no core fetched,4 tile(s) made no memory request,,
+l2,integrate-ibex-2x2,ibex,2x2,retry_agent_rtl,3,2197842067cb,budget_exceeded,0,design,no core fetched,4 tile(s) made no memory request,,
+l2,integrate-ibex-2x2,ibex,2x2,retry_agent_rtl,3,2197842067cb,budget_exceeded,1,design,wrapper build error,undefined name,ibex/generic_core_wrapper.sv:48:45: Can't find definition of scope/variable/func: 'IbexMuBiTrue',generic_core_wrapper.sv
+l2,integrate-ibex-2x2,ibex,2x2,retry_agent_rtl,3,2197842067cb,budget_exceeded,3,design,wrapper build error,undefined name,ibex/generic_core_wrapper.sv:49:45: Can't find definition of scope/variable/func: 'IbexMuBiTrue',generic_core_wrapper.sv
+l2,integrate-ibex-2x2,ibex,2x2,retry_agent_rtl,3,2197842067cb,budget_exceeded,4,design,no core fetched,4 tile(s) made no memory request,,
+l2,integrate-ibex-2x2,ibex,2x2,retry_agent_rtl,4,880f69853d85,budget_exceeded,1,design,no core fetched,4 tile(s) made no memory request,,
+l2,integrate-ibex-2x2,ibex,2x2,retry_agent_rtl,4,880f69853d85,budget_exceeded,2,design,wrapper build error,undefined name,ibex/generic_core_wrapper.sv:70:47: Can't find definition of scope/variable/func: 'MuBi4False',generic_core_wrapper.sv
+l2,integrate-ibex-2x2,ibex,2x2,retry_agent_rtl,4,880f69853d85,budget_exceeded,3,design,wrapper build error,undefined name,ibex/generic_core_wrapper.sv:71:47: Can't find definition of scope/variable/func: 'MuBi4False',generic_core_wrapper.sv
+l2,integrate-ibex-2x2,ibex,2x2,retry_agent_rtl,4,880f69853d85,budget_exceeded,4,rtl,wrapper build error,PINNOTFOUND,ibex/generic_core_wrapper.sv:128:10: Pin not found: 'bus_valid_o',generic_core_wrapper.sv
+l2,integrate-ibex-2x2,ibex,2x2,retry_agent_rtl,5,6e171c887dc9,passed,1,design,no core fetched,4 tile(s) made no memory request,,
+l2,integrate-ibex-2x2,ibex,2x2,retry_agent_rtl,5,6e171c887dc9,passed,2,design,wrapper build error,PINNOTFOUND,ibex/generic_core_wrapper.sv:141:10: Pin not found: 'rvfi_valid',generic_core_wrapper.sv
+l2,integrate-picorv32_wb-2x2,picorv32_wb,2x2,retry_agent_rtl,1,a9d717bb9e0e,budget_exceeded,0,design,no core fetched,4 tile(s) made no memory request,,
+l2,integrate-picorv32_wb-2x2,picorv32_wb,2x2,retry_agent_rtl,1,a9d717bb9e0e,budget_exceeded,1,design,wrapper build error,instance port missing,"picorv32_wb/generic_core_wrapper.v:35:10: Instance attempts to connect to 'clk', but it is a variable",generic_core_wrapper.v
+l2,integrate-picorv32_wb-2x2,picorv32_wb,2x2,retry_agent_rtl,1,a9d717bb9e0e,budget_exceeded,2,design,wrapper build error,instance port missing,"picorv32_wb/generic_core_wrapper.v:35:10: Instance attempts to connect to 'clk', but it is a variable",generic_core_wrapper.v
+l2,integrate-picorv32_wb-2x2,picorv32_wb,2x2,retry_agent_rtl,2,b9dd74eea469,budget_exceeded,0,design,no core fetched,4 tile(s) made no memory request,,
+l2,integrate-picorv32_wb-2x2,picorv32_wb,2x2,retry_agent_rtl,2,b9dd74eea469,budget_exceeded,1,design,wrapper build error,PINNOTFOUND,picorv32_wb/generic_core_wrapper.v:36:10: Pin not found: 'clk_i',generic_core_wrapper.v
+l2,integrate-picorv32_wb-2x2,picorv32_wb,2x2,retry_agent_rtl,2,b9dd74eea469,budget_exceeded,2,design,wrapper build error,instance port missing,"picorv32_wb/generic_core_wrapper.v:35:10: Instance attempts to connect to 'clk', but it is a variable",generic_core_wrapper.v
+l2,integrate-picorv32_wb-2x2,picorv32_wb,2x2,retry_agent_rtl,2,b9dd74eea469,budget_exceeded,3,design,wrapper build error,PINNOTFOUND,picorv32_wb/generic_core_wrapper.v:48:10: Pin not found: 'wb_err_i',generic_core_wrapper.v
+l2,integrate-picorv32_wb-2x2,picorv32_wb,2x2,retry_agent_rtl,2,b9dd74eea469,budget_exceeded,4,design,wrapper build error,PINNOTFOUND,picorv32_wb/generic_core_wrapper.v:48:10: Pin not found: 'wbm_err_i',generic_core_wrapper.v
+l2,integrate-picorv32_wb-2x2,picorv32_wb,2x2,retry_agent_rtl,3,4ca4aa32e3c4,budget_exceeded,0,1,no core fetched,4 tile(s) made no memory request,,
+l2,integrate-picorv32_wb-2x2,picorv32_wb,2x2,retry_agent_rtl,3,4ca4aa32e3c4,budget_exceeded,3,design,wrapper build error,other,picorv32_wb/generic_core_wrapper.v:21:10: Cannot find include file: picorv32_wb.v,generic_core_wrapper.v
+l2,integrate-picorv32_wb-2x2,picorv32_wb,2x2,retry_agent_rtl,3,4ca4aa32e3c4,budget_exceeded,4,design,wrapper build error,instance port missing,"picorv32_wb/generic_core_wrapper.v:39:10: Instance attempts to connect to 'clk', but it is a variable",generic_core_wrapper.v
+l2,integrate-picorv32_wb-2x2,picorv32_wb,2x2,retry_agent_rtl,4,b224883b9b0f,passed,0,design,"fetched, never finished",timeout,,generic_core_wrapper.v
+l2,integrate-picorv32_wb-2x2,picorv32_wb,2x2,retry_agent_rtl,5,2411738126c8,budget_exceeded,0,design,wrapper build error,instance port missing,"picorv32_wb/generic_core_wrapper.v:39:10: Instance attempts to connect to 'clk', but it is a variable",generic_core_wrapper.v
+l2,integrate-picorv32_wb-2x2,picorv32_wb,2x2,retry_agent_rtl,5,2411738126c8,budget_exceeded,1,design,no core fetched,4 tile(s) made no memory request,,
+l2,integrate-picorv32_wb-2x2,picorv32_wb,2x2,retry_agent_rtl,5,2411738126c8,budget_exceeded,2,design,wrapper build error,instance port missing,"picorv32_wb/generic_core_wrapper.v:39:10: Instance attempts to connect to 'clk', but it is a variable",generic_core_wrapper.v
+l2,integrate-picorv32_wb-2x2,picorv32_wb,2x2,retry_agent_rtl,5,2411738126c8,budget_exceeded,3,design,wrapper build error,other,picorv32_wb/generic_core_wrapper.v:5:10: Cannot find include file: ../../pico/rtl/picorv32.v,generic_core_wrapper.v
+l2,integrate-picorv32_wb-2x2,picorv32_wb,2x2,retry_agent_rtl,5,2411738126c8,budget_exceeded,4,design,wrapper build error,other,picorv32_wb/generic_core_wrapper.v:5:10: Cannot find include file: pico/rtl/picorv32.v,generic_core_wrapper.v
+l2,integrate-serv-2x2,serv,2x2,retry_agent_rtl,1,d6a6ca4387c4,budget_exceeded,1,1,no core fetched,4 tile(s) made no memory request,,
+l2,integrate-serv-2x2,serv,2x2,retry_agent_rtl,1,d6a6ca4387c4,budget_exceeded,2,design,"fetched, never finished",timeout,,generic_core_wrapper.v
+l2,integrate-serv-2x2,serv,2x2,retry_agent_rtl,1,d6a6ca4387c4,budget_exceeded,3,design,"fetched, never finished",timeout,,generic_core_wrapper.v
+l2,integrate-serv-2x2,serv,2x2,retry_agent_rtl,2,5752dc906b01,budget_exceeded,0,serv_integration_1,wrapper build error,PORTSHORT,"serv/generic_core_wrapper.v:87:10: Output port is connected to a constant pin, electrical short",generic_core_wrapper.v
+l2,integrate-serv-2x2,serv,2x2,retry_agent_rtl,2,5752dc906b01,budget_exceeded,1,2,wrapper build error,PINNOTFOUND,serv/generic_core_wrapper.v:77:28: Parameter not found: 'DATA_WIDTH',generic_core_wrapper.v
+l2,integrate-serv-2x2,serv,2x2,retry_agent_rtl,2,5752dc906b01,budget_exceeded,3,design,no core fetched,4 tile(s) made no memory request,,generic_core_wrapper.v
+l2,integrate-serv-2x2,serv,2x2,retry_agent_rtl,2,5752dc906b01,budget_exceeded,4,design,wrapper build error,PINNOTFOUND,serv/generic_core_wrapper.v:77:28: Parameter not found: 'DATA_WIDTH',generic_core_wrapper.v
+l2,integrate-serv-2x2,serv,2x2,retry_agent_rtl,3,a1e779823a47,passed,0,serv_integration_1,no core fetched,4 tile(s) made no memory request,,
+l2,integrate-serv-2x2,serv,2x2,retry_agent_rtl,5,579f667e545d,passed,0,design,no core fetched,4 tile(s) made no memory request,,
+l2,integrate-vexriscv-2x2,vexriscv,2x2,retry_agent_rtl,1,b21b9922fa00,passed,1,1,no core fetched,4 tile(s) made no memory request,,
+l2,integrate-vexriscv-2x2,vexriscv,2x2,retry_agent_rtl,1,b21b9922fa00,passed,3,4,wrapper build error,PORTSHORT,"vexriscv/generic_core_wrapper.v:47:10: Output port is connected to a constant pin, electrical short",generic_core_wrapper.v
+l2,integrate-vexriscv-2x2,vexriscv,2x2,retry_agent_rtl,2,a7c247f21868,passed,1,design,no core fetched,4 tile(s) made no memory request,,
+l2,integrate-vexriscv-2x2,vexriscv,2x2,retry_agent_rtl,2,a7c247f21868,passed,3,4,wrapper build error,PORTSHORT,"vexriscv/generic_core_wrapper.v:58:10: Output port is connected to a constant pin, electrical short",generic_core_wrapper.v
+l2,integrate-vexriscv-2x2,vexriscv,2x2,retry_agent_rtl,3,2bd44c13154e,budget_exceeded,0,1,no core fetched,4 tile(s) made no memory request,,
+l2,integrate-vexriscv-2x2,vexriscv,2x2,retry_agent_rtl,3,2bd44c13154e,budget_exceeded,1,design,wrapper build error,PORTSHORT,"vexriscv/generic_core_wrapper.v:59:10: Output port is connected to a constant pin, electrical short",generic_core_wrapper.v
+l2,integrate-vexriscv-2x2,vexriscv,2x2,retry_agent_rtl,3,2bd44c13154e,budget_exceeded,2,design,wrapper build error,PORTSHORT,"vexriscv/generic_core_wrapper.v:50:10: Output port is connected to a constant pin, electrical short",generic_core_wrapper.v
+l2,integrate-vexriscv-2x2,vexriscv,2x2,retry_agent_rtl,3,2bd44c13154e,budget_exceeded,4,4,no core fetched,4 tile(s) made no memory request,,
+l2,integrate-vexriscv-2x2,vexriscv,2x2,retry_agent_rtl,4,909f5b573e03,budget_exceeded,1,attempt_1,no core fetched,4 tile(s) made no memory request,,
+l2,integrate-vexriscv-2x2,vexriscv,2x2,retry_agent_rtl,4,909f5b573e03,budget_exceeded,2,3,wrapper build error,PORTSHORT,"vexriscv/generic_core_wrapper.v:42:10: Output port is connected to a constant pin, electrical short",generic_core_wrapper.v
+l2,integrate-vexriscv-2x2,vexriscv,2x2,retry_agent_rtl,5,e71cfa9993b1,budget_exceeded,0,design,no core fetched,4 tile(s) made no memory request,,
+l2,integrate-vexriscv-2x2,vexriscv,2x2,retry_agent_rtl,5,e71cfa9993b1,budget_exceeded,3,4,wrapper build error,PORTSHORT,"vexriscv/generic_core_wrapper.v:63:10: Output port is connected to a constant pin, electrical short",generic_core_wrapper.v
+l2,integrate-vexriscv-2x2,vexriscv,2x2,retry_agent_rtl,5,e71cfa9993b1,budget_exceeded,4,design,no core fetched,4 tile(s) made no memory request,,generic_core_wrapper.v

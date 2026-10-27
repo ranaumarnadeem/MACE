@@ -1,4 +1,8 @@
 db,core,mesh,method,runs,passed,failed_runs,wrapper build error (iterations),wrapper build error (runs hit),build timeout (iterations),build timeout (runs hit),no core fetched (iterations),no core fetched (runs hit),"fetched, never finished (iterations)","fetched, never finished (runs hit)"
+l2,ibex,2x2,retry_agent_rtl,5,3,2,6,3,0,0,5,4,0,0
+l2,picorv32_wb,2x2,retry_agent_rtl,5,1,4,12,4,0,0,4,4,1,1
+l2,serv,2x2,retry_agent_rtl,5,3,2,3,1,0,0,4,4,2,1
+l2,vexriscv,2x2,retry_agent_rtl,5,2,3,6,5,0,0,7,5,0,0
 v4,ibex,2x2,mace,5,2,3,6,2,0,0,13,4,0,0
 v4,ibex,4x4,mace,3,0,3,9,3,0,0,6,2,0,0
 v4,picorv32_wb,2x2,mace,5,3,2,10,4,0,0,3,2,0,0

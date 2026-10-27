@@ -1,10 +1,10 @@
 # Generic-tile failure taxonomy
 
-Date: 2026-10-25  
-Commit: e1af9b1  
+Date: 2026-10-27  
+Commit: 2e7ac56  
 Command: `python scripts/reframe/generic_taxonomy.py` (in WSL, from the repo root)
 
-Inputs: `runs/eval_backup/vm5/small/generic_v4.db`, `generic_v5.db` and `vm5/local/generic_v6.db`; the latest run of each (task, method, repeat).
+Inputs: `runs/eval_backup/vm5/small/generic_v4.db`, `generic_v5.db`, `vm5/local/generic_v6.db` and `p5/l2.db` (the minimal loop, `retry_agent_rtl`); the latest run of each (task, method, repeat).
 
 `generic_v6.db`, method `mace`: 32 runs, 19 failed (status `budget_exceeded`).
 
@@ -18,6 +18,14 @@ Inputs: `runs/eval_backup/vm5/small/generic_v4.db`, `generic_v5.db` and `vm5/loc
 | mixed: fetched, never finished, wrapper build error | 1 |
 | mixed: wrapper build error, no core fetched, fetched, never finished | 1 |
 | every iteration: fetched, never finished | 1 |
+
+`l2.db`, method `retry_agent_rtl` (the minimal loop, 2x2): 20 runs, 11 failed.
+
+| failed-run pattern | runs |
+|---|---|
+| mixed: no core fetched, wrapper build error | 8 |
+| mixed: wrapper build error, no core fetched | 2 |
+| mixed: no core fetched, fetched, never finished | 1 |
 
 Runs longer than the 3-hour budget (the laptop was asleep; they are in the tables as they ended): v6 integrate-ibex-4x4 #3 (63459 s), v6 integrate-picorv32_wb-2x2 #5 (11159 s).
 
