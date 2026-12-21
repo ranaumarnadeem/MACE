@@ -14,6 +14,7 @@ from mace.plan_check import (
     REPEATED_FAILURE,
     REQUIRED_DEFINE,
     SOURCE_EDIT,
+    SET_RULE,
     WAY_RULE,
     check_plan,
     config_key,
@@ -183,6 +184,13 @@ class TestWayRule:
 
     def test_the_rule_binds_ariane_only(self):
         assert check_plan(spec("pico", "Verify hello."), (task("c1", caches=self.EIGHT_WAY_L1D),)) == ()
+
+    def test_an_ariane_l1d_with_more_sets_than_the_l15_is_rejected(self):
+        plan = (task("c1", caches=(("l1d", (16384, 4)),)),)
+        problems = check_plan(spec("ariane", "Verify hello."), plan)
+        assert rules(problems) == [(SET_RULE, "c1")]
+        assert "256 sets" in problems[0].reason
+        assert check_plan(spec("pico", "Verify hello."), plan) == ()
 
 
 class TestMissingModule:

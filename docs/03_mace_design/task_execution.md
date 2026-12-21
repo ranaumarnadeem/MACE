@@ -51,7 +51,7 @@ An `rtl` task replaces the first call with an edit session, described under RTL 
 
 A task's configuration depends only on the spec, the task's own overrides, and its dependencies' RTL defines and edits.
 Two tasks in one level can therefore build different cache geometries.
-On Ariane, [build()](../04_chia_openpiton/workspace_node.md) refuses a task whose L1D or L1I has more ways than its L1.5, so the task fails with the failure reason `way_rule`, and triage and the re-plan see which cache broke the rule.
+On Ariane, [build()](../04_chia_openpiton/workspace_node.md) refuses a task whose L1D or L1I has more ways than its L1.5, or whose L1D has more sets, so the task fails with the failure reason `way_rule` or `set_rule`, and triage and the re-plan see which cache broke the rule.
 
 ## RTL Tasks
 

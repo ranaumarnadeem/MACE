@@ -48,9 +48,14 @@ class Design:
 
     def way_violations(self, core: str) -> tuple[str, ...]:
         """How this design breaks Ariane's way rule on *core*, from
-        ``PitonConfig.way_violations``; a search rejects such a design before
-        building it, as the adapter's build would refuse it."""
+        ``PitonConfig.way_violations``."""
         return PitonConfig(core=core, caches=self.caches_dict()).way_violations()
+
+    def cache_violations(self, core: str) -> tuple[str, ...]:
+        """How this design breaks any rule on Ariane's caches, the set rule
+        included, from ``PitonConfig.cache_violations``; a search rejects such
+        a design before building it, as the adapter's build would refuse it."""
+        return PitonConfig(core=core, caches=self.caches_dict()).cache_violations()
 
     def task(self, task_id: str) -> Task:
         """This design as a ``config`` task for the build-and-check path."""

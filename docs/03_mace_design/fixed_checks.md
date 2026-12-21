@@ -36,6 +36,7 @@ It builds nothing and calls no LLM.
 | `source_edit` | In a run without RTL edits, it has kind `rtl`, or its `config` or `workload` instruction asks to edit a Verilog or SystemVerilog file |
 | `required_define` | It builds without an RTL define that a sentence of the objective names as needed; after `add_required_defines()` this fires only for a task kind that function does not cover |
 | `way_rule` | Its caches break [Ariane's way rule](../04_chia_openpiton/piton_config.md) |
+| `set_rule` | Its L1D has more sets than its L1.5 on Ariane |
 | `missing_module` | It is a `unit_test` of a path that is not in the checkout |
 | `repeated_failure` | It builds the same flags as a configuration that already failed in the run, a failed probe included |
 | `known_bad_change` | It makes every change of a set that narrowing showed breaks the design |
@@ -104,7 +105,7 @@ A probe starts only while twice the failed task's own build and run time remains
 | `combination` | Undoing any one change leaves the task failing, but undoing all of them passes | Skipped; the fix is the default configuration |
 | `not_config` | The reference fails too | Runs, and its prompt carries the probes' note |
 | `unresolved` | The run's time ran out first | Runs, and its prompt carries the note |
-| `no_changes`, `skipped` | Nothing to undo, or the failure is not a configuration's (`way_rule`, a build that never started, RTL edits, another kind of task) | Runs |
+| `no_changes`, `skipped` | Nothing to undo, or the failure is not a configuration's (`way_rule`, `set_rule`, a build that never started, RTL edits, another kind of task) | Runs |
 
 A passing probe does not count as the run's pass, because it may leave out a cache size the objective asked for.
 The re-plan decides what to build next, with the note in its feedback.

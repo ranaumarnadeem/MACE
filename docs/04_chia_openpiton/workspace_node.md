@@ -120,7 +120,7 @@ It returns the resulting `PitonConfig`, whose construction raises `ValueError` o
 ### build
 
 1. Rejects a `sim_type` outside `vlt`, `vcs`, `ncv`, `icv`, `msm`, and `riv` with `ValueError`. Only `vlt` (Verilator) is license-free.
-2. Refuses an Ariane configuration whose L1D or L1I has more ways than its L1.5 (see [Ariane's way rule](piton_config.md)). It returns a failed artifact without running `sims`: `returncode=-1`, `failure_reason="way_rule"`, and the lines of `config.way_violations()` as `errors`. A cached model of such a configuration is not served either.
+2. Refuses an Ariane configuration whose L1D or L1I has more ways than its L1.5, or whose L1D has more sets (see Ariane's way rule and set rule in [PitonConfig](piton_config.md)). It returns a failed artifact without running `sims`: `returncode=-1`, `failure_reason="way_rule"` or `"set_rule"`, and the lines of `config.cache_violations()` as `errors`. A cached model of such a configuration is not served either.
 3. Raises `ValueError` when `git diff -- piton/verif/env/manycore` differs from `config.diff`, for example after another `configure(address_map=...)` call on the checkout. The check runs only for a configuration that recorded the checkout's state, a non-empty `source_rev` or `diff`, as `configure()` sets. A configuration with both fields empty, such as each one MACE's loop constructs, builds the checkout as it stands.
 4. Returns the cached model, if one exists and the checkout has not changed since it was built.
 5. With `clean=True`, or when the cached model is stale, deletes the model's `obj_dir` and marker.
@@ -213,7 +213,7 @@ OpenPiton's prebuilt `configsrch`, which `sims` runs to look up each tool's vers
 | Field | Type | Meaning |
 |---|---|---|
 | `success` | `bool` | Exit status 0 and model binary present |
-| `returncode` | `int` | `sims` exit status; `-1` on timeout, launch failure, or a refused (`way_rule`) configuration |
+| `returncode` | `int` | `sims` exit status; `-1` on timeout, launch failure, or a refused (`way_rule`, `set_rule`) configuration |
 | `config` | `PitonConfig` | The configuration built |
 | `sim_type` | `str` | Simulator selector |
 | `model_dir` | `str` | `$PITON_ROOT/build/<sys>/<build_id>` |
@@ -221,10 +221,10 @@ OpenPiton's prebuilt `configsrch`, which `sims` runs to look up each tool's vers
 | `wall_time_s` | `float` | Build wall time; `0.0` when reused |
 | `verilator_version` | `str` | Version text behind the `--no-timing` decision |
 | `cache_key` | `str` | `config.key` |
-| `failure_reason` | `str` | Failure tag, `way_rule` for a refused configuration; `""` on success |
+| `failure_reason` | `str` | Failure tag, `way_rule` or `set_rule` for a refused configuration; `""` on success |
 | `reused` | `bool` | `True` when served from the build cache |
 | `stdout`, `stderr` | `str` | Tail of each stream. `sims` prints Verilator's output to stdout |
-| `errors` | `tuple[str, ...]` | Error lines from the full output of a failed build, from [build_errors](parsers.md), each one that names an undefined name followed by the closest names in its file ([with_close_names](parsers.md)), or for a `way_rule` refusal the caches that break the rule; `()` on success |
+| `errors` | `tuple[str, ...]` | Error lines from the full output of a failed build, from [build_errors](parsers.md), each one that names an undefined name followed by the closest names in its file ([with_close_names](parsers.md)), or for a refused configuration the caches that break the rule; `()` on success |
 
 ### PitonRunResult
 

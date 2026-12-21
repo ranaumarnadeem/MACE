@@ -294,6 +294,8 @@ def _codesign(raw: object, task_id: str, core: str, mesh: tuple[int, int]) -> Co
     if not all(space.contains(d) for d in grid):
         raise SuiteError(f"task {task_id}: codesign grid holds designs outside its space")
     for design in grid:
+        # A grid design that breaks the set rule still loads: the co-design task's grid holds some, and a search
+        # rejects each one without a build.
         broken = design.way_violations(core)
         if broken:
             raise SuiteError(f"task {task_id}: codesign grid holds {design.describe()}, whose {broken[0]}")

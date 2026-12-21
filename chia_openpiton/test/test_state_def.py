@@ -134,6 +134,29 @@ class TestWayRule:
         assert PitonConfig(sys="ifu_esl_lfsr", caches={"l1d": (16384, 8)}).way_violations() == ()
 
 
+class TestSetRule:
+    def test_an_l1d_with_more_sets_than_the_l15_breaks_it(self):
+        small_l15 = PitonConfig(caches={"l1d": (2048, 1), "l15": (4096, 4)})
+        assert small_l15.set_violations() == ("l1d has 128 sets, more than the L1.5's 64",)
+        assert small_l15.way_violations() == ()
+        assert PitonConfig(caches={"l1d": (16384, 4)}).set_violations() == ("l1d has 256 sets, more than the L1.5's 128",)
+
+    def test_the_defaults_and_equal_sets_keep_it(self):
+        assert PitonConfig().set_violations() == ()  # the L1I's 256 sets are outside the rule
+        assert PitonConfig(caches={"l1d": (2048, 2), "l15": (4096, 4)}).set_violations() == ()
+        assert PitonConfig(caches={"l1d": (16384, 4), "l15": (16384, 4)}).set_violations() == ()
+
+    def test_it_is_ariane_s_rule(self):
+        for core in ("sparc", "pico"):
+            assert PitonConfig(core=core, caches={"l1d": (16384, 4)}).set_violations() == ()
+        assert PitonConfig(sys="ifu_esl_lfsr", caches={"l1d": (16384, 4)}).set_violations() == ()
+
+    def test_cache_violations_lists_both_rules(self):
+        assert PitonConfig(caches={"l1d": (65536, 8)}).cache_violations() == (
+            "l1d has 8 ways, more than the L1.5's 4", "l1d has 512 sets, more than the L1.5's 128",
+        )
+
+
 class TestSimsFlags:
     def test_mesh_core_and_network_always_present(self):
         flags = PitonConfig(x_tiles=2, y_tiles=2).sims_flags()

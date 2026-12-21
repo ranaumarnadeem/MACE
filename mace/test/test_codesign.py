@@ -15,7 +15,14 @@ import random
 import pytest
 
 from chia.base.llm_call import QueryResult
-from chia_openpiton.state_def import ARIANE_WAY_RULE, DEFAULT_CACHES, PitonBuildArtifact, PitonConfig, PitonRunResult
+from chia_openpiton.state_def import (
+    ARIANE_SET_RULE,
+    ARIANE_WAY_RULE,
+    DEFAULT_CACHES,
+    PitonBuildArtifact,
+    PitonConfig,
+    PitonRunResult,
+)
 from mace import metrics, planner
 from mace.codesign import area, search
 from mace.codesign.run import Evaluation, finish_time, run_codesign
@@ -68,6 +75,11 @@ class TestDesign:
         )
         assert Design.of({}).way_violations("ariane") == ()
         assert Design.of({"l1d": (16384, 8)}).way_violations("pico") == ()
+
+    def test_an_l1d_with_more_sets_than_the_l15_breaks_the_set_rule_on_ariane(self):
+        assert Design.of({"l1d": (16384, 4)}).cache_violations("ariane") == ("l1d has 256 sets, more than the L1.5's 128",)
+        assert Design.of({"l1d": (16384, 4), "l15": (16384, 4)}).cache_violations("ariane") == ()
+        assert Design.of({"l1d": (16384, 4)}).cache_violations("pico") == ()
 
 
 class TestDesignSpace:
@@ -199,10 +211,11 @@ class TestLLMProposer:
             rejected="l1d has 8 ways, more than the L1.5's 4",
         )
         prompt = self._proposer([]).build_prompt([rejected], 2)
-        assert ARIANE_WAY_RULE in prompt
+        assert ARIANE_WAY_RULE in prompt and ARIANE_SET_RULE in prompt
         assert f"- {bad.describe()}: rejected before building (l1d has 8 ways, more than the L1.5's 4), area 4000" in prompt
         pico = search.LLMProposer(FakeLLM(responses=[]), make_spec(core="pico"), SPACE, area_budget_um2=5000.0)
         assert ARIANE_WAY_RULE not in pico.build_prompt([], 2)
+        assert ARIANE_SET_RULE not in pico.build_prompt([], 2)
 
     def test_each_round_is_recorded_as_a_propose_call(self):
         from mace import usage
@@ -258,7 +271,7 @@ class TestRunCodesign:
         db = metrics.open_db(str(tmp_path / "cd.db"), ray_placement=False)
 
         result = run_codesign(
-            ("/a", "/b"), make_spec(), search.RandomSearch(SPACE, seed=2), db, simulations=5, batch=2,
+            ("/a", "/b"), make_spec(core="pico"), search.RandomSearch(SPACE, seed=2), db, simulations=5, batch=2,
             area_fn=lambda design, tiles: area.design_area(design, tiles, cacti=""),
         )
 
@@ -292,7 +305,7 @@ class TestRunCodesign:
         received = []
         self._integrate(monkeypatch, lambda t: (True, 1000), received)
         db = metrics.open_db(str(tmp_path / "cd.db"), ray_placement=False)
-        bad, good = Design.of({"l1d": (8192, 8)}), Design.of({"l1d": (8192, 2)})
+        bad, good = Design.of({"l1d": (8192, 8)}), Design.of({"l1d": (4096, 2)})
         result = run_codesign(
             ("/a",), make_spec(), search.GridSearch([bad, good]), db, simulations=1, batch=2,
             area_fn=lambda design, tiles: area.design_area(design, tiles, cacti=""),
@@ -303,6 +316,19 @@ class TestRunCodesign:
         assert first.rejected == "l1d has 8 ways, more than the L1.5's 4"
         row = db.query_one("SELECT simulated, rejected FROM evaluations WHERE run_id = ? AND idx = 0", (result.run_id,))
         assert (row["simulated"], row["rejected"]) == (0, "l1d has 8 ways, more than the L1.5's 4")
+
+    def test_a_design_against_the_set_rule_is_rejected_without_a_build(self, tmp_path, monkeypatch):
+        received = []
+        self._integrate(monkeypatch, lambda t: (True, 1000), received)
+        db = metrics.open_db(str(tmp_path / "cd.db"), ray_placement=False)
+        bad, good = Design.of({"l1d": (16384, 4)}), Design.of({"l1d": (16384, 4), "l15": (16384, 4)})
+        result = run_codesign(
+            ("/a",), make_spec(), search.GridSearch([bad, good]), db, simulations=1, batch=2,
+            area_fn=lambda design, tiles: area.design_area(design, tiles, cacti=""),
+        )
+        assert [task.spec for tasks, _ in received for task in tasks] == [good.describe()]
+        assert result.evaluations[0].rejected == "l1d has 256 sets, more than the L1.5's 128"
+
     def test_the_coherence_program_s_time_is_not_in_the_finish_time(self):
         step = fake_step(Design.of({}).task("d0"), True, 700)
         check = dataclasses.replace(step.run, test="stale_lines.c", sim_time=90)

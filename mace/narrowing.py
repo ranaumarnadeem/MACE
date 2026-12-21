@@ -44,7 +44,7 @@ MAX_SINGLE_PROBES = 4
 MIN_CYCLE_S = 300.0
 
 # Failures whose cause is no change in the configuration.
-SKIP_REASONS = frozenset(("way_rule", NOT_STARTED))
+SKIP_REASONS = frozenset(("way_rule", "set_rule", NOT_STARTED))
 
 # Verdicts. "culprit" and "combination" name a change to leave out; "not_config" means the reference fails too.
 CULPRIT, COMBINATION, NOT_CONFIG, UNRESOLVED, NO_CHANGES, SKIPPED = (

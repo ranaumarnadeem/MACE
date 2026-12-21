@@ -2,7 +2,8 @@
 
 Each round asks the strategy for up to ``batch`` new designs. A design's
 cache area (see :mod:`mace.codesign.area`) is known before it is built, and
-so is whether it keeps :data:`~chia_openpiton.state_def.ARIANE_WAY_RULE`, so a
+so is whether it keeps :data:`~chia_openpiton.state_def.ARIANE_WAY_RULE`
+and :data:`~chia_openpiton.state_def.ARIANE_SET_RULE`, so a
 design over the area budget or against the rule is recorded as infeasible,
 with the reason, without a build or a simulation, and does not use up the
 search's simulations; the strategy hears about it like any other outcome.
@@ -59,7 +60,7 @@ class Evaluation:
     # False for a design rejected before any build.
     simulated: bool = True
     # Why a design was rejected before any build: over the area budget, or
-    # against the way rule; "" for a design that was built.
+    # against a cache rule; "" for a design that was built.
     rejected: str = ""
 
 
@@ -134,7 +135,7 @@ def _search(run_id, piton_roots, spec, strategy, db, simulations, batch, area_bu
             areas = {d: area_fn(d, tiles) for d in proposed}
             reasons = {}
             for d in proposed:
-                broken = d.way_violations(spec.core)
+                broken = d.cache_violations(spec.core)
                 if broken:
                     reasons[d] = "; ".join(broken)
                 elif area_budget_um2 is not None and areas[d].area_um2 > area_budget_um2:

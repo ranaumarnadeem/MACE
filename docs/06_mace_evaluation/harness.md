@@ -185,15 +185,16 @@ OpenPiton's crossbar has one port per column, so the suite loader accepts `xbar_
 The space lists the allowed sizes and associativities of the searched caches; the others keep their defaults.
 Each round, the strategy proposes up to `batch` designs it has not tried.
 A design's cache area is known before it is built, and so is whether it keeps [Ariane's way rule](../04_chia_openpiton/piton_config.md): neither the L1D nor the L1I may have more ways than the L1.5.
-`build()` would refuse a design that breaks the rule, so a search rejects one first.
-A design over the budget or against the rule is recorded as infeasible, with the reason, without a build, and does not use up a simulation; the strategy hears the outcome like any other.
+The set rule on the same page adds that the L1D may not have more sets.
+`build()` would refuse a design that breaks either rule, so a search rejects one first.
+A design over the budget or against a rule is recorded as infeasible, with the reason, without a build, and does not use up a simulation; the strategy hears the outcome like any other.
 The rest build and run in parallel through the loop's own build-and-check path.
 A design that passes has a finish time, the sum of its gate workloads' simulated finish times (`sim_time`), and is feasible.
 The time of `stale_lines.c`, which also has to pass on changed Ariane caches, is left out.
 A search stops after its simulations, after ten times that many proposals, when `max_wall_s` runs out, or when its strategy proposes nothing new twice in a row, and it ends `passed` when it found at least one feasible design.
 Each proposal gets an `evaluations` row with its geometry, verdict, finish time, area, whether it was simulated, and why it was rejected before a build, if it was.
-The LLM proposer's prompt also carries each cache geometry's area over all tiles, so it can add up a design's area before proposing it, and states the way rule on Ariane.
-The suite loader rejects a grid that holds a design against the rule.
+The LLM proposer's prompt also carries each cache geometry's area over all tiles, so it can add up a design's area before proposing it, and states both rules on Ariane.
+The suite loader rejects a grid that holds a design against the way rule; the search rejects a grid design against the set rule.
 
 `mace.codesign.area` models each cache as a data array with one line per row and a tag array with one set per row and one tag per way, so the tag array widens with associativity.
 A tag holds the 40-bit physical address above the set index and line offset, plus two state bits.
