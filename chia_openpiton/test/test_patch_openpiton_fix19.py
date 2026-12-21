@@ -233,7 +233,7 @@ class TestPatchedRv32AsWithStubs:
 
 C_PROGRAMS = ("generic_c_hello.c", "generic_c_flags.c", "generic_c_fail.c")
 # The gate workloads that need the A extension: they use amo instructions.
-ATOMIC_WORKLOADS = ("barrier_atomic.c", "producer_consumer.c", "scatter_gather.c", "matmul_scaled.c")
+ATOMIC_WORKLOADS = ("barrier_atomic.c", "producer_consumer.c", "scatter_gather.c", "matmul_scaled.c", "stale_lines.c")
 
 
 @pytest.mark.skipif(shutil.which("riscv64-unknown-elf-gcc") is None, reason="needs riscv64-unknown-elf-gcc")

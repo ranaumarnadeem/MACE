@@ -189,6 +189,7 @@ A design's cache area is known before it is built, and so is whether it keeps [A
 A design over the budget or against the rule is recorded as infeasible, with the reason, without a build, and does not use up a simulation; the strategy hears the outcome like any other.
 The rest build and run in parallel through the loop's own build-and-check path.
 A design that passes has a finish time, the sum of its gate workloads' simulated finish times (`sim_time`), and is feasible.
+The time of `stale_lines.c`, which also has to pass on changed Ariane caches, is left out.
 A search stops after its simulations, after ten times that many proposals, when `max_wall_s` runs out, or when its strategy proposes nothing new twice in a row, and it ends `passed` when it found at least one feasible design.
 Each proposal gets an `evaluations` row with its geometry, verdict, finish time, area, whether it was simulated, and why it was rejected before a build, if it was.
 The LLM proposer's prompt also carries each cache geometry's area over all tiles, so it can add up a design's area before proposing it, and states the way rule on Ariane.

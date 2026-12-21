@@ -128,6 +128,7 @@ def free_memory_gb() -> float:
 def sweep(roots: list[str], task, space) -> None:
     import ray
 
+    from mace.codesign.run import finish_time
     from mace.eval.runner import clear_build_cache
     from mace.integrator import close_nodes, integrate_parallel, open_nodes
     from mace.spec import LoopOptions
@@ -171,8 +172,7 @@ def sweep(roots: list[str], task, space) -> None:
                 deadline=began + spec.budget.max_wall_s,
             )
             for i, (design, result) in enumerate(zip(batch, results)):
-                sim_time = (sum(r.sim_time or 0 for r in result.runs)
-                            if result.passed and all(r.sim_time is not None for r in result.runs) else None)
+                sim_time = finish_time(spec, result)
                 row = {"utc": datetime.now(timezone.utc).strftime("%F %T"), "commit": commit, "design": design.as_json(),
                        "passed": result.passed, "sim_time": sim_time if sim_time is not None else "",
                        "wall_s": round(result.build.wall_time_s + sum(r.wall_time_s for r in result.runs), 1),

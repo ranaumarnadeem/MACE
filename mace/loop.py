@@ -32,7 +32,7 @@ from mace.unit_test_scaffold import (
     scaffold_env,
     unit_test_env_name,
 )
-from mace.workloads import RECOMMENDED_RTL_TIMEOUT, WORKLOADS_DIR
+from mace.workloads import COHERENCE_PROGRAM, RECOMMENDED_RTL_TIMEOUT, WORKLOADS_DIR, gate_programs
 
 
 def run_gate_programs(run_program, programs) -> tuple[tuple[PitonRunResult, ...], bool]:
@@ -91,13 +91,13 @@ def run_mace_step(
             piton_root,
             config,
             program,
-            asm_diag_root=diag_root,
+            asm_diag_root=str(WORKLOADS_DIR) if program == COHERENCE_PROGRAM else diag_root,
             rtl_timeout=spec.rtl_timeout or RECOMMENDED_RTL_TIMEOUT,
             max_cycle=spec.max_cycle,
             finish_mask=spec.run_options(program)[0],
             extra_run_args=spec.run_options(program)[1],
         ),
-        spec.workloads,
+        gate_programs(spec, config),
     )
     return StepResult(task=task, query=query, build=build, run=runs[-1], passed=passed, runs=runs)
 

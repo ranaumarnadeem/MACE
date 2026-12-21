@@ -662,6 +662,31 @@ class TestEveryGateProgramRemote:
         assert node.run.calls[0] == "r/iter2/t/run"
         assert node.run.calls[2] == "r/iter2/t/run:b.c"
 
+    def test_changed_ariane_caches_must_also_pass_the_coherence_program(self, monkeypatch):
+        """The program comes from mace/workloads/ even when the gate's own
+        programs come from another directory, and its failure fails the task."""
+        from chia_openpiton.state_def import PitonRunResult
+
+        class _StaleLines(_FakeRunAttr):
+            def chia_remote(self, config, workload, asm_diag_root=None, rtl_timeout=None, _chia_tag=None, **kwargs):
+                self.calls.append((workload, asm_diag_root))
+                good = workload != "stale_lines.c"
+                return _FakeRef(PitonRunResult(
+                    success=good, returncode=0, test=workload, sim_type="vlt", run_dir="/x",
+                    verdict="pass" if good else "fail",
+                ), 0.0)
+
+        monkeypatch.setattr("mace.integrator.get", _fake_get)
+        llm = type("FakeLLM", (), {"prompt": _FakePromptAttr({})})()
+        node = _FakeRemoteNode("/root_a")
+        node.run = _StaleLines()
+        changed = Task(id="t", deps=(), kind="config", spec="a 4 KB L1D", caches=(("l1d", (4096, 4)),))
+        [bad] = _run_batch(
+            [node], make_spec(workloads=("a.c",), target_mesh=(2, 2)), [changed], llm, (), "/other/diags", "r", 0,
+        )
+        assert node.run.calls == [("a.c", "/other/diags"), ("stale_lines.c", str(WORKLOADS_DIR))]
+        assert bad.passed is False and bad.run.test == "stale_lines.c"
+
     def test_the_spec_s_max_cycle_reaches_every_run(self, monkeypatch):
         monkeypatch.setattr("mace.integrator.get", _fake_get)
         llm = type("FakeLLM", (), {"prompt": _FakePromptAttr({})})()

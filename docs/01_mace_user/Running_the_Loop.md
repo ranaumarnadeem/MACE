@@ -31,7 +31,7 @@ It passes when every one reports `pass`, and it stops at the first that does not
 The run passes as soon as one task's design passes every gate workload, even if another task of the plan failed.
 A `unit_test` task builds a standalone testbench for one RTL module and is gated on that build alone.
 
-`mace/workloads/` holds five RISC-V C gate programs:
+`mace/workloads/` holds six RISC-V C gate programs:
 
 | Workload | Check |
 |---|---|
@@ -40,9 +40,13 @@ A `unit_test` task builds a standalone testbench for one RTL module and is gated
 | `scatter_gather.c` | Each hart writes its ID plus one to its own slot; after a barrier, every hart gathers and checksums the array. |
 | `matmul.c` | The harts share out the rows of a 16x56 by 56x56 matrix product, and every hart checks each element it computes against a closed form. For every row, a hart walks all of the 12.25 KB second matrix, which is larger than the default L1D, so the co-design searches use it. |
 | `matmul_scaled.c` | Each hart multiplies its own four rows by the same 56x56 matrix, so the work grows with the hart count. It stores each element on its stack, reads it back, and checks it against a closed form. Each hart prints the `mcycle` values at the start and end of its work. |
+| `stale_lines.c` | Each hart loads its own lines, evicts them from the L1.5 with conflicting loads, and lets the next hart update them; a plain load must then return the new value. |
+
+The loop runs `stale_lines.c` by itself, after the listed workloads, on every multi-tile Ariane design whose caches differ from the defaults.
+The other programs share data through atomics, which the L2 serves, or share none, so they can pass on a design whose L1D keeps old values.
 
 A hart that finds a wrong value returns nonzero and ends at the bad trap, so a run passes only when every hart saw the right result.
-Only hart 0 prints, except in `matmul_scaled.c`, where every hart prints one line in hart order.
+Only hart 0 prints, except in `matmul_scaled.c`, where every hart prints one line in hart order, and in `stale_lines.c`, where each hart that read an old value reports it.
 
 Before any LLM call or checkout access, `run_mace_loop` checks these files against `mace/workloads/CHECKSUMS` and stops with status `checksum_mismatch` on any difference.
 Update `CHECKSUMS` when you add or change a workload; `sha256sum -c CHECKSUMS` in `mace/workloads/` checks it.

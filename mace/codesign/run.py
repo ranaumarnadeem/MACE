@@ -38,7 +38,7 @@ from mace.metrics import (
     record_llm_calls,
     start_run,
 )
-from mace.spec import LoopOptions, MaceSpec
+from mace.spec import LoopOptions, MaceSpec, StepResult
 from mace.workloads import verify_checksums
 
 
@@ -96,6 +96,15 @@ def run_codesign(
     except BaseException:
         finish_run(db, run_id, "error")
         raise
+
+
+def finish_time(spec: MaceSpec, result: StepResult) -> int | None:
+    """The summed ``sim_time`` of *result*'s gate workloads, or ``None`` for a
+    design that did not pass or has a run without one. The coherence program
+    (:func:`~mace.workloads.gate_programs`) is a check, so its time is
+    left out."""
+    times = [run.sim_time for run in result.runs if run.test in spec.workloads]
+    return sum(times) if result.passed and times and None not in times else None
 
 
 def _search(run_id, piton_roots, spec, strategy, db, simulations, batch, area_budget_um2, area_fn, calls):
@@ -167,11 +176,7 @@ def _search(run_id, piton_roots, spec, strategy, db, simulations, batch, area_bu
             new = []
             for design, result in zip(designs, results):
                 area: Area = areas[design]
-                sim_time = (
-                    sum(run.sim_time or 0 for run in result.runs)
-                    if result.passed and all(run.sim_time is not None for run in result.runs)
-                    else None
-                )
+                sim_time = finish_time(spec, result)
                 fits = area_budget_um2 is None or area.area_um2 <= area_budget_um2
                 evaluation = Evaluation(
                     index=len(history), round=round_no, design=design, passed=result.passed,

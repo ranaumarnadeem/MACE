@@ -10,7 +10,9 @@ import hashlib
 
 import pytest
 
+from chia_openpiton.state_def import PitonConfig
 from mace import workloads
+from mace.spec import MaceSpec
 
 
 def _write(tmp_path, name, content):
@@ -97,4 +99,27 @@ class TestRealWorkloads:
         names = set(workloads.compute_checksums())
         assert names == {
             "barrier_atomic.c", "matmul.c", "matmul_scaled.c", "producer_consumer.c", "scatter_gather.c",
+            "stale_lines.c",
         }
+
+
+class TestGatePrograms:
+    SPEC = MaceSpec(workloads=("a.c", "b.c"), objective="o", target_mesh=(2, 2))
+    CHANGED = {"l1d": (4096, 4)}
+
+    def test_changed_ariane_caches_add_the_coherence_program_last(self):
+        config = PitonConfig(x_tiles=2, y_tiles=2, caches=self.CHANGED)
+        assert workloads.gate_programs(self.SPEC, config) == ("a.c", "b.c", "stale_lines.c")
+
+    @pytest.mark.parametrize("config", [
+        PitonConfig(x_tiles=2, y_tiles=2),
+        PitonConfig(caches=CHANGED),
+        PitonConfig(core="pico", x_tiles=2, y_tiles=2, caches=CHANGED),
+    ], ids=["default caches", "one tile", "another core"])
+    def test_other_designs_keep_the_spec_s_programs(self, config):
+        assert workloads.gate_programs(self.SPEC, config) == ("a.c", "b.c")
+
+    def test_a_spec_that_names_it_runs_it_once(self):
+        spec = MaceSpec(workloads=("stale_lines.c", "a.c"), objective="o", target_mesh=(2, 2))
+        config = PitonConfig(x_tiles=2, y_tiles=2, caches=self.CHANGED)
+        assert workloads.gate_programs(spec, config) == ("stale_lines.c", "a.c")

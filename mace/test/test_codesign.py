@@ -9,6 +9,7 @@ path is a fake, so no simulator runs.
 
 from __future__ import annotations
 
+import dataclasses
 import random
 
 import pytest
@@ -17,7 +18,7 @@ from chia.base.llm_call import QueryResult
 from chia_openpiton.state_def import ARIANE_WAY_RULE, DEFAULT_CACHES, PitonBuildArtifact, PitonConfig, PitonRunResult
 from mace import metrics, planner
 from mace.codesign import area, search
-from mace.codesign.run import Evaluation, run_codesign
+from mace.codesign.run import Evaluation, finish_time, run_codesign
 from mace.codesign.space import Design, DesignSpace, parse_design
 from mace.spec import Budget, LoopOptions, MaceSpec, StepResult
 from mace.test.conftest import FakeLLM
@@ -302,6 +303,13 @@ class TestRunCodesign:
         assert first.rejected == "l1d has 8 ways, more than the L1.5's 4"
         row = db.query_one("SELECT simulated, rejected FROM evaluations WHERE run_id = ? AND idx = 0", (result.run_id,))
         assert (row["simulated"], row["rejected"]) == (0, "l1d has 8 ways, more than the L1.5's 4")
+    def test_the_coherence_program_s_time_is_not_in_the_finish_time(self):
+        step = fake_step(Design.of({}).task("d0"), True, 700)
+        check = dataclasses.replace(step.run, test="stale_lines.c", sim_time=90)
+        step.runs = (step.run, check)
+        assert finish_time(make_spec(), step) == 700
+        step.passed = False
+        assert finish_time(make_spec(), step) is None
 
     def test_rejected_designs_do_not_use_up_simulations(self, tmp_path, monkeypatch):
         received = []
