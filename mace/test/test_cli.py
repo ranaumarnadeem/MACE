@@ -863,6 +863,11 @@ class TestBuildSpecFromSession:
         session = Session(piton_root="/x", coverage=True)
         assert build_spec_from_session(session).coverage is True
 
+    def test_openpiton_tests_default_on_and_flow_through(self):
+        assert build_spec_from_session(Session(piton_root="/x")).openpiton_tests is True
+        session = Session(piton_root="/x", openpiton_tests=False)
+        assert build_spec_from_session(session).openpiton_tests is False
+
 
 class TestNoAdapterPostMortem:
     def test_names_the_unmatched_top_module(self):
@@ -916,6 +921,23 @@ class TestDoRun:
 
         assert still_running is False  # cmd.Cmd convention: False keeps the loop going
         assert session.top_module == "ariane_top"  # session state survived intact
+
+    @pytest.mark.parametrize("arg,expected", [("", True), ("-no_openpiton_tests", False), ("--no-openpiton-tests", False)])
+    def test_no_openpiton_tests_turns_them_off_for_that_run(self, monkeypatch, arg, expected):
+        from mace.cli.shell import MaceShell
+
+        specs = []
+
+        def capturing_run_mace_loop(roots, spec, *args, **kwargs):
+            specs.append(spec)
+            raise KeyboardInterrupt()
+
+        monkeypatch.setattr("mace.cli.shell.run_mace_loop", capturing_run_mace_loop)
+        session = Session(piton_root="/x", top_module="ariane_top")
+        shell = MaceShell(session, llm=None, db=None)
+        shell.onecmd("run -no_openpiton_tests")
+        shell.onecmd(f"run {arg}".strip())
+        assert specs[-1].openpiton_tests is expected
 
     def test_ctrl_c_during_run_leaves_last_result_and_last_coverage_consistent(self, monkeypatch):
         """A previous run's last_result/last_coverage must not be split

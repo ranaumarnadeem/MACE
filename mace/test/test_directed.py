@@ -29,7 +29,9 @@ TARGET = "piton/design/chip/tile/pico/rtl/picorv32.v"
 
 
 def make_spec(core="pico", **override):
-    kwargs = {"workloads": ("sh.S",), "objective": "make sh.S pass", "core": core, "target_mesh": (2, 2)}
+    # OpenPiton's own tests are off: these tests count the gate's runs. test_workloads.py covers them.
+    kwargs = {"workloads": ("sh.S",), "objective": "make sh.S pass", "core": core, "target_mesh": (2, 2),
+              "openpiton_tests": False}
     kwargs.update(override)
     return MaceSpec(**kwargs)
 
@@ -203,6 +205,13 @@ class TestReport:
         assert "every one of these tests must pass" in prompt and "can be wrong" in prompt
         assert "dt_lh_sign.S" in prompt
         assert "Directed tests" not in rtl_prompt(make_spec(), task, {})
+
+    def test_the_rtl_prompt_names_openpiton_s_tests_only_when_they_run(self):
+        task = Task(id="r", deps=(), kind="rtl", spec="fix it")
+        assert "OpenPiton's own PicoRV32 tests" in rtl_prompt(make_spec(openpiton_tests=True), task, {})
+        assert "OpenPiton's own" not in rtl_prompt(make_spec(), task, {})
+        ariane = make_spec(core="ariane", workloads=("a.c",), openpiton_tests=True)
+        assert "OpenPiton's own" not in rtl_prompt(ariane, task, {})
 
 
 class TestAttempts:

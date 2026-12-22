@@ -37,6 +37,13 @@ data through atomics, which the L2 serves, or share nothing. It reads another
 hart's update with a plain load, after evicting the line from the L1.5.
 :func:`gate_programs` adds it to the gate of every multi-tile Ariane design
 whose caches differ from the defaults.
+
+A PicoRV32 design also runs OpenPiton's own PicoRV32 tests, one per
+instruction, from piton/verif/diag/assembly/riscv/pico in the checkout
+(:data:`OPENPITON_PICO_TESTS`), unless its spec sets ``openpiton_tests`` to
+False. Mutation testing of picorv32.v measured what they add: of 40 seeded
+faults, the five programs the pico tasks name killed 12 and all the tests 26
+(results/reframe/gate_ablation/mutation_pico_README.md).
 """
 
 from __future__ import annotations
@@ -66,15 +73,44 @@ RECOMMENDED_RTL_TIMEOUT = 1_000_000
 # Finds an L1D that keeps a line its L1.5 evicted (see the module docstring).
 COHERENCE_PROGRAM = "stale_lines.c"
 
+# OpenPiton's PicoRV32 tests that the unmodified core passes on any mesh. Left
+# out: simple.S, which has no ``pass`` label and so never reaches the good
+# trap, and OPENPITON_PICO_SHARED_OPERAND_TESTS.
+OPENPITON_PICO_TESTS = (
+    "add.S", "addi.S", "amoand_w.S", "amominu_w.S", "and.S", "andi.S", "auipc.S", "beq.S", "bge.S", "bgeu.S",
+    "blt.S", "bltu.S", "bne.S", "div.S", "divu.S", "j.S", "jal.S", "jalr.S", "lb.S", "lbu.S", "lh.S", "lhu.S",
+    "lui.S", "lw.S", "mul.S", "mulh.S", "mulhsu.S", "mulhu.S", "or.S", "ori.S", "rem.S", "remu.S", "sb.S", "sh.S",
+    "sll.S", "slli.S", "slt.S", "slti.S", "sra.S", "srai.S", "srl.S", "srli.S", "sub.S", "sw.S", "xor.S", "xori.S",
+)
+# Atomic tests in which every tile updates the same memory word, so each tile
+# finds another tile's result and fails. They pass on a single tile.
+OPENPITON_PICO_SHARED_OPERAND_TESTS = (
+    "amoadd_w.S", "amomax_w.S", "amomaxu_w.S", "amomin_w.S", "amoor_w.S", "amoswap_w.S", "amoxor_w.S",
+)
+
+
+def openpiton_tests(spec: MaceSpec, config: PitonConfig) -> tuple[str, ...]:
+    """OpenPiton's own tests that *config* runs after *spec*'s gate
+    workloads: the PicoRV32 tests for a PicoRV32 design, unless the spec turns
+    them off; none for another core."""
+    if config.core != "pico" or config.sys != "manycore" or not spec.openpiton_tests:
+        return ()
+    tests = OPENPITON_PICO_TESTS
+    if config.num_tiles == 1:
+        tests = tuple(sorted(tests + OPENPITON_PICO_SHARED_OPERAND_TESTS))
+    return tuple(t for t in tests if t not in spec.workloads)
+
 
 def gate_programs(spec: MaceSpec, config: PitonConfig) -> tuple[str, ...]:
     """The programs *config* must pass: *spec*'s gate workloads, then
-    :data:`COHERENCE_PROGRAM` on a multi-tile Ariane design whose caches
-    differ from the defaults. One tile has no other core to update a line."""
+    :func:`openpiton_tests`, then :data:`COHERENCE_PROGRAM` on a multi-tile
+    Ariane design whose caches differ from the defaults. One tile has no
+    other core to update a line."""
+    programs = (*spec.workloads, *openpiton_tests(spec, config))
     changed = config.core == "ariane" and config.sys == "manycore" and config.caches != DEFAULT_CACHES
-    if not changed or config.num_tiles == 1 or COHERENCE_PROGRAM in spec.workloads:
-        return spec.workloads
-    return (*spec.workloads, COHERENCE_PROGRAM)
+    if not changed or config.num_tiles == 1 or COHERENCE_PROGRAM in programs:
+        return programs
+    return (*programs, COHERENCE_PROGRAM)
 
 
 def compute_checksums(workloads_dir: Path = WORKLOADS_DIR) -> dict[str, str]:

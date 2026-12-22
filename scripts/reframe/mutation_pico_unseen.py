@@ -103,7 +103,7 @@ def run(root_arg: str, out_dir: Path, worker: int, workers: int) -> int:
             row = {k: m[k] for k in ("id", "rank", "region", "operator", "subtype", "line", "original", "mutated")}
             try:
                 with faulted((root,), edits) if edits else contextlib.nullcontext():
-                    spec = dataclasses.replace(task.spec(), workloads=programs, workload_args=())
+                    spec = dataclasses.replace(task.spec(), openpiton_tests=False, workloads=programs, workload_args=())
                     r = integrate_parallel((root,), spec, (design,), None, nodes=nodes,
                                            options=LoopOptions(task_prompts=False),
                                            deadline=time.monotonic() + spec.budget.max_wall_s * len(programs))[0]

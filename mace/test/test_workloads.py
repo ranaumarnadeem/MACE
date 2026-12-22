@@ -6,6 +6,7 @@ Run:
 
 from __future__ import annotations
 
+import dataclasses
 import hashlib
 
 import pytest
@@ -114,12 +115,46 @@ class TestGatePrograms:
     @pytest.mark.parametrize("config", [
         PitonConfig(x_tiles=2, y_tiles=2),
         PitonConfig(caches=CHANGED),
-        PitonConfig(core="pico", x_tiles=2, y_tiles=2, caches=CHANGED),
-    ], ids=["default caches", "one tile", "another core"])
+    ], ids=["default caches", "one tile"])
     def test_other_designs_keep_the_spec_s_programs(self, config):
         assert workloads.gate_programs(self.SPEC, config) == ("a.c", "b.c")
+
+    def test_another_core_with_changed_caches_gets_no_coherence_program(self):
+        spec = dataclasses.replace(self.SPEC, openpiton_tests=False)
+        config = PitonConfig(core="pico", x_tiles=2, y_tiles=2, caches=self.CHANGED)
+        assert workloads.gate_programs(spec, config) == ("a.c", "b.c")
 
     def test_a_spec_that_names_it_runs_it_once(self):
         spec = MaceSpec(workloads=("stale_lines.c", "a.c"), objective="o", target_mesh=(2, 2))
         config = PitonConfig(x_tiles=2, y_tiles=2, caches=self.CHANGED)
         assert workloads.gate_programs(spec, config) == ("stale_lines.c", "a.c")
+
+
+class TestOpenPitonTests:
+    SPEC = MaceSpec(core="pico", workloads=("addi.S",), objective="o", target_mesh=(2, 2))
+    PICO = PitonConfig(core="pico", x_tiles=2, y_tiles=2)
+
+    def test_a_pico_mesh_runs_them_after_the_gate_workloads(self):
+        expected = tuple(t for t in workloads.OPENPITON_PICO_TESTS if t != "addi.S")
+        assert workloads.gate_programs(self.SPEC, self.PICO) == ("addi.S", *expected)
+
+    def test_a_gate_workload_among_them_runs_once(self):
+        assert workloads.gate_programs(self.SPEC, self.PICO).count("addi.S") == 1
+
+    def test_one_tile_adds_the_shared_operand_tests(self):
+        shared = set(workloads.OPENPITON_PICO_SHARED_OPERAND_TESTS)
+        assert shared <= set(workloads.openpiton_tests(self.SPEC, PitonConfig(core="pico")))
+        assert not shared & set(workloads.openpiton_tests(self.SPEC, self.PICO))
+
+    def test_the_spec_can_turn_them_off(self):
+        spec = dataclasses.replace(self.SPEC, openpiton_tests=False)
+        assert workloads.gate_programs(spec, self.PICO) == ("addi.S",)
+
+    def test_other_cores_run_none(self):
+        spec = MaceSpec(workloads=("a.c",), objective="o", target_mesh=(2, 2))
+        assert workloads.openpiton_tests(spec, PitonConfig(x_tiles=2, y_tiles=2)) == ()
+
+    def test_the_lists_are_distinct_and_leave_out_simple_s(self):
+        listed = workloads.OPENPITON_PICO_TESTS + workloads.OPENPITON_PICO_SHARED_OPERAND_TESTS
+        assert len(set(listed)) == len(listed) == 53
+        assert "simple.S" not in listed

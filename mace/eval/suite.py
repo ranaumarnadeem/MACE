@@ -70,6 +70,10 @@ run arguments its run needs, as OpenSPARC T1's multi-thread diags do. A
         finish_mask: "3333"
         run_args: [-midas_args=-DTHREAD_COUNT=8]
 
+``openpiton_tests: false`` skips OpenPiton's own PicoRV32 tests, which a
+PicoRV32 task otherwise runs after its gate workloads (see
+``mace.workloads.openpiton_tests``).
+
 ``source_fault`` plants a bug in the design: text replacements, each with a
 ``path`` under ``piton/design/``, an ``old`` snippet that occurs once in the
 file, and the ``new`` text. Every job on the task runs on checkouts that
@@ -112,7 +116,7 @@ from mace.spec import Budget, MaceSpec, Task
 _ID_RE = re.compile(r"^[a-z0-9][a-z0-9._-]*$")
 _TASK_KEYS = frozenset(
     ("id", "core", "mesh", "workloads", "objective", "verified", "expert", "budget", "rtl_timeout", "max_cycle",
-     "codesign", "workload_args", "source_fault", "rtlparam")  # "rtlparam": session C
+     "codesign", "workload_args", "source_fault", "rtlparam", "openpiton_tests")  # "rtlparam": session C
 )
 _CODESIGN_KEYS = frozenset(("simulations", "batch", "area_budget_ratio", "space", "grid"))
 _RTLPARAM_KEYS = frozenset(("simulations", "storage_budget_ratio", "space", "trades", "finish", "win_margin"))  # session C
@@ -191,6 +195,7 @@ class SuiteTask:
     # mace.eval.source_faults); empty for a task on the unmodified design.
     source_fault: tuple[SourceEdit, ...] = ()
     rtlparam: RtlParamConfig | None = None  # session C
+    openpiton_tests: bool = True
 
     @property
     def kind(self) -> str:
@@ -211,6 +216,7 @@ class SuiteTask:
             rtl_timeout=self.rtl_timeout,
             max_cycle=self.max_cycle,
             workload_args=self.workload_args,
+            openpiton_tests=self.openpiton_tests,
         )
 
     def expert_task(self) -> Task:
@@ -459,6 +465,7 @@ def _task(entry: object, base_budget: Budget) -> SuiteTask:
             workload_args=_workload_args(entry.get("workload_args"), task_id),
             source_fault=_source_fault(entry.get("source_fault"), task_id),
             rtlparam=_rtlparam(entry.get("rtlparam"), task_id),  # session C
+            openpiton_tests=entry.get("openpiton_tests", True),
         )
         spec = task.spec()
         expert_cfg = task.expert_task()

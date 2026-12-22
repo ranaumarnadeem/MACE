@@ -45,6 +45,13 @@ A `unit_test` task builds a standalone testbench for one RTL module and is gated
 The loop runs `stale_lines.c` by itself, after the listed workloads, on every multi-tile Ariane design whose caches differ from the defaults.
 The other programs share data through atomics, which the L2 serves, or share none, so they can pass on a design whose L1D keeps old values.
 
+A PicoRV32 design also runs OpenPiton's own PicoRV32 tests after the listed workloads, except any that the workloads already name.
+They come from `piton/verif/diag/assembly/riscv/pico` in the checkout, one per instruction, and `OPENPITON_PICO_TESTS` in `mace/workloads.py` names the 46 that the unmodified 2x2 mesh passes.
+A one-tile design also runs 7 atomic tests in which every tile updates the same word; on more tiles, each tile finds another tile's result and fails.
+`simple.S` never runs: it has no `pass` label, so it cannot reach the good trap.
+Mutation testing of `picorv32.v` measured what the tests add: of 40 seeded faults, `addi.S`, `beq.S`, `jal.S`, `lw.S`, and `mul.S` killed 12, and all the tests 26.
+Set `openpiton_tests: false` on a suite task, or pass `-no_openpiton_tests` to the shell's `run`, for a faster gate without them.
+
 A hart that finds a wrong value returns nonzero and ends at the bad trap, so a run passes only when every hart saw the right result.
 Only hart 0 prints, except in `matmul_scaled.c`, where every hart prints one line in hart order, and in `stale_lines.c`, where each hart that read an old value reports it.
 

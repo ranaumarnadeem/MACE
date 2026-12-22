@@ -126,6 +126,7 @@ class Session:
     core_count: int | None = None
     verbose: bool = True  # logging should be verbose -- see shell.py
     coverage: bool = False  # set by `run -coverage`; sticks until toggled again
+    openpiton_tests: bool = True  # `run -no_openpiton_tests` turns it off for that run
     last_result: object = None  # mace.spec.LoopResult, once `run` has happened
     last_coverage: dict | None = None  # {"hit", "total", "percent"}, once computed
 

@@ -83,7 +83,7 @@ def run(root_arg: str, keep: Path) -> int:
     nodes = open_nodes((root,))
     started = time.monotonic()
     try:
-        spec = dataclasses.replace(task.spec(), workloads=programs, workload_args=(), coverage=True)
+        spec = dataclasses.replace(task.spec(), openpiton_tests=False, workloads=programs, workload_args=(), coverage=True)
         r = integrate_parallel((root,), spec, (design,), None, nodes=nodes, options=LoopOptions(task_prompts=False),
                                deadline=time.monotonic() + spec.budget.max_wall_s * len(programs))[0]
         print(f"build {r.build.success} {r.build.wall_time_s:.0f}s, {len(r.runs)} runs, passed {r.passed}", flush=True)

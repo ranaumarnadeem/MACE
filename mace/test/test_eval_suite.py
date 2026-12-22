@@ -125,6 +125,13 @@ class TestLoading:
         (task,) = load_suite(write(tmp_path, MINIMAL))
         assert (task.spec().rtl_timeout, task.spec().max_cycle) == (None, None)
 
+    def test_a_task_runs_openpiton_s_tests_unless_it_turns_them_off(self, tmp_path):
+        (task,) = load_suite(write(tmp_path, MINIMAL))
+        assert task.spec().openpiton_tests is True
+        text = MINIMAL.replace("    verified: true\n", "    verified: true\n    openpiton_tests: false\n")
+        (task,) = load_suite(write(tmp_path, text))
+        assert task.spec().openpiton_tests is False
+
     @pytest.mark.parametrize(
         "old,new,message",
         [

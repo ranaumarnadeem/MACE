@@ -90,6 +90,10 @@ class MaceSpec:
     # (chia_openpiton.core_descriptor): the core's RTL, ISA, bus, and reset
     # vector. Required for "generic", empty for the other cores.
     core_descriptor: str = ""
+    # Whether a PicoRV32 design also runs OpenPiton's own PicoRV32 tests after
+    # the gate workloads (mace.workloads.OPENPITON_PICO_TESTS). False skips
+    # them, for a faster gate.
+    openpiton_tests: bool = True
 
     def run_options(self, program: str) -> tuple[str | None, tuple[str, ...]]:
         """(finish_mask or None, extra run args) for gate *program*."""
@@ -116,6 +120,8 @@ class MaceSpec:
             raise ValueError("core='generic' needs a core_descriptor, and only it takes one")
         if not isinstance(self.coverage, bool):
             raise ValueError(f"coverage must be a bool, got {self.coverage!r}")
+        if not isinstance(self.openpiton_tests, bool):
+            raise ValueError(f"openpiton_tests must be a bool, got {self.openpiton_tests!r}")
         if not self.workloads:
             raise ValueError("workloads must be non-empty -- nothing to gate on")
         for w in self.workloads:

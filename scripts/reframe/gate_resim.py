@@ -201,7 +201,7 @@ def run_items(piton_root: str) -> int:
                     for variant in todo:
                         mask = variants[variant]
                         args = tuple((w, mask, ()) for w in task.workloads) if mask else task.workload_args
-                        spec = dataclasses.replace(task.spec(), workload_args=args)
+                        spec = dataclasses.replace(task.spec(), openpiton_tests=False, workload_args=args)
                         started = time.monotonic()
                         results = integrate_parallel(
                             (root,), spec, (design,), None, nodes=nodes, options=LoopOptions(task_prompts=False),

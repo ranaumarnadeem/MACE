@@ -105,6 +105,13 @@ class TestMaceSpecValidation:
         spec = make_spec(budget=Budget(max_iterations=3))
         assert spec.budget.max_iterations == 3
 
+    def test_openpiton_tests_default_on(self):
+        assert make_spec().openpiton_tests is True
+
+    def test_openpiton_tests_must_be_a_bool(self):
+        with pytest.raises(ValueError, match="openpiton_tests"):
+            make_spec(openpiton_tests="no")
+
 
 def test_spec_is_immutable():
     with pytest.raises(dataclasses.FrozenInstanceError):

@@ -87,7 +87,7 @@ def run(root_arg: str, only: list[str] | None) -> int:
         nodes = open_nodes((root,))
 
         def gate(programs: tuple[str, ...]):
-            spec = dataclasses.replace(task.spec(), workloads=programs, workload_args=())
+            spec = dataclasses.replace(task.spec(), openpiton_tests=False, workloads=programs, workload_args=())
             t0 = time.monotonic()
             return integrate_parallel((root,), spec, (design,), None, nodes=nodes, options=LoopOptions(task_prompts=False),
                                       deadline=t0 + spec.budget.max_wall_s * len(programs))[0]

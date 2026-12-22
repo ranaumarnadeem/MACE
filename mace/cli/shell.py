@@ -305,6 +305,7 @@ def build_spec_from_session(session: Session) -> MaceSpec:
         target_mesh=session.target_mesh or (1, 1),
         budget=Budget(),
         coverage=session.coverage,
+        openpiton_tests=session.openpiton_tests,
     )
 
 
@@ -646,11 +647,13 @@ class MaceShell(cmd.Cmd):
         _print_result(self.console, handle_set_core(self.session, arg))
 
     def do_run(self, arg: str) -> None:
-        """run [-verbose] [-coverage] -- execute against the accumulated session
-        state. -verbose is accepted for Yosys/OpenROAD-style familiarity but
-        has no effect: output is always verbose here (a standing project
-        decision, not a togglable default) -- see the note this command
-        prints if you pass it."""
+        """run [-verbose] [-coverage] [-no_openpiton_tests] -- execute against
+        the accumulated session state. -verbose is accepted for
+        Yosys/OpenROAD-style familiarity but has no effect: output is always
+        verbose here (a standing project decision, not a togglable default)
+        -- see the note this command prints if you pass it.
+        -no_openpiton_tests skips OpenPiton's own PicoRV32 tests in this
+        run's gate."""
         c = self.console
         # "logging should be verbose" is the project owner's own standing
         # instruction, not just an opt-in flag -- -verbose/--verbose are
@@ -669,7 +672,8 @@ class MaceShell(cmd.Cmd):
             # handler's raw "ValueError: ..." text.
             c.print(f"[bold red]✗ ERROR: {e}[/bold red]")
             return
-        recognized = {"-verbose", "--verbose", "-coverage", "--coverage"}
+        recognized = {"-verbose", "--verbose", "-coverage", "--coverage", "-no_openpiton_tests",
+                      "--no-openpiton-tests"}
         unknown = [t for t in tokens if t not in recognized]
         if unknown:
             if ">" in unknown:
@@ -690,6 +694,7 @@ class MaceShell(cmd.Cmd):
             c.print("[dim]-verbose has no effect: output here is always verbose.[/dim]")
         if "-coverage" in tokens or "--coverage" in tokens:
             self.session.coverage = True
+        self.session.openpiton_tests = not ({"-no_openpiton_tests", "--no-openpiton-tests"} & set(tokens))
 
         # last_result and last_coverage are always set together below, at the
         # point a new result actually exists -- never reset ahead of time.

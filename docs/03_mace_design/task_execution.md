@@ -26,7 +26,7 @@ Within a batch, each `config`, `workload`, or `rtl` task runs on its own thread 
 
 - `llm.prompt.chia_remote()` with the task's instruction and the caller's tools, only when `LoopOptions.task_prompts` is on;
 - `node.build.chia_remote()` with the task's configuration;
-- `node.run.chia_remote()` for each gate workload in turn, if the build succeeded, stopping at the first that does not pass. On a multi-tile Ariane mesh whose caches differ from the defaults, `stale_lines.c` follows them.
+- `node.run.chia_remote()` for each gate workload in turn, if the build succeeded, stopping at the first that does not pass. On a PicoRV32 mesh, OpenPiton's own PicoRV32 tests follow them unless the spec turns them off. On a multi-tile Ariane mesh whose caches differ from the defaults, `stale_lines.c` follows them.
 
 The orchestrator turns `task_prompts` off for every plan when `LoopOptions.fast_path` is on, which is the default, so a `config` or `workload` task normally makes no LLM call (see [Fixed Checks](fixed_checks.md)).
 Each call carries a replay tag (see [Budgets and Replay](budget_and_replay.md)).

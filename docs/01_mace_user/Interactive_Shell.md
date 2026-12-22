@@ -65,7 +65,7 @@ The shell starts its own local Ray instance.
 | `top_module <name>` | Declares the top module and checks it against the supported cores. |
 | `read_spec <file>` | Reads the objective, and optionally the workloads and core, from a text file. |
 | `set_core <N>` | Sets the number of tiles, N, and picks the mesh from it. It does not choose the core; `top_module` does. |
-| `run [-coverage]` | Runs the loop. `-coverage` adds line coverage to this and every later `run` in the session. `-verbose` is accepted and has no effect. |
+| `run [-coverage] [-no_openpiton_tests]` | Runs the loop. `-coverage` adds line coverage to this and every later `run` in the session. `-no_openpiton_tests` leaves OpenPiton's own PicoRV32 tests out of this run's gate. `-verbose` is accepted and has no effect. |
 | `write_report > <name>.rpt` | Writes the last run's report to a file. |
 | `help [command]`, `h` | Lists the commands, or shows the help of one. |
 | `exit`, `quit`, Ctrl-D | Leaves the shell. |

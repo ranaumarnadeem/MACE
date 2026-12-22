@@ -57,7 +57,7 @@ def main() -> int:
     rows = []
     try:
         for program in programs:
-            spec = dataclasses.replace(task.spec(), target_mesh=(1, 1), workloads=(program,), workload_args=())
+            spec = dataclasses.replace(task.spec(), openpiton_tests=False, target_mesh=(1, 1), workloads=(program,), workload_args=())
             r = integrate_parallel((root,), spec, (design,), None, nodes=nodes, options=LoopOptions(task_prompts=False))[0]
             if not r.build.success:
                 raise SystemExit("the 1x1 design does not build")

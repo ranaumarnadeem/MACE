@@ -124,6 +124,9 @@ def rtl_prompt(
         "design is built and every gate workload simulated; you cannot run anything yourself. End with "
         "one line saying what you changed and why.",
     ]
+    if spec.core == "pico" and spec.openpiton_tests:
+        lines[4:5] = [lines[4], "OpenPiton's own PicoRV32 tests, one per instruction "
+                      "(piton/verif/diag/assembly/riscv/pico), run after them and must pass too."]
     brief = generic_core.wrapper_brief(spec)
     if brief:
         lines += ["", brief]

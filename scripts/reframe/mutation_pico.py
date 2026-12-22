@@ -369,7 +369,7 @@ def run_batch(root_arg: str, limit: int | None, only: list[str] | None) -> int:
 
             def gate(programs: tuple[str, ...], mask: str = ""):
                 args = tuple((p, mask, ()) for p in programs) if mask else ()
-                spec = dataclasses.replace(task.spec(), workloads=programs, workload_args=args)
+                spec = dataclasses.replace(task.spec(), openpiton_tests=False, workloads=programs, workload_args=args)
                 t0 = time.monotonic()
                 return integrate_parallel((root,), spec, (design,), None, nodes=nodes,
                                           options=LoopOptions(task_prompts=False),
