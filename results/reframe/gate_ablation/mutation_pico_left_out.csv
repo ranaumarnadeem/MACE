@@ -1,0 +1,10 @@
+utc,commit,program,verdict_2x2,verdict_1x1,sim_time,build_s,run_s,good_tiles,timeout_slots,bad_slots,fail_reason
+2026-12-21 19:57:39,c828145,addi.S,pass,pass,3279750,47.4,0.4,0,,,PASS
+2026-12-21 19:57:39,c828145,amoadd_w.S,fail,pass,2255750,0.0,0.4,0,,,PASS
+2026-12-21 19:57:40,c828145,amomax_w.S,fail,pass,2248750,0.0,0.4,0,,,PASS
+2026-12-21 19:57:40,c828145,amomaxu_w.S,fail,pass,2248750,0.0,0.4,0,,,PASS
+2026-12-21 19:57:41,c828145,amomin_w.S,fail,pass,2248750,0.0,0.4,0,,,PASS
+2026-12-21 19:57:41,c828145,amoor_w.S,fail,pass,2239750,0.0,0.4,0,,,PASS
+2026-12-21 19:57:42,c828145,amoswap_w.S,fail,pass,2239750,0.0,0.4,0,,,PASS
+2026-12-21 19:57:42,c828145,amoxor_w.S,fail,pass,2261750,0.0,0.4,0,,,PASS
+2026-12-21 19:57:56,c828145,simple.S,timeout,timeout,500157750,0.0,13.4,,0.1;0.2;0.3,,FAIL(TIMEOUT)
