@@ -42,9 +42,11 @@ A PicoRV32 design also runs OpenPiton's own PicoRV32 tests, one per
 instruction, from piton/verif/diag/assembly/riscv/pico in the checkout
 (:data:`OPENPITON_PICO_TESTS`, and on one tile
 :data:`OPENPITON_PICO_ONE_TILE_TESTS`), unless its spec sets
-``openpiton_tests`` to False. Mutation testing of picorv32.v measured what
-they add: of 40 seeded faults, the five programs the pico tasks name killed
-12 and all the tests 26 (results/reframe/gate_ablation/mutation_pico_README.md).
+``openpiton_tests`` to False. Mutation testing of picorv32.v on 2x2 measured
+what they add: of 40 seeded faults, the five programs the pico tasks name
+killed 12, and those five with the other 36 tests 23. None of the
+OPENPITON_PICO_TESTS checks a stored value or runs an atomic instruction
+(results/reframe/gate_ablation/mutation_pico_README.md).
 """
 
 from __future__ import annotations

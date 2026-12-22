@@ -51,7 +51,8 @@ A one-tile design also runs the 12 tests in `OPENPITON_PICO_ONE_TILE_TESTS`: the
 Each of them stores to fixed words, and every tile runs the same program, so on a mesh a tile can load a value that another tile stored.
 On the unmodified core, `sb.S` and `sh.S` fail on 4x2, and those two with `sw.S` and `amominu_w.S` on 4x4.
 `simple.S` never runs: it has no `pass` label, so it cannot reach the good trap.
-Mutation testing of `picorv32.v` measured what the tests add: of 40 seeded faults, `addi.S`, `beq.S`, `jal.S`, `lw.S`, and `mul.S` killed 12, and all the tests 26.
+Mutation testing of `picorv32.v` on 2x2 measured what the tests add: of 40 seeded faults, `addi.S`, `beq.S`, `jal.S`, `lw.S`, and `mul.S` killed 12, and those five with the 36 other tests 23.
+None of the 41 checks a stored value or runs an atomic instruction, so on a mesh they miss faults in those paths.
 Set `openpiton_tests: false` on a suite task, or pass `-no_openpiton_tests` to the shell's `run`, for a faster gate without them.
 
 A hart that finds a wrong value returns nonzero and ends at the bad trap, so a run passes only when every hart saw the right result.
