@@ -81,13 +81,17 @@ def random_feasible(feasible: list[dict], seed: int) -> list[int | None]:
     return [r["time"] for r in order[:EVALS]]
 
 
-def tpe(table: list[dict], feasible: list[dict], seed: int, count_infeasible: bool) -> list[int | None]:
+def tpe(table: list[dict], feasible: list[dict], seed: int, count_infeasible: bool,
+        n_startup_trials: int | None = None) -> list[int | None]:
+    """*n_startup_trials* None keeps Optuna's default (10); codesign_baselines.py sets it."""
     import optuna
 
     optuna.logging.set_verbosity(optuna.logging.WARNING)
     by_key = {key_of(r): r for r in table}
     values = {k: sorted({r[k] for r in table}) for k in KNOBS}
-    study = optuna.create_study(direction="minimize", sampler=optuna.samplers.TPESampler(seed=seed, constant_liar=True))
+    startup = {} if n_startup_trials is None else {"n_startup_trials": n_startup_trials}
+    study = optuna.create_study(direction="minimize",
+                                sampler=optuna.samplers.TPESampler(seed=seed, constant_liar=True, **startup))
     worst, seen, out = 0, set(), []
     for _ in range(5000):
         if len(out) == EVALS:
