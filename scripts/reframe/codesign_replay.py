@@ -20,9 +20,15 @@ runs for SEEDS seeds, EVALS evaluations each.
 Regret after k evaluations is (best finish so far - optimum) / optimum over the feasible table; a strategy with no
 feasible design yet has no best and counts as infinite regret.
 
+With --set-rule, a design that breaks Ariane's set rule (chia_openpiton.state_def.ARIANE_SET_RULE: the L1D may not have
+more sets than the L1.5) is infeasible too. Such a design returns stale data, and the build and the search now refuse it
+before any simulation, as they refuse one over the area budget. The recorded searches simulated some of these designs;
+they are left out of each search's sequence, since the current code would not spend a simulation on them.
+
 Run, in WSL, from the repo root:
-    python scripts/reframe/codesign_replay.py [--allow-partial]
-Writes results/reframe/codesign/{replay_curves.csv,replay_summary.csv,replay_README.md}.
+    python scripts/reframe/codesign_replay.py [--allow-partial] [--set-rule]
+Writes results/reframe/codesign/{replay_curves.csv,replay_summary.csv,replay_README.md}, or the same files under
+results/reframe/codesign/set_rule/ with --set-rule.
 """
 
 from __future__ import annotations
@@ -30,8 +36,10 @@ from __future__ import annotations
 import argparse
 import csv
 import itertools
+import json
 import math
 import random
+import re
 import sqlite3
 import statistics
 import subprocess
@@ -46,14 +54,34 @@ SEEDS = 50
 EVALS = 20
 INF = math.inf
 KNOBS = ("l1d_size", "l1d_assoc", "l15_size", "l15_assoc", "l2_size", "l2_assoc")
+LINE_BYTES = 16  # Ariane's L1D and the L1.5 (chia_openpiton.state_def.L1_LINE_BYTES)
 
 
-def load_table(path: Path = OUT / "sweep.csv") -> tuple[list[dict], list[dict]]:
-    """(all rows, feasible rows) of the lookup table, with integer knobs and finish times."""
+def out_dir_for(set_rule: bool) -> Path:
+    return OUT / "set_rule" if set_rule else OUT
+
+
+def caches_of(design: str) -> dict[str, tuple[int, int]]:
+    """{cache: (size, ways)} of a design as sweep.csv writes it ("l15=8192,4 l1d=...") or a run database (JSON)."""
+    if design.lstrip().startswith("{"):
+        return {k: (int(v[0]), int(v[1])) for k, v in json.loads(design)["caches"].items()}
+    return {k: (int(s), int(w)) for k, s, w in re.findall(r"(\w+)=(\d+),(\d+)", design)}
+
+
+def breaks_set_rule(design: str) -> bool:
+    """Whether the design's L1D has more sets than its L1.5 (PitonConfig.set_violations)."""
+    (l1d_size, l1d_ways), (l15_size, l15_ways) = (caches_of(design)[c] for c in ("l1d", "l15"))
+    return l1d_size // l1d_ways // LINE_BYTES > l15_size // l15_ways // LINE_BYTES
+
+
+def load_table(path: Path = OUT / "sweep.csv", set_rule: bool = False) -> tuple[list[dict], list[dict]]:
+    """(all rows, feasible rows) of the lookup table, with integer knobs and finish times; *set_rule* makes a design
+    that breaks the set rule infeasible."""
     rows = []
     for r in csv.DictReader(open(path, newline="")):
         row = {k: int(r[k]) for k in KNOBS}
-        row.update(design=r["design"], area=float(r["area_um2"]), feasible=r["feasible_by_rules"] == "True",
+        feasible = r["feasible_by_rules"] == "True" and not (set_rule and breaks_set_rule(r["design"]))
+        row.update(design=r["design"], area=float(r["area_um2"]), feasible=feasible,
                    time=int(r["sim_time"]) if r["sim_time"] else None)
         rows.append(row)
     return rows, [r for r in rows if r["feasible"]]
@@ -134,14 +162,16 @@ def total_bytes(row: dict) -> int:
     return row["l1d_size"] + row["l15_size"] + row["l2_size"]  # the l1i is fixed in every design
 
 
-def recorded(path: Path, method: str) -> dict[str, list[int | None]]:
-    """{run id: finish time of each simulated design, in order} for the co-design runs of *method* in a database."""
+def recorded(path: Path, method: str, set_rule: bool = False) -> dict[str, list[int | None]]:
+    """{run id: finish time of each simulated design, in order} for the co-design runs of *method* in a database;
+    *set_rule* leaves out the designs that break the set rule, which the current code refuses without a simulation."""
     con = sqlite3.connect(f"file:{path}?mode=ro", uri=True)
     out = {}
     for (run_id,) in con.execute("SELECT run_id FROM runs WHERE method = ? AND task = 'ariane-2x2-matmul-codesign' "
                                  "ORDER BY started_at", (method,)):
-        out[run_id] = [t if feasible else None for t, feasible in con.execute(
-            "SELECT sim_time, feasible FROM evaluations WHERE run_id = ? AND simulated = 1 ORDER BY idx", (run_id,))]
+        out[run_id] = [t if feasible else None for t, feasible, design in con.execute(
+            "SELECT sim_time, feasible, design FROM evaluations WHERE run_id = ? AND simulated = 1 ORDER BY idx",
+            (run_id,)) if not (set_rule and breaks_set_rule(design))]
     con.close()
     return out
 
@@ -174,10 +204,12 @@ def fmt(x: float) -> str:
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--allow-partial", action="store_true", help="replay on the designs that have a finish time (a trial)")
+    ap.add_argument("--set-rule", action="store_true", help="also count a design that breaks the set rule as infeasible")
     args = ap.parse_args()
-    table, feasible = load_table()
+    set_rule = args.set_rule
+    table, feasible = load_table(set_rule=set_rule)
     missing = [r for r in feasible if r["time"] is None]
-    out_dir = OUT
+    out_dir = out_dir_for(set_rule)
     if missing:
         if not args.allow_partial:
             raise SystemExit(f"{len(missing)} feasible designs have no finish time; run codesign_sweep.py first")
@@ -185,8 +217,8 @@ def main() -> int:
         for r in table:
             if r["feasible"] and r["time"] is None:
                 r["feasible"] = False
-        out_dir = OUT / "partial"
-        out_dir.mkdir(parents=True, exist_ok=True)
+        out_dir = out_dir / "partial"
+    out_dir.mkdir(parents=True, exist_ok=True)
     optimum = min(r["time"] for r in feasible)
     best_designs = [r["design"] for r in feasible if r["time"] == optimum]
 
@@ -197,15 +229,15 @@ def main() -> int:
         "grid18": {0: grid18(table)},
         "largest_capacity": {0: [max(feasible, key=lambda r: (total_bytes(r), r["area"]))["time"]]},
         "largest_area": {0: [max(feasible, key=lambda r: r["area"])["time"]]},
-        "mace": recorded(BACKUP / "vm5" / "small" / "codesign_v4.db", "codesign_mace"),
-        "mace_earlier": recorded(BACKUP / "vm2" / "codesign_mace.db", "codesign_mace"),
+        "mace": recorded(BACKUP / "vm5" / "small" / "codesign_v4.db", "codesign_mace", set_rule),
+        "mace_earlier": recorded(BACKUP / "vm2" / "codesign_mace.db", "codesign_mace", set_rule),
     }
     # MACE searches answered from the table (codesign_mace_replay.py), alone and pooled with the recorded three.
     replayed_path = OUT / "mace_replay_runs.csv"
     if replayed_path.exists():
         by_model: dict[str, dict[str, list[tuple[int, int | None]]]] = {}
         for r in csv.DictReader(open(replayed_path, newline="")):
-            if r["simulated"] == "True":
+            if r["simulated"] == "True" and not (set_rule and breaks_set_rule(r["design"])):
                 by_model.setdefault(r.get("model", ""), {}).setdefault(r["run"], []).append(
                     (int(r["idx"]), int(r["sim_time"]) if r["sim_time"] else None))
         # The recorded searches used Gemini 2.5 Flash; only its replays pool with them.
@@ -217,7 +249,7 @@ def main() -> int:
                                    **{f"rep-{k}": v for k, v in runs["mace_replay"].items()}}
     for method, seeds in (("recorded_random", "codesign_random"), ("recorded_bayes", "codesign_bayes"),
                           ("recorded_grid", "codesign_grid")):
-        runs[method] = recorded(BACKUP / "codesign.db", seeds)
+        runs[method] = recorded(BACKUP / "codesign.db", seeds, set_rule)
 
     curves, summary = [], []
     for method, per in runs.items():
@@ -274,7 +306,6 @@ def main() -> int:
         writer = csv.DictWriter(fh, fieldnames=list(landscape))
         writer.writeheader()
         writer.writerow(landscape)
-    out_dir.mkdir(parents=True, exist_ok=True)
     with open(out_dir / "replay_curves.csv", "w", newline="") as fh:
         writer = csv.DictWriter(fh, fieldnames=["method", "run", "k", "regret"])
         writer.writeheader()
@@ -287,9 +318,13 @@ def main() -> int:
     (out_dir / "replay_README.md").write_text(
         "# Co-design replay\n\n"
         f"Date: {date.today().isoformat()}  \nCommit: {commit or 'unknown'}  \n"
-        f"Command: `python scripts/reframe/codesign_replay.py{' --allow-partial' if missing else ''}` (in WSL, from the repo root)\n\n"
+        f"Command: `python scripts/reframe/codesign_replay.py{' --allow-partial' if missing else ''}"
+        f"{' --set-rule' if set_rule else ''}` (in WSL, from the repo root)\n\n"
         f"Inputs: `sweep.csv` ({len(feasible)} feasible designs with a finish time{'; PARTIAL, ' + str(len(missing)) + ' feasible designs have none' if missing else ''}) "
         f"and the recorded searches under `runs/eval_backup/`. Optimum: {optimum} at {', '.join(best_designs)}.\n\n"
+        + ("Set rule: a design whose L1D has more sets than its L1.5 is infeasible, and the recorded and replayed "
+           "MACE searches and the recorded baselines leave out the ones they simulated (see the script's docstring).\n\n"
+           if set_rule else "")
         + (__doc__.split("Run, in WSL")[0].split("Each stochastic", 1)[0] and "") +
         f"Each stochastic strategy: {SEEDS} seeds x {EVALS} evaluations. Strategies and regret are defined in the docstring of "
         "`scripts/reframe/codesign_replay.py`. `replay_summary.csv`: median and quartiles of regret after 1, 5, 10 and 20 "

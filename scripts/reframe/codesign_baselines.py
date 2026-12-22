@@ -29,13 +29,18 @@ with the same three cache sizes for rule_l1d_first, and the same cache bytes for
 The TPE start-up count includes the free trials of tpe_feasible (proposals the table answers as infeasible or
 repeated), as Optuna counts every finished trial.
 
+With --set-rule, the feasible designs are the 53 that also keep Ariane's set rule, and the MACE searches leave out the
+designs that break it, as codesign_replay.py --set-rule does (run that first: the check reads its replay_curves.csv).
+
 Run, in WSL, from the repo root, with a Python that has optuna (the paper's replay used optuna 5.0.0):
-    python scripts/reframe/codesign_baselines.py
-Writes results/reframe/codesign/{baselines_summary.csv,baselines_curves.csv,baselines_README.md}.
+    python scripts/reframe/codesign_baselines.py [--set-rule]
+Writes results/reframe/codesign/{baselines_summary.csv,baselines_curves.csv,baselines_README.md}, or the same files
+under results/reframe/codesign/set_rule/ with --set-rule.
 """
 
 from __future__ import annotations
 
+import argparse
 import csv
 import json
 import math
@@ -90,10 +95,10 @@ def tie_range(order: list[dict], key, optimum: int, band: float) -> tuple[int, i
     raise ValueError("no design in the band")
 
 
-def mace_runs(optimum: int) -> tuple[dict, dict, dict]:
+def mace_runs(optimum: int, set_rule: bool = False) -> tuple[dict, dict, dict]:
     """(live, replayed, model of each live run) MACE searches, as codesign_replay.main builds them."""
     db = cr.BACKUP / "vm5" / "small" / "codesign_v4.db"
-    live = cr.recorded(db, "codesign_mace")
+    live = cr.recorded(db, "codesign_mace", set_rule)
     con = sqlite3.connect(f"file:{db}?mode=ro", uri=True)
     meta = {rid: m for rid, m in con.execute("SELECT run_id, meta FROM runs WHERE method = 'codesign_mace' "
                                               "AND task = 'ariane-2x2-matmul-codesign'")}
@@ -105,19 +110,24 @@ def mace_runs(optimum: int) -> tuple[dict, dict, dict]:
         if r["model"] != "gemini-2.5-flash":
             excluded.add((r["run"], r["backend"], r["model"]))
             continue
-        if r["simulated"] == "True":
+        if r["simulated"] == "True" and not (set_rule and cr.breaks_set_rule(r["design"])):
             per_run.setdefault(r["run"], []).append((int(r["idx"]), int(r["sim_time"]) if r["sim_time"] else None))
     replayed = {k: [t for _, t in sorted(v)] for k, v in per_run.items()}
     return live, replayed, {"models": models, "excluded": sorted(excluded)}
 
 
 def main() -> int:
-    table, feasible = cr.load_table()
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--set-rule", action="store_true", help="also count a design that breaks the set rule as infeasible")
+    set_rule = ap.parse_args().set_rule
+    out = cr.out_dir_for(set_rule)
+    out.mkdir(parents=True, exist_ok=True)
+    table, feasible = cr.load_table(set_rule=set_rule)
     if any(r["time"] is None for r in feasible):
         raise SystemExit("a feasible design has no finish time; run codesign_sweep.py first")
     optimum = min(r["time"] for r in feasible)
 
-    live, replayed, info = mace_runs(optimum)
+    live, replayed, info = mace_runs(optimum, set_rule)
     runs: dict[str, dict] = {
         "mace_live": live,
         "mace_replayed": replayed,
@@ -147,7 +157,7 @@ def main() -> int:
 
     # Check against the stored replay: the curves of the methods both scripts build must match replay_curves.csv.
     stored: dict = {}
-    for r in csv.DictReader(open(OUT / "replay_curves.csv", newline="")):
+    for r in csv.DictReader(open(out / "replay_curves.csv", newline="")):
         stored.setdefault(r["method"], {})[(str(r["run"]), int(r["k"]))] = r["regret"]
     checks = {}
     for mine, theirs in (("mace_live", "mace"), ("mace_replayed", "mace_replay"), ("mace_pooled", "mace_pooled"),
@@ -199,11 +209,11 @@ def main() -> int:
         summary.append(row)
 
     fields = list(summary[0])
-    with open(OUT / "baselines_summary.csv", "w", newline="") as fh:
+    with open(out / "baselines_summary.csv", "w", newline="") as fh:
         writer = csv.DictWriter(fh, fieldnames=fields)
         writer.writeheader()
         writer.writerows(summary)
-    with open(OUT / "baselines_curves.csv", "w", newline="") as fh:
+    with open(out / "baselines_curves.csv", "w", newline="") as fh:
         writer = csv.DictWriter(fh, fieldnames=["method", "run", "k", "regret"])
         writer.writeheader()
         writer.writerows(curves_out)
@@ -230,15 +240,17 @@ def main() -> int:
     live_models = sorted({f"{b}/{m}" for b, m in info["models"].values()})
     check_lines = "\n".join(f"- `{mine}` against `replay_curves.csv` `{theirs}`: {'identical' if ok else 'DIFFERENT'}"
                             for mine, (theirs, ok) in checks.items())
-    (OUT / "baselines_README.md").write_text(
+    (out / "baselines_README.md").write_text(
         "# Co-design baselines\n\n"
         f"Date: {date.today().isoformat()}  \nCommit: {commit or 'unknown'} (codesign_replay.tpe takes a new "
         "`n_startup_trials` argument; its default keeps Optuna's)  \n"
-        "Command: `python scripts/reframe/codesign_baselines.py` (in WSL, from the repo root; "
-        f"Python {sys.version.split()[0]}, optuna {optuna.__version__})\n\n"
+        f"Command: `python scripts/reframe/codesign_baselines.py{' --set-rule' if set_rule else ''}` (in WSL, from the "
+        f"repo root; Python {sys.version.split()[0]}, optuna {optuna.__version__})\n\n"
         f"Inputs: `sweep.csv` ({len(feasible)} feasible designs, optimum {optimum}), `mace_replay_runs.csv`, "
         "`runs/eval_backup/vm5/small/codesign_v4.db`. Methods and scoring are defined in the docstring of "
         "`scripts/reframe/codesign_baselines.py`. A band is regret at most 0, 1, 2, or 5%.\n\n"
+        + ("Set rule: a design whose L1D has more sets than its L1.5 is infeasible, and the MACE searches leave out "
+           "the ones they simulated.\n\n" if set_rule else "") +
         "MACE groups. `mace_live` is the 3 runs of method `codesign_mace` on `ariane-2x2-matmul-codesign` in "
         f"`codesign_v4.db` (backend/model in the run meta: {', '.join(live_models)}); they simulated every design with "
         "Verilator. `mace_replayed` is runs 1 to 8 of `mace_replay_runs.csv` (vertex, gemini-2.5-flash), which "
@@ -252,7 +264,7 @@ def main() -> int:
         "| Method | Runs | Opt | Designs | 1% | Designs | Share@3 | Share@5 | Share@10 | Share@20 | p |\n"
         "|---|---|---|---|---|---|---|---|---|---|---|\n"
         + "\n".join(line(m) for m in by if not m.startswith("rule_")) + "\n\n"
-        "## Ordering rules (all 106 feasible designs)\n\n"
+        f"## Ordering rules (all {len(feasible)} feasible designs)\n\n"
         "Designs simulated in the rule's order until the band is reached. First = regret of the first design. In "
         "brackets: the range over every order of the designs that tie before the tie-break (the same three cache "
         "sizes for rule_l1d_first, the same cache bytes for rule_most_bytes).\n\n"
