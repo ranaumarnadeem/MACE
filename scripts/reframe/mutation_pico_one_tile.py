@@ -1,11 +1,12 @@
-"""Reruns the mutants that a test now kept to one tile killed, under the gate a 2x2 PicoRV32 task runs now.
+"""Reruns the mutants that a test now kept to one tile killed, under the 2x2 gate without them.
 
 mutation_pico_isa.py and mutation_pico_unseen.py ran the five gate programs, then 41 instruction tests that the
 unmutated 2x2 design passes. Five of those tests store to fixed words that every tile shares (sb.S, sh.S, sw.S,
-amoand_w.S, amominu_w.S), and mace.workloads now runs them on a single tile only (OPENPITON_PICO_ONE_TILE_TESTS). A
-2x2 gate is now the five programs, then mace.workloads.openpiton_tests: 41 programs, in the old gate's order with the
-five tests left out. A mutant that another program failed first keeps its result. This script reruns, through MACE's
-own gate path, each mutant that one of the five tests failed first.
+amoand_w.S, amominu_w.S), and mace.workloads now runs them on a single tile only (OPENPITON_PICO_ONE_TILE_TESTS). At
+commit 770d651, a 2x2 gate was the five programs, then mace.workloads.openpiton_tests: 41 programs, in the old gate's
+order with the five tests left out. A mutant that another program failed first keeps its result. This script reruns,
+through MACE's own gate path, each mutant that one of the five tests failed first. Later commits end a mesh's gate
+with PICO_TILE_TESTS, so a rerun now also runs them (mutation_pico_tile_tests.py).
 
 Two controls run first: the unmutated design on 2x2 through the 2x2 gate (M000), and the unmutated design on 1x1
 through the 1x1 gate, which adds the 12 one-tile tests (M000-1x1). The script stops if either fails.
@@ -22,6 +23,7 @@ import contextlib
 import csv
 import dataclasses
 import glob
+import os
 import subprocess
 import sys
 import time
@@ -64,7 +66,20 @@ def gate(spec, mesh: tuple[int, int]) -> tuple[str, ...]:
     return gate_programs(spec, PitonConfig(core="pico", x_tiles=mesh[0], y_tiles=mesh[1]))
 
 
+CONTROL = {"stage": "control", "region": "", "operator": "", "subtype": "", "line": "", "original": "",
+           "mutated": "", "old_failed_program": ""}
+
+
 def run(root_arg: str) -> int:
+    items = [({"id": "M000", **CONTROL}, (2, 2), PROGRAMS), ({"id": "M000-1x1", **CONTROL}, (1, 1), PROGRAMS)]
+    items += [(m, (2, 2), PROGRAMS) for m in affected()]
+    return run_rows(root_arg, items, RESULTS)
+
+
+def run_rows(root_arg: str, items: list[tuple[dict, tuple[int, int], tuple[str, ...]]], results: Path) -> int:
+    """Builds each item, (row, mesh, gate workloads), unmutated for an M000 row and mutated otherwise, runs its
+    gate through integrate_parallel with the instruction tests on, and appends a row to *results*. Stops if an
+    M000 row fails."""
     import ray
 
     from mace.baselines.expert import expert_task
@@ -85,20 +100,17 @@ def run(root_arg: str) -> int:
             suite.setdefault(t.id, t)
     task = suite[TEMPLATE]
     design = expert_task(config_rtl=task.expert_config_rtl or None)
-    commit = subprocess.run(["git", "-C", str(REPO), "rev-parse", "--short", "HEAD"], capture_output=True,
-                            text=True).stdout.strip()
-    blank = {"stage": "control", "region": "", "operator": "", "subtype": "", "line": "", "original": "",
-             "mutated": "", "old_failed_program": ""}
-    items = [({"id": "M000", **blank}, (2, 2)), ({"id": "M000-1x1", **blank}, (1, 1))]
-    items += [(m, (2, 2)) for m in affected()]
-    done = {r["id"] for r in rows_of(RESULTS)}
+    # A copy without .git (a VM's git archive) names its commit in MACE_COMMIT.
+    commit = os.environ.get("MACE_COMMIT") or subprocess.run(
+        ["git", "-C", str(REPO), "rev-parse", "--short", "HEAD"], capture_output=True, text=True).stdout.strip()
+    done = {r["id"] for r in rows_of(results)}
     print(f"{len(items)} rows, {len(done)} done", flush=True)
     ray.init(address="local", resources={"openpiton": 1}, include_dashboard=False)
     try:
-        for m, mesh in items:
+        for m, mesh, workloads in items:
             if m["id"] in done:
                 continue
-            spec = dataclasses.replace(task.spec(), workloads=PROGRAMS, workload_args=(), openpiton_tests=True,
+            spec = dataclasses.replace(task.spec(), workloads=workloads, workload_args=(), openpiton_tests=True,
                                        target_mesh=mesh)
             programs = gate(spec, mesh)
             if m["id"].startswith("M000"):
@@ -145,8 +157,8 @@ def run(root_arg: str) -> int:
                 clear_build_cache(root)
             row.update(utc=datetime.now(timezone.utc).strftime("%F %T"), commit=commit,
                        wall_s=round(time.monotonic() - started, 1))
-            new = not RESULTS.exists()
-            with open(RESULTS, "a", newline="") as fh:
+            new = not results.exists()
+            with open(results, "a", newline="") as fh:
                 writer = csv.DictWriter(fh, fieldnames=FIELDS)
                 if new:
                     writer.writeheader()
