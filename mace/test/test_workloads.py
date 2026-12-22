@@ -27,11 +27,12 @@ class TestComputeChecksums:
         want = hashlib.sha256(b"int main() { return 0; }\n").hexdigest()
         assert got == {"a.c": want}
 
-    def test_only_c_files_are_included(self, tmp_path):
+    def test_only_c_and_assembly_files_are_included(self, tmp_path):
         _write(tmp_path, "a.c", "x")
+        _write(tmp_path, "b.S", "x")
         _write(tmp_path, "CHECKSUMS", "irrelevant")
         _write(tmp_path, "notes.txt", "irrelevant")
-        assert list(workloads.compute_checksums(tmp_path)) == ["a.c"]
+        assert list(workloads.compute_checksums(tmp_path)) == ["a.c", "b.S"]
 
     def test_empty_dir_is_empty(self, tmp_path):
         assert workloads.compute_checksums(tmp_path) == {}
@@ -100,8 +101,11 @@ class TestRealWorkloads:
         names = set(workloads.compute_checksums())
         assert names == {
             "barrier_atomic.c", "matmul.c", "matmul_scaled.c", "producer_consumer.c", "scatter_gather.c",
-            "stale_lines.c",
+            "stale_lines.c", "pico_tile_stores.S", "pico_tile_amo.S",
         }
+
+    def test_mace_s_own_programs_are_in_the_directory(self):
+        assert set(workloads.MACE_PROGRAMS) <= set(workloads.compute_checksums())
 
 
 class TestGatePrograms:
@@ -134,9 +138,13 @@ class TestOpenPitonTests:
     SPEC = MaceSpec(core="pico", workloads=("addi.S",), objective="o", target_mesh=(2, 2))
     PICO = PitonConfig(core="pico", x_tiles=2, y_tiles=2)
 
-    def test_a_pico_mesh_runs_them_after_the_gate_workloads(self):
+    def test_a_pico_mesh_runs_them_after_the_gate_workloads_then_the_tile_tests(self):
         expected = tuple(t for t in workloads.OPENPITON_PICO_TESTS if t != "addi.S")
-        assert workloads.gate_programs(self.SPEC, self.PICO) == ("addi.S", *expected)
+        assert workloads.gate_programs(self.SPEC, self.PICO) == ("addi.S", *expected, *workloads.PICO_TILE_TESTS)
+
+    def test_one_tile_runs_no_tile_tests(self):
+        tests = workloads.openpiton_tests(self.SPEC, PitonConfig(core="pico"))
+        assert not set(workloads.PICO_TILE_TESTS) & set(tests)
 
     def test_a_gate_workload_among_them_runs_once(self):
         assert workloads.gate_programs(self.SPEC, self.PICO).count("addi.S") == 1

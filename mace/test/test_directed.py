@@ -553,6 +553,21 @@ class TestTestTask:
         assert [s["tag"] for s in seen] == [f"{tag}a1", f"{tag}a2"]
 
 
+class TestGateRoots:
+    def test_mace_s_own_programs_run_from_the_workloads_directory_whatever_the_run_s_root(self, monkeypatch):
+        monkeypatch.setattr("mace.integrator._rtl_session", lambda *args, **kwargs: (reply("changed"), ""))
+        node = Node()
+        task = Task(id="r", deps=(), kind="rtl", spec="fix it")
+        (result,) = _run_batch(
+            [node], make_spec(openpiton_tests=True), [task], FakeLLM([]), (), "/diags", "run1", 0,
+            options=LoopOptions(rtl_edits=True, task_prompts=False),
+        )
+        roots = {args[1]: kwargs["asm_diag_root"] for args, kwargs in node.run.calls}
+        assert result.passed is True
+        assert roots["pico_tile_stores.S"] == roots["pico_tile_amo.S"] == str(WORKLOADS_DIR)
+        assert roots["sh.S"] == roots["addi.S"] == "/diags"
+
+
 class TestInheritedTests:
     def rtl(self, deps=("t",)):
         return Task(id="r", deps=deps, kind="rtl", spec="fix the load")

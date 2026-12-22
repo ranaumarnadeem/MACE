@@ -1,6 +1,6 @@
-"""mace.workloads -- frozen gate C programs and their integrity check.
+"""mace.workloads -- frozen gate programs and their integrity check.
 
-These .c files are the loop's pass/fail oracle (see mace.spec.MaceSpec.
+These .c and .S files are the loop's pass/fail oracle (see mace.spec.MaceSpec.
 workloads): whether the design under test still "works" is decided entirely
 by whether building and running one comes back with verdict == "pass". An
 agent that could edit its own oracle could make every task look like it
@@ -46,7 +46,9 @@ instruction, from piton/verif/diag/assembly/riscv/pico in the checkout
 what they add: of 40 seeded faults, the five programs the pico tasks name
 killed 12, and those five with the other 36 tests 23. None of the
 OPENPITON_PICO_TESTS checks a stored value or runs an atomic instruction
-(results/reframe/gate_ablation/mutation_pico_README.md).
+(results/reframe/gate_ablation/mutation_pico_README.md), so a mesh also runs
+this directory's :data:`PICO_TILE_TESTS`, in which each tile stores and
+updates only words of its own.
 """
 
 from __future__ import annotations
@@ -95,17 +97,27 @@ OPENPITON_PICO_ONE_TILE_TESTS = (
     "amoadd_w.S", "amoand_w.S", "amomax_w.S", "amomaxu_w.S", "amomin_w.S", "amominu_w.S", "amoor_w.S",
     "amoswap_w.S", "amoxor_w.S", "sb.S", "sh.S", "sw.S",
 )
+# MACE's stores and atomics for a PicoRV32 mesh, in this directory. A tile has
+# no ID register, so each takes a slot number from a shared counter with
+# amoadd.w and works only in its own 64-byte slot.
+PICO_TILE_TESTS = ("pico_tile_stores.S", "pico_tile_amo.S")
+# Programs the gate adds by itself. They live in this directory, whatever
+# asm_diag_root a run passes.
+MACE_PROGRAMS = (COHERENCE_PROGRAM, *PICO_TILE_TESTS)
 
 
 def openpiton_tests(spec: MaceSpec, config: PitonConfig) -> tuple[str, ...]:
-    """OpenPiton's own tests that *config* runs after *spec*'s gate
-    workloads: the PicoRV32 tests for a PicoRV32 design, unless the spec turns
-    them off; none for another core."""
+    """The instruction tests that *config* runs after *spec*'s gate
+    workloads, unless the spec turns them off: for a PicoRV32 design,
+    OpenPiton's own tests, then on a mesh :data:`PICO_TILE_TESTS`; none for
+    another core."""
     if config.core != "pico" or config.sys != "manycore" or not spec.openpiton_tests:
         return ()
     tests = OPENPITON_PICO_TESTS
     if config.num_tiles == 1:
         tests = tuple(sorted(tests + OPENPITON_PICO_ONE_TILE_TESTS))
+    else:
+        tests = (*tests, *PICO_TILE_TESTS)
     return tuple(t for t in tests if t not in spec.workloads)
 
 
@@ -122,10 +134,11 @@ def gate_programs(spec: MaceSpec, config: PitonConfig) -> tuple[str, ...]:
 
 
 def compute_checksums(workloads_dir: Path = WORKLOADS_DIR) -> dict[str, str]:
-    """sha256 of every ``*.c`` file in *workloads_dir*, by filename."""
+    """sha256 of every ``*.c`` and ``*.S`` file in *workloads_dir*, by filename."""
     return {
         p.name: hashlib.sha256(p.read_bytes()).hexdigest()
-        for p in sorted(workloads_dir.glob("*.c"))
+        for p in sorted(workloads_dir.iterdir())
+        if p.suffix in (".c", ".S")
     }
 
 
@@ -149,7 +162,7 @@ def read_checksums(checksums_file: Path = CHECKSUMS_FILE) -> dict[str, str]:
 def verify_checksums(
     workloads_dir: Path = WORKLOADS_DIR, checksums_file: Path = CHECKSUMS_FILE
 ) -> None:
-    """Raise if any ``*.c`` file's content doesn't match CHECKSUMS.
+    """Raise if any ``*.c`` or ``*.S`` file's content doesn't match CHECKSUMS.
 
     Also raises if a file is missing from CHECKSUMS or CHECKSUMS names a
     file that isn't there -- either one means the two have drifted, which
