@@ -1,0 +1,27 @@
+id,class,reason,region,operator,line,original,mutated
+M068,"exercised, not tested","store address is base minus offset; the programs run sw, always with offset 0",load_store,arith,1944,reg_op1 <= reg_op1 + decoded_imm;,reg_op1 <= reg_op1 - decoded_imm;
+M022,not exercised,"bge decode: also takes blt, bltu, and bgeu, and no program runs any of the four",decode,and_or,1072,instr_bge   <= is_beq_bne_blt_bge_bltu_bgeu && mem_rdata_q[14:12] == 3'b101;,instr_bge   <= is_beq_bne_blt_bge_bltu_bgeu || mem_rdata_q[14:12] == 3'b101;
+M023,not exercised,"bgeu decode: also takes blt and bltu, and no program runs any of the three",decode,and_or,1074,instr_bgeu  <= is_beq_bne_blt_bge_bltu_bgeu && mem_rdata_q[14:12] == 3'b111;,instr_bgeu  <= is_beq_bne_blt_bge_bltu_bgeu || mem_rdata_q[14:12] == 3'b111;
+M026,not exercised,xor decode: no program runs xor,decode,relation,1140,instr_xor   <= is_alu_reg_reg && mem_rdata_q[14:12] == 3'b100 && mem_rdata_q[31:25] == 7'b0000000;,instr_xor   <= is_alu_reg_reg && mem_rdata_q[14:12] == 3'b100 && mem_rdata_q[31:25] != 7'b0000000;
+M030,not exercised,ecall and ebreak decode: no program runs them,decode,negation,1153,instr_ecall_ebreak <= ((mem_rdata_q[6:0] == 7'b1110011 && !mem_rdata_q[31:21] && !mem_rdata_q[19:7]) ||,instr_ecall_ebreak <= ((mem_rdata_q[6:0] == 7'b1110011 && !mem_rdata_q[31:21] && mem_rdata_q[19:7]) ||
+M039,not exercised,sub: no program runs it,alu,arith,1308,alu_add_sub = instr_sub ? reg_op1 - reg_op2 : reg_op1 + reg_op2;,alu_add_sub = instr_sub ? reg_op1 + reg_op2 : reg_op1 + reg_op2;
+M041,not exercised,"signed less-than for blt, bge, slt, and slti: no program runs them",alu,relation,1310,alu_lts = $signed(reg_op1) < $signed(reg_op2);,alu_lts = $signed(reg_op1) >= $signed(reg_op2);
+M042,not exercised,"bgeu, an unsigned branch: no program runs it",branch,negation,1328,alu_out_0 = !alu_ltu;,alu_out_0 = alu_ltu;
+M044,not exercised,"and, andi: no program runs them",alu,and_or,1346,instr_andi || instr_and:,instr_andi && instr_and:
+M052,not exercised,cycle and instruction counters: no program reads them,control,condition,1495,if (ENABLE_COUNTERS) begin,if (!(ENABLE_COUNTERS)) begin
+M053,not exercised,cycle counter: no program reads it,control,arith,1496,count_cycle <= resetn ? count_cycle + 1 : 0;,count_cycle <= resetn ? count_cycle - 1 : 0;
+M064,not exercised,shifts: no program runs them,shift,relation,1910,end else if (TWO_STAGE_SHIFT && reg_sh >= 4) begin,end else if (TWO_STAGE_SHIFT && reg_sh < 4) begin
+M087,not exercised,"mulh, mulhsu, and mulhu give wrong results and no program runs them; mul stays correct and takes 3 more steps",multiplier,arith,2348,mul_counter <= mul_counter - STEPS_AT_ONCE;,mul_counter <= mul_counter + STEPS_AT_ONCE;
+M092,not exercised,divider: no gate program divides,divider,relation,2493,if (resetn && pcpi_valid && !pcpi_ready && pcpi_insn[6:0] == 7'b0110011 && pcpi_insn[31:25] == 7'b0000001) begin,if (resetn && pcpi_valid && !pcpi_ready && pcpi_insn[6:0] != 7'b0110011 && pcpi_insn[31:25] == 7'b0000001) begin
+M094,not exercised,divider: no gate program divides,divider,negation,2518,if (!resetn) begin,if (resetn) begin
+M095,not exercised,divider: no gate program divides,divider,condition,2521,if (start) begin,if (!(start)) begin
+M097,not exercised,divider: no gate program divides,divider,and_or,2525,outsign <= (instr_div && (pcpi_rs1[31] != pcpi_rs2[31]) && |pcpi_rs2) || (instr_rem && pcpi_rs1[31]);,outsign <= (instr_div || (pcpi_rs1[31] != pcpi_rs2[31]) && |pcpi_rs2) || (instr_rem && pcpi_rs1[31]);
+M098,not exercised,divider: no gate program divides,divider,negation,2529,if (!quotient_msk && running) begin,if (quotient_msk && running) begin
+M099,not exercised,divider: no gate program divides,divider,condition,2547,if (divisor <= dividend) begin,if (!(divisor <= dividend)) begin
+M100,not exercised,divider: no gate program divides,divider,arith,2548,dividend <= dividend - divisor;,dividend <= dividend + divisor;
+M011,hidden by the simulator,"drops the reset of mem_state; Verilator starts every register at 0, the reset value",memory_interface,negation,586,if (!resetn),if (resetn)
+M010,cannot change results,"last_mem_valid feeds only compressed-ISA logic, which is off",memory_interface,negation,415,last_mem_valid <= mem_valid && !mem_ready;,last_mem_valid <= mem_valid && mem_ready;
+M015,cannot change results,the mem_instr output is not connected in the tile,memory_interface,and_or,605,mem_instr <= mem_do_prefetch || mem_do_rinst;,mem_instr <= mem_do_prefetch && mem_do_rinst;
+M017,cannot change results,the mem_instr output is not connected in the tile,memory_interface,constant,617,mem_instr <= 0;,mem_instr <= 1;
+M058,cannot change results,"in the ld_rs2 state, which the core enters only without the dual-port register file",control,constant,1853,pcpi_valid <= 0;,pcpi_valid <= 1;
+M086,cannot change results,"mul takes 2 more steps and gives the same result; mulh, mulhsu, and mulhu are untouched",multiplier,arith,2340,mul_counter <= (instr_any_mulh ? 63 - STEPS_AT_ONCE : 31 - STEPS_AT_ONCE);,mul_counter <= (instr_any_mulh ? 63 - STEPS_AT_ONCE : 31 + STEPS_AT_ONCE);
