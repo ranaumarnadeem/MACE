@@ -169,4 +169,30 @@ The tile-0 verdicts come from the transcripts of the full-mask runs; no tile-0 r
 - The laptop slept for about an hour during M099. The recorded times leave the sleep out.
 - No fault touched `piton/verif/` or a gate program, and `picorv32.v` was restored after each mutant.
 
-Files: `mutation_pico_mutants.csv` (all 100 mutants: file, line, original, mutated, rank), `mutation_pico.csv` (one row per mutant run), `mutation_pico_summary.csv` (counts, scores, and intervals per region and operator), `mutation_pico_survivors.csv` (class and reason per survivor), `mutation_pico_isa.csv` (one row per survivor rerun with the instruction tests), `mutation_pico_isa_programs.json` (the programs and their verdicts on the unmutated design), `mutation_pico_left_out.csv` (the 8 programs left out, on one tile), `mutation_pico_unseen.csv` (the 40 unseen mutants and the three controls).
+## The gate with the store tests on one tile
+
+Date: 2026-12-22  
+Commit: 770d651  
+Command (in WSL, from the repo root): `MAKEFLAGS=-j1 python scripts/reframe/mutation_pico_one_tile.py --piton-root ~/runs/mace/openpiton-val`  
+Counts: `python scripts/reframe/mutation_pico_one_tile.py --summary`
+
+The re-check of the accepted designs (`pico_recheck_README.md`) found that `sb.S`, `sh.S`, `sw.S`, `amoand_w.S`, and `amominu_w.S` store to words that every tile shares. Commit 04b726e moved them into `OPENPITON_PICO_ONE_TILE_TESTS`, so a 2x2 gate now runs the five programs and 36 of the 41 tests. The rest keep their order, so a mutant that another program failed first keeps its result. One of the moved tests had failed four mutants first: M068 (`sb.S`, among the 60) and M013, M071, and M072 (`amoand_w.S`, among the 40). This run sent each through MACE's own gate path with the new 2x2 gate.
+
+Two controls passed first: the unmutated design on 2x2 with its 41 programs, and on 1x1 with all 53, the 12 one-tile tests among them.
+
+All four mutants survived.
+
+| Mutants | Killed with the 41 tests | Killed with the 36 | Score now | 95% interval now |
+|---|---|---|---|---|
+| The 60 | 51 | 50 | 83.3% | 72.0% to 90.7% |
+| The 40 | 26 | 23 | 57.5% | 42.2% to 71.5% |
+| All 100 | 77 | 73 | 73.0% | 63.6% to 80.7% |
+
+Without the mutants that cannot change a result, the scores are 50 of 55 (90.9%, 80.4% to 96.1%) on the 60 and 23 of 31 (74.2%, 56.8% to 86.3%) on the 40. The five-program scores do not change.
+
+M068 subtracts the immediate from a store's address (line 1944, `cpu_state_stmem`). M071 and M072 invert two conditions of the atomic state (lines 1961 and 1970, `cpu_state_amo`). M013 inverts the condition under which the memory interface latches a look-ahead address (line 593). None of the 41 programs a 2x2 gate now runs checks a value it stored or runs an atomic instruction. Each test's pass macro writes to the console address, and no test reads that address back. A 1x1 gate still runs all 12 one-tile tests.
+
+- The laptop slept for about 1 h 40 min during M013. The recorded times leave the sleep out.
+- Other jobs used the laptop at the same time. A mutant took 313 to 656 s.
+
+Files: `mutation_pico_mutants.csv` (all 100 mutants: file, line, original, mutated, rank), `mutation_pico.csv` (one row per mutant run), `mutation_pico_summary.csv` (counts, scores, and intervals per region and operator), `mutation_pico_survivors.csv` (class and reason per survivor), `mutation_pico_isa.csv` (one row per survivor rerun with the instruction tests), `mutation_pico_isa_programs.json` (the programs and their verdicts on the unmutated design), `mutation_pico_left_out.csv` (the 8 programs left out, on one tile), `mutation_pico_unseen.csv` (the 40 unseen mutants and the three controls), `mutation_pico_one_tile.csv` (the four mutants rerun with the store tests on one tile, and the two controls).

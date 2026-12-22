@@ -1,0 +1,7 @@
+id,stage,region,operator,line,original,mutated,old_failed_program,mesh,programs,utc,commit,build_ok,build_s,status,programs_run,failed_program,fail_verdict,fail_good_tiles,fail_timeout_slots,fail_bad_slots,fail_reason,wall_s
+M000,control,,,,,,,2x2,41,2026-12-22 15:38:02,770d651,True,300.1,survived,41,,,,,,,380.6
+M000-1x1,control,,,,,,,1x1,53,2026-12-22 15:41:09,770d651,True,121.9,survived,53,,,,,,,176.0
+M068,isa,load_store,arith,1944,reg_op1 <= reg_op1 + decoded_imm;,reg_op1 <= reg_op1 - decoded_imm;,sb.S,2x2,41,2026-12-22 15:46:45,770d651,True,240.4,survived,41,,,,,,,312.9
+M013,unseen,memory_interface,condition,593,if (mem_la_read || mem_la_write) begin,if (!(mem_la_read || mem_la_write)) begin,amoand_w.S,2x2,41,2026-12-22 17:35:48,770d651,True,248.9,survived,41,,,,,,,420.8
+M071,unseen,load_store,condition,1961,if (!mem_do_wdata) begin,if (!(!mem_do_wdata)) begin,amoand_w.S,2x2,41,2026-12-22 17:47:22,770d651,True,470.9,survived,41,,,,,,,655.8
+M072,unseen,load_store,negation,1970,if (!mem_do_prefetch && mem_done) begin,if (mem_do_prefetch && mem_done) begin,amoand_w.S,2x2,41,2026-12-22 17:58:59,770d651,True,477.1,survived,41,,,,,,,655.5
