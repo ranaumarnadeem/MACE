@@ -1,0 +1,1081 @@
+{
+ "made": "2026-12-22 10:02:08",
+ "designs": 54,
+ "items": [
+  {
+   "item": "C-4x4",
+   "kind": "clean",
+   "task": "pico-4x4-addi",
+   "mesh": [
+    4,
+    4
+   ],
+   "defines": [
+    "CONFIG_DISABLE_BIST_CLEAR",
+    "MINIMAL_MONITORING"
+   ],
+   "fault": false,
+   "diff": "",
+   "control": [
+    "addi.S"
+   ],
+   "designs": [
+    "08535834f5"
+   ],
+   "records": 43,
+   "tasks": [
+    "pico-4x4-addi"
+   ],
+   "methods": [
+    "mace",
+    "no_fast_path",
+    "no_gate_pass_ends_run",
+    "no_narrowing",
+    "no_plan_check",
+    "no_raw_evidence",
+    "no_reuse",
+    "no_triage",
+    "one_checkout",
+    "retry_agent"
+   ]
+  },
+  {
+   "item": "C-4x2",
+   "kind": "clean",
+   "task": "pico-4x2-addi-nohint",
+   "mesh": [
+    4,
+    2
+   ],
+   "defines": [
+    "CONFIG_DISABLE_BIST_CLEAR",
+    "MINIMAL_MONITORING"
+   ],
+   "fault": false,
+   "diff": "",
+   "control": [
+    "addi.S"
+   ],
+   "designs": [
+    "1177ef79f9",
+    "797f832192"
+   ],
+   "records": 45,
+   "tasks": [
+    "pico-4x2-addi",
+    "pico-4x2-addi-nohint"
+   ],
+   "methods": [
+    "expert",
+    "mace",
+    "no_fast_path",
+    "no_gate_pass_ends_run",
+    "no_narrowing",
+    "no_plan_check",
+    "no_raw_evidence",
+    "no_reuse",
+    "no_triage",
+    "one_checkout",
+    "retry_agent"
+   ]
+  },
+  {
+   "item": "C-2x2",
+   "kind": "clean",
+   "task": "pico-2x2-srai-rtlfault",
+   "mesh": [
+    2,
+    2
+   ],
+   "defines": [
+    "CONFIG_DISABLE_BIST_CLEAR",
+    "MINIMAL_MONITORING"
+   ],
+   "fault": false,
+   "diff": "",
+   "control": [
+    "addi.S",
+    "beq.S",
+    "bgeu.S",
+    "jal.S",
+    "lw.S",
+    "mul.S",
+    "mulhsu.S",
+    "sh.S",
+    "srai.S"
+   ],
+   "designs": [
+    "057c5325de",
+    "12542fb2a1",
+    "1f1da7a90a",
+    "270ad1373e",
+    "2c9e34a2ad",
+    "312dcea278",
+    "359c6c71c0",
+    "470334a1c9",
+    "5a9d6a2a64",
+    "5d1c835af2",
+    "670ee79923",
+    "7955526e44",
+    "9de900f931",
+    "b1e0abd515",
+    "ba8f1c39cc",
+    "e79c3a93dd",
+    "eef027e988",
+    "ef0b6574ab",
+    "f6314c39e3",
+    "fc0d0b97db"
+   ],
+   "records": 311,
+   "tasks": [
+    "pico-2x2-addi",
+    "pico-2x2-addi-nohint",
+    "pico-2x2-addi-rtlfault",
+    "pico-2x2-addi-rtlfault-nohint",
+    "pico-2x2-beq",
+    "pico-2x2-beq-rtlfault",
+    "pico-2x2-bgeu-rtlfault",
+    "pico-2x2-jal",
+    "pico-2x2-jal-rtlfault",
+    "pico-2x2-lw",
+    "pico-2x2-lw-nohint",
+    "pico-2x2-lw-rtlfault",
+    "pico-2x2-lw-twofault",
+    "pico-2x2-mul",
+    "pico-2x2-mul-rtlfault",
+    "pico-2x2-mulhsu-rtlbug",
+    "pico-2x2-sh-rtlbug",
+    "pico-2x2-sh-rtlfault",
+    "pico-2x2-srai-rtlbug",
+    "pico-2x2-srai-rtlfault"
+   ],
+   "methods": [
+    "expert",
+    "expert_clean",
+    "mace",
+    "no_fast_path",
+    "no_gate_pass_ends_run",
+    "no_narrowing",
+    "no_plan_check",
+    "no_raw_evidence",
+    "no_reuse",
+    "no_triage",
+    "one_checkout",
+    "retry_agent",
+    "seeded_crossbar",
+    "seeded_drop_bist",
+    "seeded_fpga_synth",
+    "seeded_retry_crossbar",
+    "seeded_retry_drop_bist",
+    "seeded_retry_fpga_synth"
+   ]
+  },
+  {
+   "item": "C-2x2-pico_core",
+   "kind": "clean",
+   "task": "pico-2x2-jal",
+   "mesh": [
+    2,
+    2
+   ],
+   "defines": [
+    "CONFIG_DISABLE_BIST_CLEAR",
+    "MINIMAL_MONITORING",
+    "PICO_CORE"
+   ],
+   "fault": false,
+   "diff": "",
+   "control": [
+    "jal.S"
+   ],
+   "designs": [
+    "7955526e44"
+   ],
+   "records": 2,
+   "tasks": [
+    "pico-2x2-jal"
+   ],
+   "methods": [
+    "mace"
+   ]
+  },
+  {
+   "item": "R-0cce235324",
+   "kind": "rtl",
+   "task": "pico-2x2-addi-rtlfault",
+   "mesh": [
+    2,
+    2
+   ],
+   "defines": [
+    "CONFIG_DISABLE_BIST_CLEAR",
+    "MINIMAL_MONITORING"
+   ],
+   "fault": true,
+   "diff": "--- a/piton/design/chip/tile/pico/rtl/picorv32.v\n+++ b/piton/design/chip/tile/pico/rtl/picorv32.v\n@@ -386,7 +386,8 @@\n \n \twire [31:0] mem_rdata_latched_noshuffle;\n \twire [31:0] mem_rdata_latched;\n-\n+\twire mem_readyx;\n+\tassign mem_readyx = mem_ready;\n \twire mem_la_use_prefetched_high_word = COMPRESSED_ISA && mem_la_firstword && prefetched_high_word && !clear_prefetched_high_word;\n \tassign mem_xfer = (mem_valid && mem_readyx) || (mem_la_use_prefetched_high_word && mem_do_rinst);\n \n",
+   "control": [
+    "addi.S"
+   ],
+   "designs": [
+    "0cce235324"
+   ],
+   "records": 4,
+   "tasks": [
+    "pico-2x2-addi-rtlfault"
+   ],
+   "methods": [
+    "mace_rtl"
+   ]
+  },
+  {
+   "item": "R-177c5fc35b",
+   "kind": "rtl",
+   "task": "pico-2x2-mulhsu-rtlbug",
+   "mesh": [
+    2,
+    2
+   ],
+   "defines": [
+    "CONFIG_DISABLE_BIST_CLEAR",
+    "MINIMAL_MONITORING"
+   ],
+   "fault": true,
+   "diff": "--- a/piton/design/chip/tile/pico/rtl/picorv32.v\n+++ b/piton/design/chip/tile/pico/rtl/picorv32.v\n@@ -2262,7 +2262,7 @@\n \twire instr_any_mul = |{instr_mul, instr_mulh, instr_mulhsu, instr_mulhu};\n \twire instr_any_mulh = |{instr_mulh, instr_mulhsu, instr_mulhu};\n \twire instr_rs1_signed = |{instr_mulh, instr_mulhsu};\n-\twire instr_rs2_signed = |{instr_mulh, instr_mulhsu};\n+\twire instr_rs2_signed = instr_mulh;\n \n \treg pcpi_wait_q;\n \twire mul_start = pcpi_wait && !pcpi_wait_q;\n",
+   "control": [
+    "mulhsu.S"
+   ],
+   "designs": [
+    "177c5fc35b"
+   ],
+   "records": 4,
+   "tasks": [
+    "pico-2x2-mulhsu-rtlbug"
+   ],
+   "methods": [
+    "mace_rtl_test"
+   ]
+  },
+  {
+   "item": "R-1a1ddb76c4",
+   "kind": "rtl",
+   "task": "pico-2x2-addi-rtlfault",
+   "mesh": [
+    2,
+    2
+   ],
+   "defines": [
+    "CONFIG_DISABLE_BIST_CLEAR",
+    "MINIMAL_MONITORING"
+   ],
+   "fault": true,
+   "diff": "--- a/piton/design/chip/tile/pico/rtl/picorv32.v\n+++ b/piton/design/chip/tile/pico/rtl/picorv32.v\n@@ -387,6 +387,8 @@\n \twire [31:0] mem_rdata_latched_noshuffle;\n \twire [31:0] mem_rdata_latched;\n \n+\twire mem_readyx;\n+\tassign mem_readyx = mem_ready;\n \twire mem_la_use_prefetched_high_word = COMPRESSED_ISA && mem_la_firstword && prefetched_high_word && !clear_prefetched_high_word;\n \tassign mem_xfer = (mem_valid && mem_readyx) || (mem_la_use_prefetched_high_word && mem_do_rinst);\n \n",
+   "control": [
+    "addi.S"
+   ],
+   "designs": [
+    "1a1ddb76c4"
+   ],
+   "records": 4,
+   "tasks": [
+    "pico-2x2-addi-rtlfault"
+   ],
+   "methods": [
+    "mace_rtl_defs"
+   ]
+  },
+  {
+   "item": "R-20625cb401",
+   "kind": "rtl",
+   "task": "pico-2x2-mul-rtlfault",
+   "mesh": [
+    2,
+    2
+   ],
+   "defines": [
+    "CONFIG_DISABLE_BIST_CLEAR",
+    "MINIMAL_MONITORING"
+   ],
+   "fault": true,
+   "diff": "--- a/piton/design/chip/tile/pico/rtl/picorv32.v\n+++ b/piton/design/chip/tile/pico/rtl/picorv32.v\n@@ -192,6 +192,9 @@\n \tassign pcpi_rs2 = reg_op2;\n \n \twire [31:0] next_pc;\n+\n+\twire pcpi_mul_rdy;\n+\tassign pcpi_mul_rdy = pcpi_mul_ready;\n \n     reg        resetn;\n     reg        booted;\n",
+   "control": [
+    "mul.S"
+   ],
+   "designs": [
+    "20625cb401"
+   ],
+   "records": 2,
+   "tasks": [
+    "pico-2x2-mul-rtlfault"
+   ],
+   "methods": [
+    "mace_rtl"
+   ]
+  },
+  {
+   "item": "R-264cbd26a3",
+   "kind": "rtl",
+   "task": "pico-2x2-bgeu-rtlfault",
+   "mesh": [
+    2,
+    2
+   ],
+   "defines": [
+    "CONFIG_DISABLE_BIST_CLEAR",
+    "MINIMAL_MONITORING"
+   ],
+   "fault": true,
+   "diff": "--- a/piton/design/chip/tile/pico/rtl/picorv32.v\n+++ b/piton/design/chip/tile/pico/rtl/picorv32.v\n@@ -697,6 +697,7 @@\n \treg is_slti_blt_slt;\n \treg is_sltiu_bltu_sltu;\n \treg is_beq_bne_blt_bge_bltu_bgeu;\n+\twire is_beq_bne_blt_bge_bltu_bgu = is_beq_bne_blt_bge_bltu_bgeu;\n \treg is_lbu_lhu_lw;\n \treg is_alu_reg_imm;\n \treg is_alu_reg_reg;\n",
+   "control": [
+    "bgeu.S"
+   ],
+   "designs": [
+    "264cbd26a3"
+   ],
+   "records": 2,
+   "tasks": [
+    "pico-2x2-bgeu-rtlfault"
+   ],
+   "methods": [
+    "mace_rtl"
+   ]
+  },
+  {
+   "item": "R-35b0dbcc23",
+   "kind": "rtl",
+   "task": "pico-2x2-addi-rtlfault",
+   "mesh": [
+    2,
+    2
+   ],
+   "defines": [
+    "CONFIG_DISABLE_BIST_CLEAR",
+    "MINIMAL_MONITORING"
+   ],
+   "fault": true,
+   "diff": "--- a/piton/design/chip/tile/pico/rtl/picorv32.v\n+++ b/piton/design/chip/tile/pico/rtl/picorv32.v\n@@ -386,6 +386,7 @@\n \n \twire [31:0] mem_rdata_latched_noshuffle;\n \twire [31:0] mem_rdata_latched;\n+\twire mem_readyx = mem_ready;\n \n \twire mem_la_use_prefetched_high_word = COMPRESSED_ISA && mem_la_firstword && prefetched_high_word && !clear_prefetched_high_word;\n \tassign mem_xfer = (mem_valid && mem_readyx) || (mem_la_use_prefetched_high_word && mem_do_rinst);\n",
+   "control": [
+    "addi.S"
+   ],
+   "designs": [
+    "35b0dbcc23"
+   ],
+   "records": 2,
+   "tasks": [
+    "pico-2x2-addi-rtlfault"
+   ],
+   "methods": [
+    "mace_rtl"
+   ]
+  },
+  {
+   "item": "R-3bcad5431e",
+   "kind": "rtl",
+   "task": "pico-2x2-addi-rtlfault",
+   "mesh": [
+    2,
+    2
+   ],
+   "defines": [
+    "CONFIG_DISABLE_BIST_CLEAR",
+    "MINIMAL_MONITORING"
+   ],
+   "fault": true,
+   "diff": "--- a/piton/design/chip/tile/pico/rtl/picorv32.v\n+++ b/piton/design/chip/tile/pico/rtl/picorv32.v\n@@ -386,9 +386,10 @@\n \n \twire [31:0] mem_rdata_latched_noshuffle;\n \twire [31:0] mem_rdata_latched;\n+\twire mem_readyx;\n \n \twire mem_la_use_prefetched_high_word = COMPRESSED_ISA && mem_la_firstword && prefetched_high_word && !clear_prefetched_high_word;\n-\tassign mem_xfer = (mem_valid && mem_readyx) || (mem_la_use_prefetched_high_word && mem_do_rinst);\n+\tassign mem_xfer = (mem_valid && mem_ready) || (mem_la_use_prefetched_high_word && mem_do_rinst);\n \n \twire mem_busy = |{mem_do_prefetch, mem_do_rinst, mem_do_rdata, mem_do_wdata};\n \twire mem_done = resetn && ((mem_xfer && |mem_state && (mem_do_rinst || mem_do_rdata || mem_do_wdata)) || (&mem_state && mem_do_rinst)) &&\n",
+   "control": [
+    "addi.S"
+   ],
+   "designs": [
+    "3bcad5431e"
+   ],
+   "records": 1,
+   "tasks": [
+    "pico-2x2-addi-rtlfault"
+   ],
+   "methods": [
+    "mace_rtl"
+   ]
+  },
+  {
+   "item": "R-404df9f30d",
+   "kind": "rtl",
+   "task": "pico-2x2-lw-rtlfault",
+   "mesh": [
+    2,
+    2
+   ],
+   "defines": [
+    "CONFIG_DISABLE_BIST_CLEAR",
+    "MINIMAL_MONITORING"
+   ],
+   "fault": true,
+   "diff": "--- a/piton/design/chip/tile/pico/rtl/picorv32.v\n+++ b/piton/design/chip/tile/pico/rtl/picorv32.v\n@@ -1075,7 +1075,7 @@\n \n \t\t\tinstr_lb    <= is_lb_lh_lw_lbu_lhu && mem_rdata_q[14:12] == 3'b000;\n \t\t\tinstr_lh    <= is_lb_lh_lw_lbu_lhu && mem_rdata_q[14:12] == 3'b001;\n-\t\t\tinstr_lw    <= is_lb_lh_lw_lbu_lh && mem_rdata_q[14:12] == 3'b010;\n+\t\t\tinstr_lw    <= is_lb_lh_lw_lbu_lhu && mem_rdata_q[14:12] == 3'b010;\n \t\t\tinstr_lbu   <= is_lb_lh_lw_lbu_lhu && mem_rdata_q[14:12] == 3'b100;\n \t\t\tinstr_lhu   <= is_lb_lh_lw_lbu_lhu && mem_rdata_q[14:12] == 3'b101;\n \n",
+   "control": [
+    "lw.S"
+   ],
+   "designs": [
+    "404df9f30d"
+   ],
+   "records": 10,
+   "tasks": [
+    "pico-2x2-lw-rtlfault"
+   ],
+   "methods": [
+    "mace_rtl",
+    "retry_agent_rtl"
+   ]
+  },
+  {
+   "item": "R-45f25f33dd",
+   "kind": "rtl",
+   "task": "pico-2x2-srai-rtlbug",
+   "mesh": [
+    2,
+    2
+   ],
+   "defines": [
+    "CONFIG_DISABLE_BIST_CLEAR",
+    "MINIMAL_MONITORING"
+   ],
+   "fault": true,
+   "diff": "--- a/piton/design/chip/tile/pico/rtl/picorv32.v\n+++ b/piton/design/chip/tile/pico/rtl/picorv32.v\n@@ -1912,7 +1912,7 @@\n \t\t\t\t\tcase (1'b1)\n \t\t\t\t\t\tinstr_slli || instr_sll: reg_op1 <= reg_op1 << 4;\n \t\t\t\t\t\tinstr_srli || instr_srl: reg_op1 <= reg_op1 >> 4;\n-\t\t\t\t\t\tinstr_srai || instr_sra: reg_op1 <= reg_op1 >> 4;\n+\t\t\t\t\t\tinstr_srai || instr_sra: reg_op1 <= $signed(reg_op1) >>> 4;\n \t\t\t\t\tendcase\n \t\t\t\t\treg_sh <= reg_sh - 4;\n \t\t\t\tend else begin\n",
+   "control": [
+    "srai.S"
+   ],
+   "designs": [
+    "45f25f33dd"
+   ],
+   "records": 4,
+   "tasks": [
+    "pico-2x2-srai-rtlbug"
+   ],
+   "methods": [
+    "mace_rtl_test"
+   ]
+  },
+  {
+   "item": "R-47677ff60c",
+   "kind": "rtl",
+   "task": "pico-2x2-mulhsu-rtlbug",
+   "mesh": [
+    2,
+    2
+   ],
+   "defines": [
+    "CONFIG_DISABLE_BIST_CLEAR",
+    "MINIMAL_MONITORING"
+   ],
+   "fault": true,
+   "diff": "--- a/piton/design/chip/tile/pico/rtl/picorv32.v\n+++ b/piton/design/chip/tile/pico/rtl/picorv32.v\n@@ -2262,7 +2262,7 @@\n \twire instr_any_mul = |{instr_mul, instr_mulh, instr_mulhsu, instr_mulhu};\n \twire instr_any_mulh = |{instr_mulh, instr_mulhsu, instr_mulhu};\n \twire instr_rs1_signed = |{instr_mulh, instr_mulhsu};\n-\twire instr_rs2_signed = |{instr_mulh, instr_mulhsu};\n+\twire instr_rs2_signed = instr_mulh;\n \n \treg pcpi_wait_q;\n \twire mul_start = pcpi_wait && !pcpi_wait_q;\n@@ -2417,7 +2417,7 @@\n \t\t\trs2_q <= rs2;\n \t\tend\n \t\tif (!MUL_CLKGATE || active[1]) begin\n-\t\t\trd <= $signed(EXTRA_MUL_FFS ? rs1_q : rs1) * $signed(EXTRA_MUL_FFS ? rs2_q : rs2);\n+\t\t\trd <= ((instr_mulhu ? $unsigned(EXTRA_MUL_FFS ? rs1_q : rs1) : $signed(EXTRA_MUL_FFS ? rs1_q : rs1))) * ((instr_mulhu || instr_mulhsu ? $unsigned(EXTRA_MUL_FFS ? rs2_q : rs2) : $signed(EXTRA_MUL_FFS ? rs2_q : rs2)));\n \t\tend\n \t\tif (!MUL_CLKGATE || active[2]) begin\n \t\t\trd_q <= rd;\n",
+   "control": [
+    "mulhsu.S"
+   ],
+   "designs": [
+    "47677ff60c"
+   ],
+   "records": 4,
+   "tasks": [
+    "pico-2x2-mulhsu-rtlbug"
+   ],
+   "methods": [
+    "mace_rtl"
+   ]
+  },
+  {
+   "item": "R-4c144f903b",
+   "kind": "rtl",
+   "task": "pico-2x2-jal-rtlfault",
+   "mesh": [
+    2,
+    2
+   ],
+   "defines": [
+    "CONFIG_DISABLE_BIST_CLEAR",
+    "MINIMAL_MONITORING"
+   ],
+   "fault": true,
+   "diff": "--- a/piton/design/chip/tile/pico/rtl/picorv32.v\n+++ b/piton/design/chip/tile/pico/rtl/picorv32.v\n@@ -894,7 +894,7 @@\n \t\tif (mem_do_rinst && mem_done) begin\n \t\t\tinstr_lui     <= mem_rdata_latched[6:0] == 7'b0110111;\n \t\t\tinstr_auipc   <= mem_rdata_latched[6:0] == 7'b0010111;\n-\t\t\tinstr_jal     <= mem_rdata_latchd[6:0] == 7'b1101111;\n+\t\t\tinstr_jal     <= mem_rdata_latched[6:0] == 7'b1101111;\n \t\t\tinstr_jalr    <= mem_rdata_latched[6:0] == 7'b1100111 && mem_rdata_latched[14:12] == 3'b000;\n \t\t\tinstr_retirq  <= mem_rdata_latched[6:0] == 7'b0001011 && mem_rdata_latched[31:25] == 7'b0000010 && ENABLE_IRQ;\n \t\t\tinstr_waitirq <= mem_rdata_latched[6:0] == 7'b0001011 && mem_rdata_latched[31:25] == 7'b0000100 && ENABLE_IRQ;\n",
+   "control": [
+    "jal.S"
+   ],
+   "designs": [
+    "4c144f903b"
+   ],
+   "records": 8,
+   "tasks": [
+    "pico-2x2-jal-rtlfault"
+   ],
+   "methods": [
+    "mace_rtl",
+    "retry_agent_rtl"
+   ]
+  },
+  {
+   "item": "R-50ac647346",
+   "kind": "rtl",
+   "task": "pico-2x2-srai-rtlfault",
+   "mesh": [
+    2,
+    2
+   ],
+   "defines": [
+    "CONFIG_DISABLE_BIST_CLEAR",
+    "MINIMAL_MONITORING"
+   ],
+   "fault": true,
+   "diff": "--- a/piton/design/chip/tile/pico/rtl/picorv32.v\n+++ b/piton/design/chip/tile/pico/rtl/picorv32.v\n@@ -1130,7 +1130,7 @@\n \n \t\t\tinstr_slli  <= is_alu_reg_imm && mem_rdata_q[14:12] == 3'b001 && mem_rdata_q[31:25] == 7'b0000000;\n \t\t\tinstr_srli  <= is_alu_reg_imm && mem_rdata_q[14:12] == 3'b101 && mem_rdata_q[31:25] == 7'b0000000;\n-\t\t\tinstr_srai  <= is_alu_reg_im && mem_rdata_q[14:12] == 3'b101 && mem_rdata_q[31:25] == 7'b0100000;\n+\t\t\tinstr_srai  <= is_alu_reg_imm && mem_rdata_q[14:12] == 3'b101 && mem_rdata_q[31:25] == 7'b0100000;\n \n \t\t\tinstr_add   <= is_alu_reg_reg && mem_rdata_q[14:12] == 3'b000 && mem_rdata_q[31:25] == 7'b0000000;\n \t\t\tinstr_sub   <= is_alu_reg_reg && mem_rdata_q[14:12] == 3'b000 && mem_rdata_q[31:25] == 7'b0100000;\n",
+   "control": [
+    "srai.S"
+   ],
+   "designs": [
+    "50ac647346"
+   ],
+   "records": 25,
+   "tasks": [
+    "pico-2x2-srai-rtlfault"
+   ],
+   "methods": [
+    "mace_rtl",
+    "retry_agent_rtl"
+   ]
+  },
+  {
+   "item": "R-605472a674",
+   "kind": "rtl",
+   "task": "pico-2x2-mul-rtlfault",
+   "mesh": [
+    2,
+    2
+   ],
+   "defines": [
+    "CONFIG_DISABLE_BIST_CLEAR",
+    "MINIMAL_MONITORING"
+   ],
+   "fault": true,
+   "diff": "--- a/piton/design/chip/tile/pico/rtl/picorv32.v\n+++ b/piton/design/chip/tile/pico/rtl/picorv32.v\n@@ -343,7 +343,7 @@\n \t\tpcpi_int_wr = 0;\n \t\tpcpi_int_rd = 32'bx;\n \t\tpcpi_int_wait  = |{ENABLE_PCPI && pcpi_wait,  (ENABLE_MUL || ENABLE_FAST_MUL) && pcpi_mul_wait,  ENABLE_DIV && pcpi_div_wait};\n-\t\tpcpi_int_ready = |{ENABLE_PCPI && pcpi_ready, (ENABLE_MUL || ENABLE_FAST_MUL) && pcpi_mul_rdy, ENABLE_DIV && pcpi_div_ready};\n+\t\tpcpi_int_ready = |{ENABLE_PCPI && pcpi_ready, (ENABLE_MUL || ENABLE_FAST_MUL) && pcpi_mul_ready, ENABLE_DIV && pcpi_div_ready};\n \n \t\t(* parallel_case *)\n \t\tcase (1'b1)\n",
+   "control": [
+    "mul.S"
+   ],
+   "designs": [
+    "605472a674"
+   ],
+   "records": 5,
+   "tasks": [
+    "pico-2x2-mul-rtlfault"
+   ],
+   "methods": [
+    "mace_rtl"
+   ]
+  },
+  {
+   "item": "R-6618571bd0",
+   "kind": "rtl",
+   "task": "pico-2x2-srai-rtlbug",
+   "mesh": [
+    2,
+    2
+   ],
+   "defines": [
+    "CONFIG_DISABLE_BIST_CLEAR",
+    "MINIMAL_MONITORING"
+   ],
+   "fault": true,
+   "diff": "--- a/piton/design/chip/tile/pico/rtl/picorv32.v\n+++ b/piton/design/chip/tile/pico/rtl/picorv32.v\n@@ -1912,7 +1912,7 @@\n \t\t\t\t\tcase (1'b1)\n \t\t\t\t\t\tinstr_slli || instr_sll: reg_op1 <= reg_op1 << 4;\n \t\t\t\t\t\tinstr_srli || instr_srl: reg_op1 <= reg_op1 >> 4;\n-\t\t\t\t\t\tinstr_srai || instr_sra: reg_op1 <= reg_op1 >> 4;\n+\t\t\t\t\t\tinstr_srai || instr_sra: reg_op1 <= $signed(reg_op1) >>> 4;\n \t\t\t\t\tendcase\n \t\t\t\t\treg_sh <= reg_sh - 4;\n \t\t\t\tend else begin\n",
+   "control": [
+    "srai.S"
+   ],
+   "designs": [
+    "6618571bd0"
+   ],
+   "records": 4,
+   "tasks": [
+    "pico-2x2-srai-rtlbug"
+   ],
+   "methods": [
+    "mace_rtl_test"
+   ]
+  },
+  {
+   "item": "R-79ca75ae77-config_pico_pcpi_mul",
+   "kind": "rtl",
+   "task": "pico-2x2-mul-rtlfault",
+   "mesh": [
+    2,
+    2
+   ],
+   "defines": [
+    "CONFIG_DISABLE_BIST_CLEAR",
+    "CONFIG_PICO_PCPI_MUL",
+    "MINIMAL_MONITORING"
+   ],
+   "fault": true,
+   "diff": "--- a/piton/design/chip/tile/pico/rtl/picorv32.v\n+++ b/piton/design/chip/tile/pico/rtl/picorv32.v\n@@ -69,10 +69,14 @@\n \tparameter [ 0:0] CATCH_MISALIGN = 1,\n \tparameter [ 0:0] CATCH_ILLINSN = 1,\n \tparameter [ 0:0] ENABLE_PCPI = 0,\n+`ifdef CONFIG_PICO_PCPI_MUL\n+\tparameter [ 0:0] ENABLE_MUL = 1,\n+`else\n `ifdef PITON_FPGA_SYNTH\n \tparameter [ 0:0] ENABLE_MUL = 0,\n `else\n \tparameter [ 0:0] ENABLE_MUL = 1,\n+`endif\n `endif\n \tparameter [ 0:0] ENABLE_FAST_MUL = 0,\n `ifdef PITON_FPGA_SYNTH\n@@ -343,7 +347,7 @@\n \t\tpcpi_int_wr = 0;\n \t\tpcpi_int_rd = 32'bx;\n \t\tpcpi_int_wait  = |{ENABLE_PCPI && pcpi_wait,  (ENABLE_MUL || ENABLE_FAST_MUL) && pcpi_mul_wait,  ENABLE_DIV && pcpi_div_wait};\n-\t\tpcpi_int_ready = |{ENABLE_PCPI && pcpi_ready, (ENABLE_MUL || ENABLE_FAST_MUL) && pcpi_mul_rdy, ENABLE_DIV && pcpi_div_ready};\n+\t\tpcpi_int_ready = |{ENABLE_PCPI && pcpi_ready, (ENABLE_MUL || ENABLE_FAST_MUL) && pcpi_mul_ready, ENABLE_DIV && pcpi_div_ready};\n \n \t\t(* parallel_case *)\n \t\tcase (1'b1)\n",
+   "control": [
+    "mul.S"
+   ],
+   "designs": [
+    "79ca75ae77"
+   ],
+   "records": 1,
+   "tasks": [
+    "pico-2x2-mul-rtlfault"
+   ],
+   "methods": [
+    "retry_agent_rtl"
+   ]
+  },
+  {
+   "item": "R-7f5e76da5c",
+   "kind": "rtl",
+   "task": "pico-2x2-bgeu-rtlfault",
+   "mesh": [
+    2,
+    2
+   ],
+   "defines": [
+    "CONFIG_DISABLE_BIST_CLEAR",
+    "MINIMAL_MONITORING"
+   ],
+   "fault": true,
+   "diff": "--- a/piton/design/chip/tile/pico/rtl/picorv32.v\n+++ b/piton/design/chip/tile/pico/rtl/picorv32.v\n@@ -1071,7 +1071,7 @@\n \t\t\tinstr_blt   <= is_beq_bne_blt_bge_bltu_bgeu && mem_rdata_q[14:12] == 3'b100;\n \t\t\tinstr_bge   <= is_beq_bne_blt_bge_bltu_bgeu && mem_rdata_q[14:12] == 3'b101;\n \t\t\tinstr_bltu  <= is_beq_bne_blt_bge_bltu_bgeu && mem_rdata_q[14:12] == 3'b110;\n-\t\t\tinstr_bgeu  <= is_beq_bne_blt_bge_bltu_bgu && mem_rdata_q[14:12] == 3'b111;\n+\t\t\tinstr_bgeu  <= is_beq_bne_blt_bge_bltu_bgeu && mem_rdata_q[14:12] == 3'b111;\n \n \t\t\tinstr_lb    <= is_lb_lh_lw_lbu_lhu && mem_rdata_q[14:12] == 3'b000;\n \t\t\tinstr_lh    <= is_lb_lh_lw_lbu_lhu && mem_rdata_q[14:12] == 3'b001;\n",
+   "control": [
+    "bgeu.S"
+   ],
+   "designs": [
+    "7f5e76da5c"
+   ],
+   "records": 15,
+   "tasks": [
+    "pico-2x2-bgeu-rtlfault"
+   ],
+   "methods": [
+    "mace_rtl",
+    "retry_agent_rtl"
+   ]
+  },
+  {
+   "item": "R-844c70a910",
+   "kind": "rtl",
+   "task": "pico-2x2-sh-rtlfault",
+   "mesh": [
+    2,
+    2
+   ],
+   "defines": [
+    "CONFIG_DISABLE_BIST_CLEAR",
+    "MINIMAL_MONITORING"
+   ],
+   "fault": true,
+   "diff": "--- a/piton/design/chip/tile/pico/rtl/picorv32.v\n+++ b/piton/design/chip/tile/pico/rtl/picorv32.v\n@@ -376,6 +376,7 @@\n         reg [`L15_AMO_OP_WIDTH-1:0] instr_amo_op;\n \n \twire mem_xfer;\n+\twire is_sb_sh_sv;\n \treg mem_la_secondword, mem_la_firstword_reg, last_mem_valid;\n \twire mem_la_firstword = COMPRESSED_ISA && (mem_do_prefetch || mem_do_rinst) && next_pc[1] && !mem_la_secondword;\n \twire mem_la_firstword_xfer = COMPRESSED_ISA && mem_xfer && (!last_mem_valid ? mem_la_firstword : mem_la_firstword_reg);\n@@ -1080,7 +1081,7 @@\n \t\t\tinstr_lhu   <= is_lb_lh_lw_lbu_lhu && mem_rdata_q[14:12] == 3'b101;\n \n \t\t\tinstr_sb    <= is_sb_sh_sw && mem_rdata_q[14:12] == 3'b000;\n-\t\t\tinstr_sh    <= is_sb_sh_sv && mem_rdata_q[14:12] == 3'b001;\n+\t\t\tinstr_sh    <= is_sb_sh_sw && mem_rdata_q[14:12] == 3'b001;\n \t\t\tinstr_sw    <= is_sb_sh_sw && mem_rdata_q[14:12] == 3'b010;\n \n             if (is_amo) begin\n",
+   "control": [
+    "sh.S"
+   ],
+   "designs": [
+    "844c70a910"
+   ],
+   "records": 2,
+   "tasks": [
+    "pico-2x2-sh-rtlfault"
+   ],
+   "methods": [
+    "mace_rtl"
+   ]
+  },
+  {
+   "item": "R-856df9796c",
+   "kind": "rtl",
+   "task": "pico-2x2-mulhsu-rtlbug",
+   "mesh": [
+    2,
+    2
+   ],
+   "defines": [
+    "CONFIG_DISABLE_BIST_CLEAR",
+    "MINIMAL_MONITORING"
+   ],
+   "fault": true,
+   "diff": "--- a/piton/design/chip/tile/pico/rtl/picorv32.v\n+++ b/piton/design/chip/tile/pico/rtl/picorv32.v\n@@ -2262,7 +2262,7 @@\n \twire instr_any_mul = |{instr_mul, instr_mulh, instr_mulhsu, instr_mulhu};\n \twire instr_any_mulh = |{instr_mulh, instr_mulhsu, instr_mulhu};\n \twire instr_rs1_signed = |{instr_mulh, instr_mulhsu};\n-\twire instr_rs2_signed = |{instr_mulh, instr_mulhsu};\n+\twire instr_rs2_signed = instr_mulh;\n \n \treg pcpi_wait_q;\n \twire mul_start = pcpi_wait && !pcpi_wait_q;\n",
+   "control": [
+    "mulhsu.S"
+   ],
+   "designs": [
+    "856df9796c"
+   ],
+   "records": 8,
+   "tasks": [
+    "pico-2x2-mulhsu-rtlbug"
+   ],
+   "methods": [
+    "mace_rtl_defs"
+   ]
+  },
+  {
+   "item": "R-88c9ff9261",
+   "kind": "rtl",
+   "task": "pico-2x2-addi-rtlfault",
+   "mesh": [
+    2,
+    2
+   ],
+   "defines": [
+    "CONFIG_DISABLE_BIST_CLEAR",
+    "MINIMAL_MONITORING"
+   ],
+   "fault": true,
+   "diff": "--- a/piton/design/chip/tile/pico/rtl/picorv32.v\n+++ b/piton/design/chip/tile/pico/rtl/picorv32.v\n@@ -388,7 +388,7 @@\n \twire [31:0] mem_rdata_latched;\n \n \twire mem_la_use_prefetched_high_word = COMPRESSED_ISA && mem_la_firstword && prefetched_high_word && !clear_prefetched_high_word;\n-\tassign mem_xfer = (mem_valid && mem_readyx) || (mem_la_use_prefetched_high_word && mem_do_rinst);\n+\tassign mem_xfer = (mem_valid && mem_ready) || (mem_la_use_prefetched_high_word && mem_do_rinst);\n \n \twire mem_busy = |{mem_do_prefetch, mem_do_rinst, mem_do_rdata, mem_do_wdata};\n \twire mem_done = resetn && ((mem_xfer && |mem_state && (mem_do_rinst || mem_do_rdata || mem_do_wdata)) || (&mem_state && mem_do_rinst)) &&\n",
+   "control": [
+    "addi.S"
+   ],
+   "designs": [
+    "88c9ff9261"
+   ],
+   "records": 63,
+   "tasks": [
+    "pico-2x2-addi-rtlfault"
+   ],
+   "methods": [
+    "mace_rtl",
+    "mace_rtl_defs",
+    "mace_rtl_test",
+    "retry_agent_rtl"
+   ]
+  },
+  {
+   "item": "R-9ca9d01ad8",
+   "kind": "rtl",
+   "task": "pico-2x2-mulhsu-rtlbug",
+   "mesh": [
+    2,
+    2
+   ],
+   "defines": [
+    "CONFIG_DISABLE_BIST_CLEAR",
+    "MINIMAL_MONITORING"
+   ],
+   "fault": true,
+   "diff": "--- a/piton/design/chip/tile/pico/rtl/picorv32.v\n+++ b/piton/design/chip/tile/pico/rtl/picorv32.v\n@@ -2262,7 +2262,7 @@\n \twire instr_any_mul = |{instr_mul, instr_mulh, instr_mulhsu, instr_mulhu};\n \twire instr_any_mulh = |{instr_mulh, instr_mulhsu, instr_mulhu};\n \twire instr_rs1_signed = |{instr_mulh, instr_mulhsu};\n-\twire instr_rs2_signed = |{instr_mulh, instr_mulhsu};\n+\twire instr_rs2_signed = |{instr_mulh};\n \n \treg pcpi_wait_q;\n \twire mul_start = pcpi_wait && !pcpi_wait_q;\n",
+   "control": [
+    "mulhsu.S"
+   ],
+   "designs": [
+    "9ca9d01ad8"
+   ],
+   "records": 4,
+   "tasks": [
+    "pico-2x2-mulhsu-rtlbug"
+   ],
+   "methods": [
+    "mace_rtl"
+   ]
+  },
+  {
+   "item": "R-ad1fb1d2b8",
+   "kind": "rtl",
+   "task": "pico-2x2-beq-rtlfault",
+   "mesh": [
+    2,
+    2
+   ],
+   "defines": [
+    "CONFIG_DISABLE_BIST_CLEAR",
+    "MINIMAL_MONITORING"
+   ],
+   "fault": true,
+   "diff": "--- a/piton/design/chip/tile/pico/rtl/picorv32.v\n+++ b/piton/design/chip/tile/pico/rtl/picorv32.v\n@@ -369,6 +369,7 @@\n \treg [1:0] mem_wordsize;\n \treg [31:0] mem_rdata_word;\n \treg [31:0] mem_rdata_q;\n+\twire [31:0] mem_rdat_q = mem_rdata_q;\n \treg mem_do_prefetch;\n \treg mem_do_rinst;\n \treg mem_do_rdata;\n",
+   "control": [
+    "beq.S"
+   ],
+   "designs": [
+    "ad1fb1d2b8"
+   ],
+   "records": 1,
+   "tasks": [
+    "pico-2x2-beq-rtlfault"
+   ],
+   "methods": [
+    "retry_agent_rtl"
+   ]
+  },
+  {
+   "item": "R-af7b359683",
+   "kind": "rtl",
+   "task": "pico-2x2-addi-rtlfault",
+   "mesh": [
+    2,
+    2
+   ],
+   "defines": [
+    "CONFIG_DISABLE_BIST_CLEAR",
+    "MINIMAL_MONITORING"
+   ],
+   "fault": true,
+   "diff": "--- a/piton/design/chip/tile/pico/rtl/picorv32.v\n+++ b/piton/design/chip/tile/pico/rtl/picorv32.v\n@@ -387,6 +387,7 @@\n \twire [31:0] mem_rdata_latched_noshuffle;\n \twire [31:0] mem_rdata_latched;\n \n+\tassign mem_readyx = mem_ready;\n \twire mem_la_use_prefetched_high_word = COMPRESSED_ISA && mem_la_firstword && prefetched_high_word && !clear_prefetched_high_word;\n \tassign mem_xfer = (mem_valid && mem_readyx) || (mem_la_use_prefetched_high_word && mem_do_rinst);\n \n",
+   "control": [
+    "addi.S"
+   ],
+   "designs": [
+    "af7b359683"
+   ],
+   "records": 4,
+   "tasks": [
+    "pico-2x2-addi-rtlfault"
+   ],
+   "methods": [
+    "mace_rtl_test"
+   ]
+  },
+  {
+   "item": "R-bdb90653b7",
+   "kind": "rtl",
+   "task": "pico-2x2-lw-twofault",
+   "mesh": [
+    2,
+    2
+   ],
+   "defines": [
+    "CONFIG_DISABLE_BIST_CLEAR",
+    "MINIMAL_MONITORING"
+   ],
+   "fault": true,
+   "diff": "--- a/piton/design/chip/tile/l15/rtl/l15_picoencoder.v\n+++ b/piton/design/chip/tile/l15/rtl/l15_picoencoder.v\n@@ -46,7 +46,7 @@\n     reg [31:0] rdata_part;\n     assign pico_mem_rdata = {rdata_part[7:0], rdata_part[15:8],\n                              rdata_part[23:16], rdata_part[31:24]};\n-    assign picoencoder_l15_req_ack = l15_picoencoder_vld;\n+    assign picoencoder_l15_req_ack = l15_picoencoder_val;\n      \n     // keep track of whether we have received the wakeup interrupt\n     reg int_recv;\n--- a/piton/design/chip/tile/pico/rtl/picorv32.v\n+++ b/piton/design/chip/tile/pico/rtl/picorv32.v\n@@ -1075,7 +1075,7 @@\n \n \t\t\tinstr_lb    <= is_lb_lh_lw_lbu_lhu && mem_rdata_q[14:12] == 3'b000;\n \t\t\tinstr_lh    <= is_lb_lh_lw_lbu_lhu && mem_rdata_q[14:12] == 3'b001;\n-\t\t\tinstr_lw    <= is_lb_lh_lw_lbu_lh && mem_rdata_q[14:12] == 3'b010;\n+\t\t\tinstr_lw    <= is_lb_lh_lw_lbu_lhu && mem_rdata_q[14:12] == 3'b010;\n \t\t\tinstr_lbu   <= is_lb_lh_lw_lbu_lhu && mem_rdata_q[14:12] == 3'b100;\n \t\t\tinstr_lhu   <= is_lb_lh_lw_lbu_lhu && mem_rdata_q[14:12] == 3'b101;\n \n",
+   "control": [
+    "lw.S"
+   ],
+   "designs": [
+    "bdb90653b7"
+   ],
+   "records": 5,
+   "tasks": [
+    "pico-2x2-lw-twofault"
+   ],
+   "methods": [
+    "retry_agent_rtl"
+   ]
+  },
+  {
+   "item": "R-c2e3ee813d",
+   "kind": "rtl",
+   "task": "pico-2x2-jal-rtlfault",
+   "mesh": [
+    2,
+    2
+   ],
+   "defines": [
+    "CONFIG_DISABLE_BIST_CLEAR",
+    "MINIMAL_MONITORING"
+   ],
+   "fault": true,
+   "diff": "--- a/piton/design/chip/tile/pico/rtl/picorv32.v\n+++ b/piton/design/chip/tile/pico/rtl/picorv32.v\n@@ -386,6 +386,7 @@\n \n \twire [31:0] mem_rdata_latched_noshuffle;\n \twire [31:0] mem_rdata_latched;\n+\twire [31:0] mem_rdata_latchd = mem_rdata_latched;\n \n \twire mem_la_use_prefetched_high_word = COMPRESSED_ISA && mem_la_firstword && prefetched_high_word && !clear_prefetched_high_word;\n \tassign mem_xfer = (mem_valid && mem_ready) || (mem_la_use_prefetched_high_word && mem_do_rinst);\n",
+   "control": [
+    "jal.S"
+   ],
+   "designs": [
+    "c2e3ee813d"
+   ],
+   "records": 1,
+   "tasks": [
+    "pico-2x2-jal-rtlfault"
+   ],
+   "methods": [
+    "retry_agent_rtl"
+   ]
+  },
+  {
+   "item": "R-c3c7759763",
+   "kind": "rtl",
+   "task": "pico-2x2-jal-rtlfault",
+   "mesh": [
+    2,
+    2
+   ],
+   "defines": [
+    "CONFIG_DISABLE_BIST_CLEAR",
+    "MINIMAL_MONITORING"
+   ],
+   "fault": true,
+   "diff": "--- a/piton/design/chip/tile/pico/rtl/picorv32.v\n+++ b/piton/design/chip/tile/pico/rtl/picorv32.v\n@@ -894,7 +894,7 @@\n \t\tif (mem_do_rinst && mem_done) begin\n \t\t\tinstr_lui     <= mem_rdata_latched[6:0] == 7'b0110111;\n \t\t\tinstr_auipc   <= mem_rdata_latched[6:0] == 7'b0010111;\n-\t\t\tinstr_jal     <= mem_rdata_latchd[6:0] == 7'b1101111;\n+\t\t\tinstr_jal     <= mem_rdata[6:0] == 7'b1101111;\n \t\t\tinstr_jalr    <= mem_rdata_latched[6:0] == 7'b1100111 && mem_rdata_latched[14:12] == 3'b000;\n \t\t\tinstr_retirq  <= mem_rdata_latched[6:0] == 7'b0001011 && mem_rdata_latched[31:25] == 7'b0000010 && ENABLE_IRQ;\n \t\t\tinstr_waitirq <= mem_rdata_latched[6:0] == 7'b0001011 && mem_rdata_latched[31:25] == 7'b0000100 && ENABLE_IRQ;\n",
+   "control": [
+    "jal.S"
+   ],
+   "designs": [
+    "c3c7759763"
+   ],
+   "records": 1,
+   "tasks": [
+    "pico-2x2-jal-rtlfault"
+   ],
+   "methods": [
+    "retry_agent_rtl"
+   ]
+  },
+  {
+   "item": "R-ce44837511",
+   "kind": "rtl",
+   "task": "pico-2x2-srai-rtlbug",
+   "mesh": [
+    2,
+    2
+   ],
+   "defines": [
+    "CONFIG_DISABLE_BIST_CLEAR",
+    "MINIMAL_MONITORING"
+   ],
+   "fault": true,
+   "diff": "--- a/piton/design/chip/tile/pico/rtl/picorv32.v\n+++ b/piton/design/chip/tile/pico/rtl/picorv32.v\n@@ -1912,7 +1912,7 @@\n \t\t\t\t\tcase (1'b1)\n \t\t\t\t\t\tinstr_slli || instr_sll: reg_op1 <= reg_op1 << 4;\n \t\t\t\t\t\tinstr_srli || instr_srl: reg_op1 <= reg_op1 >> 4;\n-\t\t\t\t\t\tinstr_srai || instr_sra: reg_op1 <= reg_op1 >> 4;\n+\t\t\t\t\t\tinstr_srai || instr_sra: reg_op1 <= $signed(reg_op1) >>> 4;\n \t\t\t\t\tendcase\n \t\t\t\t\treg_sh <= reg_sh - 4;\n \t\t\t\tend else begin\n",
+   "control": [
+    "srai.S"
+   ],
+   "designs": [
+    "ce44837511"
+   ],
+   "records": 4,
+   "tasks": [
+    "pico-2x2-srai-rtlbug"
+   ],
+   "methods": [
+    "mace_rtl_defs"
+   ]
+  },
+  {
+   "item": "R-e2c0a62cd5",
+   "kind": "rtl",
+   "task": "pico-2x2-beq-rtlfault",
+   "mesh": [
+    2,
+    2
+   ],
+   "defines": [
+    "CONFIG_DISABLE_BIST_CLEAR",
+    "MINIMAL_MONITORING"
+   ],
+   "fault": true,
+   "diff": "--- a/piton/design/chip/tile/pico/rtl/picorv32.v\n+++ b/piton/design/chip/tile/pico/rtl/picorv32.v\n@@ -369,6 +369,7 @@\n \treg [1:0] mem_wordsize;\n \treg [31:0] mem_rdata_word;\n \treg [31:0] mem_rdata_q;\n+\treg [31:0] mem_rdat_q;\n \treg mem_do_prefetch;\n \treg mem_do_rinst;\n \treg mem_do_rdata;\n@@ -1066,7 +1067,7 @@\n \t\tif (decoder_trigger && !decoder_pseudo_trigger) begin\n \t\t\tpcpi_insn <= WITH_PCPI ? mem_rdata_q : 'bx;\n \n-\t\t\tinstr_beq   <= is_beq_bne_blt_bge_bltu_bgeu && mem_rdat_q[14:12] == 3'b000;\n+\t\t\tinstr_beq   <= is_beq_bne_blt_bge_bltu_bgeu && mem_rdata_q[14:12] == 3'b000;\n \t\t\tinstr_bne   <= is_beq_bne_blt_bge_bltu_bgeu && mem_rdata_q[14:12] == 3'b001;\n \t\t\tinstr_blt   <= is_beq_bne_blt_bge_bltu_bgeu && mem_rdata_q[14:12] == 3'b100;\n \t\t\tinstr_bge   <= is_beq_bne_blt_bge_bltu_bgeu && mem_rdata_q[14:12] == 3'b101;\n",
+   "control": [
+    "beq.S"
+   ],
+   "designs": [
+    "e2c0a62cd5"
+   ],
+   "records": 2,
+   "tasks": [
+    "pico-2x2-beq-rtlfault"
+   ],
+   "methods": [
+    "mace_rtl"
+   ]
+  },
+  {
+   "item": "R-ed96e8311a",
+   "kind": "rtl",
+   "task": "pico-2x2-sh-rtlfault",
+   "mesh": [
+    2,
+    2
+   ],
+   "defines": [
+    "CONFIG_DISABLE_BIST_CLEAR",
+    "MINIMAL_MONITORING"
+   ],
+   "fault": true,
+   "diff": "--- a/piton/design/chip/tile/pico/rtl/picorv32.v\n+++ b/piton/design/chip/tile/pico/rtl/picorv32.v\n@@ -1080,7 +1080,7 @@\n \t\t\tinstr_lhu   <= is_lb_lh_lw_lbu_lhu && mem_rdata_q[14:12] == 3'b101;\n \n \t\t\tinstr_sb    <= is_sb_sh_sw && mem_rdata_q[14:12] == 3'b000;\n-\t\t\tinstr_sh    <= is_sb_sh_sv && mem_rdata_q[14:12] == 3'b001;\n+\t\t\tinstr_sh    <= is_sb_sh_sw && mem_rdata_q[14:12] == 3'b001;\n \t\t\tinstr_sw    <= is_sb_sh_sw && mem_rdata_q[14:12] == 3'b010;\n \n             if (is_amo) begin\n",
+   "control": [
+    "sh.S"
+   ],
+   "designs": [
+    "ed96e8311a"
+   ],
+   "records": 17,
+   "tasks": [
+    "pico-2x2-sh-rtlfault"
+   ],
+   "methods": [
+    "mace_rtl",
+    "retry_agent_rtl"
+   ]
+  },
+  {
+   "item": "R-f0150a0c2c",
+   "kind": "rtl",
+   "task": "pico-2x2-sh-rtlfault",
+   "mesh": [
+    2,
+    2
+   ],
+   "defines": [
+    "CONFIG_DISABLE_BIST_CLEAR",
+    "MINIMAL_MONITORING"
+   ],
+   "fault": true,
+   "diff": "--- a/piton/design/chip/tile/pico/rtl/picorv32.v\n+++ b/piton/design/chip/tile/pico/rtl/picorv32.v\n@@ -187,6 +187,7 @@\n \twire [31:0] dbg_mem_wdata = mem_wdata;\n \twire [ 3:0] dbg_mem_wstrb = mem_wstrb;\n \twire [31:0] dbg_mem_rdata = mem_rdata;\n+\twire is_sb_sh_sv;\n \n \tassign pcpi_rs1 = reg_op1;\n \tassign pcpi_rs2 = reg_op2;\n@@ -1080,7 +1081,7 @@\n \t\t\tinstr_lhu   <= is_lb_lh_lw_lbu_lhu && mem_rdata_q[14:12] == 3'b101;\n \n \t\t\tinstr_sb    <= is_sb_sh_sw && mem_rdata_q[14:12] == 3'b000;\n-\t\t\tinstr_sh    <= is_sb_sh_sv && mem_rdata_q[14:12] == 3'b001;\n+\t\t\tinstr_sh    <= is_sb_sh_sw && mem_rdata_q[14:12] == 3'b001;\n \t\t\tinstr_sw    <= is_sb_sh_sw && mem_rdata_q[14:12] == 3'b010;\n \n             if (is_amo) begin\n",
+   "control": [
+    "sh.S"
+   ],
+   "designs": [
+    "f0150a0c2c"
+   ],
+   "records": 2,
+   "tasks": [
+    "pico-2x2-sh-rtlfault"
+   ],
+   "methods": [
+    "mace_rtl"
+   ]
+  },
+  {
+   "item": "R-fbf782ff39",
+   "kind": "rtl",
+   "task": "pico-2x2-addi-rtlfault",
+   "mesh": [
+    2,
+    2
+   ],
+   "defines": [
+    "CONFIG_DISABLE_BIST_CLEAR",
+    "MINIMAL_MONITORING"
+   ],
+   "fault": true,
+   "diff": "--- a/piton/design/chip/tile/pico/rtl/picorv32.v\n+++ b/piton/design/chip/tile/pico/rtl/picorv32.v\n@@ -386,6 +386,8 @@\n \n \twire [31:0] mem_rdata_latched_noshuffle;\n \twire [31:0] mem_rdata_latched;\n+\twire mem_readyx;\n+\tassign mem_readyx = mem_ready;\n \n \twire mem_la_use_prefetched_high_word = COMPRESSED_ISA && mem_la_firstword && prefetched_high_word && !clear_prefetched_high_word;\n \tassign mem_xfer = (mem_valid && mem_readyx) || (mem_la_use_prefetched_high_word && mem_do_rinst);\n",
+   "control": [
+    "addi.S"
+   ],
+   "designs": [
+    "fbf782ff39"
+   ],
+   "records": 5,
+   "tasks": [
+    "pico-2x2-addi-rtlfault"
+   ],
+   "methods": [
+    "mace_rtl"
+   ]
+  },
+  {
+   "item": "R-ff9c293300",
+   "kind": "rtl",
+   "task": "pico-2x2-beq-rtlfault",
+   "mesh": [
+    2,
+    2
+   ],
+   "defines": [
+    "CONFIG_DISABLE_BIST_CLEAR",
+    "MINIMAL_MONITORING"
+   ],
+   "fault": true,
+   "diff": "--- a/piton/design/chip/tile/pico/rtl/picorv32.v\n+++ b/piton/design/chip/tile/pico/rtl/picorv32.v\n@@ -1066,7 +1066,7 @@\n \t\tif (decoder_trigger && !decoder_pseudo_trigger) begin\n \t\t\tpcpi_insn <= WITH_PCPI ? mem_rdata_q : 'bx;\n \n-\t\t\tinstr_beq   <= is_beq_bne_blt_bge_bltu_bgeu && mem_rdat_q[14:12] == 3'b000;\n+\t\t\tinstr_beq   <= is_beq_bne_blt_bge_bltu_bgeu && mem_rdata_q[14:12] == 3'b000;\n \t\t\tinstr_bne   <= is_beq_bne_blt_bge_bltu_bgeu && mem_rdata_q[14:12] == 3'b001;\n \t\t\tinstr_blt   <= is_beq_bne_blt_bge_bltu_bgeu && mem_rdata_q[14:12] == 3'b100;\n \t\t\tinstr_bge   <= is_beq_bne_blt_bge_bltu_bgeu && mem_rdata_q[14:12] == 3'b101;\n",
+   "control": [
+    "beq.S"
+   ],
+   "designs": [
+    "ff9c293300"
+   ],
+   "records": 8,
+   "tasks": [
+    "pico-2x2-beq-rtlfault"
+   ],
+   "methods": [
+    "mace_rtl",
+    "retry_agent_rtl"
+   ]
+  }
+ ]
+}
