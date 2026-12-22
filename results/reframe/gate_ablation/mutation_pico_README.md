@@ -195,4 +195,29 @@ M068 subtracts the immediate from a store's address (line 1944, `cpu_state_stmem
 - The laptop slept for about 1 h 40 min during M013. The recorded times leave the sleep out.
 - Other jobs used the laptop at the same time. A mutant took 313 to 656 s.
 
-Files: `mutation_pico_mutants.csv` (all 100 mutants: file, line, original, mutated, rank), `mutation_pico.csv` (one row per mutant run), `mutation_pico_summary.csv` (counts, scores, and intervals per region and operator), `mutation_pico_survivors.csv` (class and reason per survivor), `mutation_pico_isa.csv` (one row per survivor rerun with the instruction tests), `mutation_pico_isa_programs.json` (the programs and their verdicts on the unmutated design), `mutation_pico_left_out.csv` (the 8 programs left out, on one tile), `mutation_pico_unseen.csv` (the 40 unseen mutants and the three controls), `mutation_pico_one_tile.csv` (the four mutants rerun with the store tests on one tile, and the two controls).
+## Per-tile store and atomic tests
+
+Date: 2026-12-23  
+Commit: 51c14a6  
+Machine: one Azure `Standard_D4as_v4` VM, set up as for the 40 above, three workers with `MAKEFLAGS=-j1`  
+Command: `MAKEFLAGS=-j1 python scripts/reframe/mutation_pico_tile_tests.py --piton-root ~/op0 --out ~/out --worker 0 --workers 3`  
+Counts: `python scripts/reframe/mutation_pico_tile_tests.py --summary`
+
+Commit f9c51cd ends a mesh's gate with two tests of MACE's own, `pico_tile_stores.S` and `pico_tile_amo.S` in `mace/workloads/`. A PicoRV32 tile has no ID register, so each tile takes a slot number from a shared counter with `amoadd.w` and works only in its own 64-byte slot. The stores test stores bytes, halfwords, and words at offsets across the slot and loads each back, and checks that a narrow store changes only its own bytes. The atomic test runs the nine RV32A operations, checks each old value and new value, and checks that no two tiles drew the same slot. A 2x2 gate is now 43 programs.
+
+The unmutated design passed every gate it ran: 43 of 43 programs on 2x2 (once per worker), 4x2, and 4x4, where OpenPiton's store tests fail, and on 1x1 the 53 programs with the two tile tests.
+
+All four mutants that the gate missed without OpenPiton's store and atomic tests failed `pico_tile_stores.S`. M068 and M013 hit the bad trap. M071 and M072 timed out: they change only the atomic state, and the stores test's only atomic instruction is its `amoadd.w`.
+
+| Mutants | Killed with the 41 tests | Killed with the 36 | Killed with the 36 and the tile tests | Score now | 95% interval now |
+|---|---|---|---|---|---|
+| The 60 | 51 | 50 | 51 | 85.0% | 73.9% to 91.9% |
+| The 40 | 26 | 23 | 26 | 65.0% | 49.5% to 77.9% |
+| All 100 | 77 | 73 | 77 | 77.0% | 67.8% to 84.2% |
+
+The other 23 survivors did not run the tile tests. By their classes above, each one cannot change a result, is hidden by the simulator, or sits in the counters, the misaligned-access trap, `ecall` and `ebreak`, or the reset that a write to 0xffffffff triggers.
+
+- The 4x4 run took 1384 s, its build 407 s. Every other row took 84 to 398 s.
+- The VM's files (worker CSVs and logs, setup log, package versions, and a sha256 list) are kept outside the repository in `~/runs/mace/azure_tile/vm_2026-12-23/` in WSL.
+
+Files: `mutation_pico_mutants.csv` (all 100 mutants: file, line, original, mutated, rank), `mutation_pico.csv` (one row per mutant run), `mutation_pico_summary.csv` (counts, scores, and intervals per region and operator), `mutation_pico_survivors.csv` (class and reason per survivor), `mutation_pico_isa.csv` (one row per survivor rerun with the instruction tests), `mutation_pico_isa_programs.json` (the programs and their verdicts on the unmutated design), `mutation_pico_left_out.csv` (the 8 programs left out, on one tile), `mutation_pico_unseen.csv` (the 40 unseen mutants and the three controls), `mutation_pico_one_tile.csv` (the four mutants rerun with the store tests on one tile, and the two controls), `mutation_pico_tile_tests.csv` (the four mutants and the controls with the per-tile tests).

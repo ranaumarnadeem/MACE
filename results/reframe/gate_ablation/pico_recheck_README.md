@@ -41,7 +41,7 @@ All 6 runs ended with a fail verdict. None timed out.
 
 So the gate at 486b114 refuses a clean PicoRV32 design on 4x2 or 4x4. The comment above `OPENPITON_PICO_TESTS` says the unmodified core passes the 46 tests on any mesh. That holds on 2x2 only.
 
-Commit 04b726e moved the five tests into `OPENPITON_PICO_ONE_TILE_TESTS`, with the 7 atomic tests. A mesh now runs the other 41, and a single tile runs all 53. The 31 fixes passed the 41 in this run as well.
+Commit 04b726e moved the five tests into `OPENPITON_PICO_ONE_TILE_TESTS`, with the 7 atomic tests. A mesh now runs the other 41, and a single tile runs all 53. The 31 fixes passed the 41 in this run as well. Since commit f9c51cd, a mesh also runs two per-tile store and atomic tests (`mutation_pico_README.md`), which this run predates.
 
 The mutation runs used these five tests on 2x2. `sb.S` was the first test to fail on mutant M068 (`mutation_pico_isa.csv`), and `amoand_w.S` on M013, M071, and M072 (`mutation_pico_unseen.csv`).
 

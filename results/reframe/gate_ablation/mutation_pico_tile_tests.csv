@@ -1,0 +1,11 @@
+id,stage,region,operator,line,original,mutated,old_failed_program,mesh,programs,utc,commit,build_ok,build_s,status,programs_run,failed_program,fail_verdict,fail_good_tiles,fail_timeout_slots,fail_bad_slots,fail_reason,wall_s
+M000-2x2-w0,control,,,,,,,2x2,43,2026-12-22 19:31:43,51c14a6,True,107.9,survived,43,,,,,,,181.2
+M000-4x4,control,,,,,,,4x4,43,2026-12-22 19:54:47,51c14a6,True,406.5,survived,43,,,,,,,1384.3
+M068,isa,load_store,arith,1944,reg_op1 <= reg_op1 + decoded_imm;,reg_op1 <= reg_op1 - decoded_imm;,sb.S,2x2,43,2026-12-22 19:56:57,51c14a6,True,83.5,killed,42,pico_tile_stores.S,fail,,,0.0,FAIL(HIT BAD TRAP),129.8
+M072,unseen,load_store,negation,1970,if (!mem_do_prefetch && mem_done) begin,if (mem_do_prefetch && mem_done) begin,amoand_w.S,2x2,43,2026-12-22 20:00:07,51c14a6,True,83.1,killed,42,pico_tile_stores.S,timeout,3,0.1;0.2;0.3;1.1;1.2;1.3;2.1;2.2;2.3;3.1;3.2;3.3,,FAIL(TIMEOUT),189.9
+M000-2x2-w1,control,,,,,,,2x2,43,2026-12-22 19:32:14,51c14a6,True,115.8,survived,43,,,,,,,189.4
+M000-4x2,control,,,,,,,4x2,43,2026-12-22 19:38:52,51c14a6,True,204.4,survived,43,,,,,,,397.9
+M013,unseen,memory_interface,condition,593,if (mem_la_read || mem_la_write) begin,if (!(mem_la_read || mem_la_write)) begin,amoand_w.S,2x2,43,2026-12-22 19:41:14,51c14a6,True,89.1,killed,42,pico_tile_stores.S,fail,,,0.0,FAIL(HIT BAD TRAP),141.8
+M000-2x2-w2,control,,,,,,,2x2,43,2026-12-22 19:32:42,51c14a6,True,125.0,survived,43,,,,,,,196.5
+M000-1x1,control,,,,,,,1x1,55,2026-12-22 19:34:07,51c14a6,True,54.7,survived,55,,,,,,,84.2
+M071,unseen,load_store,condition,1961,if (!mem_do_wdata) begin,if (!(!mem_do_wdata)) begin,amoand_w.S,2x2,43,2026-12-22 19:38:48,51c14a6,True,118.8,killed,42,pico_tile_stores.S,timeout,,0.1;0.2;0.3;1.1;1.2;1.3;2.1;2.2;2.3;3.1;3.2;3.3,,FAIL(TIMEOUT),281.0
