@@ -20,7 +20,7 @@ from __future__ import annotations
 import random
 import re
 
-from chia_openpiton.state_def import ARIANE_WAY_RULE
+from chia_openpiton.state_def import ARIANE_SET_RULE, ARIANE_WAY_RULE
 from mace import usage
 from mace.codesign.space import Design, DesignSpace, parse_design
 from mace.planner import render_inputs
@@ -148,7 +148,7 @@ Design space:
 {space}
 
 Total cache area budget: {budget} square microns over all tiles.
-{area_notes}{way_rule}
+{area_notes}{cache_rules}
 Propose {n} new designs, one per line, in exactly this format (a footer, not
 prose), using only values from the space above:
 
@@ -192,8 +192,9 @@ class LLMProposer:
                     f"{self.area_notes}\n"
                     if self.area_notes else ""
                 ),
-                way_rule=(
-                    f"{ARIANE_WAY_RULE} A design that breaks this is rejected without a simulation.\n"
+                cache_rules=(
+                    f"{ARIANE_WAY_RULE} {ARIANE_SET_RULE} A design that breaks either rule is rejected without a "
+                    "simulation.\n"
                     if self.spec.core == "ariane" else ""
                 ),
             )

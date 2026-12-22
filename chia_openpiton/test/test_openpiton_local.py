@@ -505,6 +505,12 @@ class TestBuildResult:
         assert art.errors == ("l1d has 8 ways, more than the L1.5's 4",)
         assert len(sims_argv) == 0
 
+    def test_an_ariane_config_against_the_set_rule_is_refused_without_sims(self, node, sims_argv):
+        art = node.build(PitonConfig(caches={"l1d": (16384, 4)}, source_rev="deadbeef", verilator_version="Verilator 5.020"))
+        assert (art.success, art.returncode, art.failure_reason) == (False, -1, "set_rule")
+        assert art.errors == ("l1d has 256 sets, more than the L1.5's 128",)
+        assert len(sims_argv) == 0
+
     def test_non_manycore_sys_builds_under_its_own_dir_and_binary_name(self, node, cfg):
         """A unit-test sys (e.g. ifu_esl_lfsr) builds a differently-named
         binary under build/<sys>/, not build/manycore/Vcmp_top -- the

@@ -40,7 +40,7 @@ from mace.loop import _config_for_task, run_gate_programs, run_mace_step
 from mace.replay import tag_for
 from mace.spec import DirectedTest, LoopOptions, MaceSpec, StepResult, Task
 from mace.tools import RtlEditTool
-from mace.workloads import RECOMMENDED_RTL_TIMEOUT, WORKLOADS_DIR
+from mace.workloads import COHERENCE_PROGRAM, RECOMMENDED_RTL_TIMEOUT, WORKLOADS_DIR, gate_programs
 
 logger = logging.getLogger(__name__)
 
@@ -629,8 +629,9 @@ def _run_batch(
         )
 
     def _check(node, config: PitonConfig, task: Task, query, tests: tuple[DirectedTest, ...] = ()) -> StepResult:
-        """*task*'s build and gate runs on *config*: the gate workloads,
-        then any directed *tests* an earlier task wrote."""
+        """*task*'s build and gate runs on *config*: the gate workloads, the
+        coherence program on changed Ariane caches (:func:`~mace.workloads.
+        gate_programs`), then any directed *tests* an earlier task wrote."""
         build = _build(node, config, task)
 
         if options.check == "build":
@@ -639,11 +640,11 @@ def _run_batch(
         if not build.success:
             return StepResult(task=task, query=query, build=build, run=None, passed=False)
 
-        programs, roots = spec.workloads, {}
+        programs, roots = gate_programs(spec, config), {COHERENCE_PROGRAM: str(WORKLOADS_DIR)}
         if tests:
             directory = directed.install_tests(node, directed.test_tag(run_id, iteration, task.id) + "i", tests)
-            programs = (*spec.workloads, *(t.program for t in tests))
-            roots = {t.program: directory for t in tests}
+            programs = (*programs, *(t.program for t in tests))
+            roots.update({t.program: directory for t in tests})
         runs, passed = run_gate_programs(
             lambda program: _run_program(node, config, task, program, roots.get(program)), programs
         )

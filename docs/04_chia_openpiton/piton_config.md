@@ -35,6 +35,8 @@ DEFAULT_CACHES = {
 MAX_TILES_PER_AXIS = 256
 COVERAGE_LINE_FLAG = "-vlt_build_args=--coverage-line"
 ARIANE_WAY_RULE = "On Ariane, neither the L1D nor the L1I may have more ways than the L1.5."
+ARIANE_SET_RULE = "On Ariane, the L1D may not have more sets than the L1.5 (sets = size / ways / 16)."
+L1_LINE_BYTES = 16
 ```
 
 `DEFAULT_CACHES` mirrors `piton/tools/src/sims/manycore.config`. Each cache name fills the `<name>` in `-config_<name>_size` and `-config_<name>_associativity`. `MAX_TILES_PER_AXIS` matches the limit `sims` enforces with `DIE. x_tiles can be at most 256`. Adding `COVERAGE_LINE_FLAG` to `extra_flags` turns on Verilator line coverage (see [Code Coverage](../01_mace_user/Code_Coverage.md)).
@@ -65,12 +67,27 @@ After validation it fills in each cache a `caches` mapping leaves out from `DEFA
 | `finish_mask` | `"1" * num_tiles`, one digit per tile |
 | `sims_flags()` | The `sims` arguments the configuration implies, in a stable order |
 | `way_violations()` | One line per L1 that has more ways than the L1.5, such as `l1d has 8 ways, more than the L1.5's 4`; empty for a configuration that keeps `ARIANE_WAY_RULE`, another core, or a unit-test `sys` |
+| `set_violations()` | One line, such as `l1d has 128 sets, more than the L1.5's 64`, when the configuration breaks `ARIANE_SET_RULE`; empty otherwise, and in the cases `way_violations()` is |
+| `cache_violations()` | The lines of `way_violations()`, then those of `set_violations()` |
 
 ### Ariane's way rule
 
 Ariane's L1.5 adapter, `core/cache_subsystem/wt_l15_adapter.sv` in the Ariane submodule, asserts `ARIANE_WAY_RULE`, but inside `` `ifndef VERILATOR ``.
 A Verilator build of a configuration that breaks the rule therefore compiles and runs.
 [build()](workspace_node.md) refuses such a configuration instead, and a co-design search rejects one before building it.
+
+### Ariane's set rule
+
+An L1D must drop a line when the L1.5 evicts it, because an invalidation from another core reaches the L1D through the L1.5.
+OpenPiton's L1.5 (`l15_pipeline.v.pyv`) finds the L1D copy of the evicted line with the index of the line it is fetching.
+The two indexes agree only when the L1D has no more sets than the L1.5.
+With more sets, the evicted line stays in the L1D, and a later plain load can return an old value.
+No file of OpenPiton checks this, so `build()` and a co-design search refuse such a configuration the same way.
+
+The rule leaves out the L1I, whose lines never enter the L1.5.
+`mace/workloads/stale_lines.c` tests for the same fault in simulation (see [Running the Loop](../01_mace_user/Running_the_Loop.md)).
+On a 2x2 mesh with a 4 KB four-way L1.5 (64 sets), it reads old values on every tile with a 2 KB direct-mapped L1D (128 sets) and on none with a 2 KB two-way L1D (64 sets).
+`matmul.c` passes on both designs.
 
 ### key and build_id
 

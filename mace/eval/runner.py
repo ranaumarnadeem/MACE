@@ -46,7 +46,7 @@ from mace.loop import run_gate_programs
 from mace.metrics import RunLabels, error_status, finish_run, record_resimulation
 from mace.orchestrator import run_mace_loop
 from mace.spec import LoopOptions, LoopResult, MaceSpec
-from mace.workloads import RECOMMENDED_RTL_TIMEOUT, WORKLOADS_DIR
+from mace.workloads import RECOMMENDED_RTL_TIMEOUT, WORKLOADS_DIR, gate_programs
 
 logger = logging.getLogger(__name__)
 
@@ -517,7 +517,7 @@ def _run_program(root: str, config, program: str, spec: MaceSpec):
 
 
 def resimulate_accepted(db, result: LoopResult, spec: MaceSpec, run_program=_run_program) -> int:
-    """Simulate the gate workloads on each design a build-only-check run
+    """Simulate the gate programs on each design a build-only-check run
     accepted, and record the verdicts; returns the number of designs.
 
     Only a passed run's last iteration holds accepted designs. Each is
@@ -532,7 +532,8 @@ def resimulate_accepted(db, result: LoopResult, spec: MaceSpec, run_program=_run
             continue
         root = str(Path(step.build.model_dir).parents[2])
         runs, _ = run_gate_programs(
-            lambda program: run_program(root, step.build.config, program, spec), spec.workloads
+            lambda program: run_program(root, step.build.config, program, spec),
+            gate_programs(spec, step.build.config),
         )
         for run in runs:
             record_resimulation(db, result.run_id, step.task.id, run)

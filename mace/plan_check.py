@@ -14,8 +14,8 @@ Each rule comes from a recorded failure:
 - ``required_define``: a task that builds without an RTL define the objective
   says it needs. The task that carried the define depended on the one
   without it, so the first level failed and the second never ran.
-- ``way_rule``: an Ariane cache geometry the build refuses, which costs an
-  iteration and a triage call.
+- ``way_rule`` and ``set_rule``: an Ariane cache geometry the build refuses,
+  which costs an iteration and a triage call.
 - ``missing_module``: a ``unit_test`` of an RTL path that does not exist.
 - ``repeated_failure``: a task that builds a configuration which already
   failed in this run. Builds are deterministic, so it fails again.
@@ -57,6 +57,7 @@ from mace.spec import MaceSpec, StepResult, Task
 SOURCE_EDIT = "source_edit"
 REQUIRED_DEFINE = "required_define"
 WAY_RULE = "way_rule"
+SET_RULE = "set_rule"
 MISSING_MODULE = "missing_module"
 REPEATED_FAILURE = "repeated_failure"
 KNOWN_BAD_CHANGE = "known_bad_change"
@@ -327,13 +328,16 @@ def check_plan(
                 "the tasks it depends on).",
             ))
 
-        violations = _config_for_task(spec, task).way_violations()
-        if violations:
-            problems.append(PlanProblem(
-                WAY_RULE, task.id,
-                f"task {task.id}'s caches break Ariane's way rule and the build refuses them: "
-                + "; ".join(violations) + ".",
-            ))
+        config = _config_for_task(spec, task)
+        for rule, name, violations in (
+            (WAY_RULE, "way rule", config.way_violations()), (SET_RULE, "set rule", config.set_violations()),
+        ):
+            if violations:
+                problems.append(PlanProblem(
+                    rule, task.id,
+                    f"task {task.id}'s caches break Ariane's {name} and the build refuses them: "
+                    + "; ".join(violations) + ".",
+                ))
 
         if bad_changes and task.id not in edited:
             made = set(config_changes(_config_for_task(spec, task), reference))

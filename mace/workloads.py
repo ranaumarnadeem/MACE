@@ -30,12 +30,25 @@ that accumulated it and stores nothing. matmul_scaled.c shares only a
 print-turn counter, touched with atomics; its other stores go to its own
 stack. Each program also
 needs a larger-than-default ``rtl_timeout`` -- see RECOMMENDED_RTL_TIMEOUT.
+
+stale_lines.c checks the caches and no spec has to name it. The other
+programs can all pass on a design whose L1D returns old values: they share
+data through atomics, which the L2 serves, or share nothing. It reads another
+hart's update with a plain load, after evicting the line from the L1.5.
+:func:`gate_programs` adds it to the gate of every multi-tile Ariane design
+whose caches differ from the defaults.
 """
 
 from __future__ import annotations
 
 import hashlib
 from pathlib import Path
+from typing import TYPE_CHECKING
+
+from chia_openpiton.state_def import DEFAULT_CACHES, PitonConfig
+
+if TYPE_CHECKING:
+    from mace.spec import MaceSpec
 
 WORKLOADS_DIR = Path(__file__).parent / "workloads"
 CHECKSUMS_FILE = WORKLOADS_DIR / "CHECKSUMS"
@@ -49,6 +62,19 @@ CHECKSUMS_FILE = WORKLOADS_DIR / "CHECKSUMS"
 # Scale up for a larger mesh, the same way that group's own multi-tile
 # sibling groups do.
 RECOMMENDED_RTL_TIMEOUT = 1_000_000
+
+# Finds an L1D that keeps a line its L1.5 evicted (see the module docstring).
+COHERENCE_PROGRAM = "stale_lines.c"
+
+
+def gate_programs(spec: MaceSpec, config: PitonConfig) -> tuple[str, ...]:
+    """The programs *config* must pass: *spec*'s gate workloads, then
+    :data:`COHERENCE_PROGRAM` on a multi-tile Ariane design whose caches
+    differ from the defaults. One tile has no other core to update a line."""
+    changed = config.core == "ariane" and config.sys == "manycore" and config.caches != DEFAULT_CACHES
+    if not changed or config.num_tiles == 1 or COHERENCE_PROGRAM in spec.workloads:
+        return spec.workloads
+    return (*spec.workloads, COHERENCE_PROGRAM)
 
 
 def compute_checksums(workloads_dir: Path = WORKLOADS_DIR) -> dict[str, str]:

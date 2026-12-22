@@ -2,7 +2,8 @@
 
 Each round asks the strategy for up to ``batch`` new designs. A design's
 cache area (see :mod:`mace.codesign.area`) is known before it is built, and
-so is whether it keeps :data:`~chia_openpiton.state_def.ARIANE_WAY_RULE`, so a
+so is whether it keeps :data:`~chia_openpiton.state_def.ARIANE_WAY_RULE`
+and :data:`~chia_openpiton.state_def.ARIANE_SET_RULE`, so a
 design over the area budget or against the rule is recorded as infeasible,
 with the reason, without a build or a simulation, and does not use up the
 search's simulations; the strategy hears about it like any other outcome.
@@ -38,7 +39,7 @@ from mace.metrics import (
     record_llm_calls,
     start_run,
 )
-from mace.spec import LoopOptions, MaceSpec
+from mace.spec import LoopOptions, MaceSpec, StepResult
 from mace.workloads import verify_checksums
 
 
@@ -59,7 +60,7 @@ class Evaluation:
     # False for a design rejected before any build.
     simulated: bool = True
     # Why a design was rejected before any build: over the area budget, or
-    # against the way rule; "" for a design that was built.
+    # against a cache rule; "" for a design that was built.
     rejected: str = ""
 
 
@@ -98,6 +99,15 @@ def run_codesign(
         raise
 
 
+def finish_time(spec: MaceSpec, result: StepResult) -> int | None:
+    """The summed ``sim_time`` of *result*'s gate workloads, or ``None`` for a
+    design that did not pass or has a run without one. The coherence program
+    (:func:`~mace.workloads.gate_programs`) is a check, so its time is
+    left out."""
+    times = [run.sim_time for run in result.runs if run.test in spec.workloads]
+    return sum(times) if result.passed and times and None not in times else None
+
+
 def _search(run_id, piton_roots, spec, strategy, db, simulations, batch, area_budget_um2, area_fn, calls):
     try:
         verify_checksums()
@@ -125,7 +135,7 @@ def _search(run_id, piton_roots, spec, strategy, db, simulations, batch, area_bu
             areas = {d: area_fn(d, tiles) for d in proposed}
             reasons = {}
             for d in proposed:
-                broken = d.way_violations(spec.core)
+                broken = d.cache_violations(spec.core)
                 if broken:
                     reasons[d] = "; ".join(broken)
                 elif area_budget_um2 is not None and areas[d].area_um2 > area_budget_um2:
@@ -167,11 +177,7 @@ def _search(run_id, piton_roots, spec, strategy, db, simulations, batch, area_bu
             new = []
             for design, result in zip(designs, results):
                 area: Area = areas[design]
-                sim_time = (
-                    sum(run.sim_time or 0 for run in result.runs)
-                    if result.passed and all(run.sim_time is not None for run in result.runs)
-                    else None
-                )
+                sim_time = finish_time(spec, result)
                 fits = area_budget_um2 is None or area.area_um2 <= area_budget_um2
                 evaluation = Evaluation(
                     index=len(history), round=round_no, design=design, passed=result.passed,

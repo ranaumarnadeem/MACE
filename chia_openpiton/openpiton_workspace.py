@@ -787,9 +787,11 @@ class OpenPitonWorkspaceNode(ColocatedNode):
         and errors if given one.
 
         An Ariane configuration that breaks
-        :data:`~chia_openpiton.state_def.ARIANE_WAY_RULE` is refused without
-        running ``sims``: the artifact fails with ``failure_reason="way_rule"``,
-        ``returncode=-1``, and the violations as its ``errors``.
+        :data:`~chia_openpiton.state_def.ARIANE_WAY_RULE` or
+        :data:`~chia_openpiton.state_def.ARIANE_SET_RULE` is refused without
+        running ``sims``: the artifact fails with ``failure_reason="way_rule"``
+        or ``"set_rule"``, ``returncode=-1``, and the violations as its
+        ``errors``.
 
         Args:
             piton_root: OpenPiton checkout root on the worker.
@@ -825,8 +827,9 @@ class OpenPitonWorkspaceNode(ColocatedNode):
             raise ValueError(f"sim_type must be one of {sorted(SIM_TYPES)}, got {sim_type!r}")
 
         # Before any cache lookup, so a model built before this check existed
-        # is not served either. See ARIANE_WAY_RULE in state_def.
-        violations = config.way_violations()
+        # is not served either. See ARIANE_WAY_RULE and ARIANE_SET_RULE in
+        # state_def.
+        violations = config.cache_violations()
         if violations:
             logger.error("refusing build_id=%s: %s", config.build_id, "; ".join(violations))
             return PitonBuildArtifact(
@@ -838,7 +841,7 @@ class OpenPitonWorkspaceNode(ColocatedNode):
                 binary_path="",
                 wall_time_s=0.0,
                 cache_key=config.key,
-                failure_reason="way_rule",
+                failure_reason="way_rule" if config.way_violations() else "set_rule",
                 errors=violations,
             )
 

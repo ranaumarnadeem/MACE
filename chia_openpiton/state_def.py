@@ -77,6 +77,17 @@ DEFAULT_CACHES: dict[str, tuple[int, int]] = {
 # checks it, and OpenPitonWorkspaceNode.build refuses such a configuration.
 ARIANE_WAY_RULE = "On Ariane, neither the L1D nor the L1I may have more ways than the L1.5."
 
+# No file of OpenPiton asserts this one. The L1.5 (l15_pipeline.v.pyv, "assuming
+# l1.5 is bigger or equal to l1d") finds the L1D copy of a line it evicts with
+# the index of the line it is fetching. The two indexes agree only when the L1D
+# has no more sets than the L1.5; with more, the evicted line stays in the L1D,
+# no later invalidation reaches it, and the core reads an old value. The L1I is
+# outside the rule: its lines never enter the L1.5, and the L2 invalidates them.
+ARIANE_SET_RULE = "On Ariane, the L1D may not have more sets than the L1.5 (sets = size / ways / 16)."
+
+# Line size of Ariane's L1D and of the L1.5.
+L1_LINE_BYTES = 16
+
 
 @dataclass(frozen=True)
 class PitonConfig:
@@ -175,6 +186,18 @@ class PitonConfig:
             if self.caches[name][1] > l15_ways
         )
 
+    def set_violations(self) -> tuple[str, ...]:
+        """How this configuration breaks :data:`ARIANE_SET_RULE`; empty in
+        the cases :meth:`way_violations` is."""
+        if self.core != "ariane" or self.sys != "manycore":
+            return ()
+        l1d, l15 = (size // assoc // L1_LINE_BYTES for size, assoc in (self.caches["l1d"], self.caches["l15"]))
+        return (f"l1d has {l1d} sets, more than the L1.5's {l15}",) if l1d > l15 else ()
+
+    def cache_violations(self) -> tuple[str, ...]:
+        """Every way this configuration breaks a rule on Ariane's caches."""
+        return self.way_violations() + self.set_violations()
+
     @property
     def key(self) -> str:
         """Stable content hash of this configuration."""
@@ -265,7 +288,7 @@ class PitonBuildArtifact:
     wall_time_s: float
     verilator_version: str = ""
     cache_key: str = ""
-    failure_reason: str = ""  # parse.build_failure_reason, "way_rule" when refused, "" on success
+    failure_reason: str = ""  # parse.build_failure_reason, "way_rule" or "set_rule" when refused, "" on success
     # True when this call skipped `sims` entirely because a prior successful
     # build for the identical config.key already exists on this worker.
     reused: bool = False
