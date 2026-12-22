@@ -141,10 +141,15 @@ class TestOpenPitonTests:
     def test_a_gate_workload_among_them_runs_once(self):
         assert workloads.gate_programs(self.SPEC, self.PICO).count("addi.S") == 1
 
-    def test_one_tile_adds_the_shared_operand_tests(self):
-        shared = set(workloads.OPENPITON_PICO_SHARED_OPERAND_TESTS)
-        assert shared <= set(workloads.openpiton_tests(self.SPEC, PitonConfig(core="pico")))
-        assert not shared & set(workloads.openpiton_tests(self.SPEC, self.PICO))
+    def test_one_tile_adds_the_tests_that_store_to_fixed_words(self):
+        one_tile = set(workloads.OPENPITON_PICO_ONE_TILE_TESTS)
+        assert one_tile <= set(workloads.openpiton_tests(self.SPEC, PitonConfig(core="pico")))
+        assert not one_tile & set(workloads.openpiton_tests(self.SPEC, self.PICO))
+
+    @pytest.mark.parametrize("test", ["sb.S", "sh.S", "sw.S", "amoand_w.S", "amominu_w.S"])
+    def test_a_mesh_leaves_out_every_test_that_stores_to_fixed_words(self, test):
+        # They passed on 2x2 and failed on 4x2 or 4x4 (pico_recheck_README.md).
+        assert test not in workloads.openpiton_tests(self.SPEC, PitonConfig(core="pico", x_tiles=4, y_tiles=4))
 
     def test_the_spec_can_turn_them_off(self):
         spec = dataclasses.replace(self.SPEC, openpiton_tests=False)
@@ -155,6 +160,6 @@ class TestOpenPitonTests:
         assert workloads.openpiton_tests(spec, PitonConfig(x_tiles=2, y_tiles=2)) == ()
 
     def test_the_lists_are_distinct_and_leave_out_simple_s(self):
-        listed = workloads.OPENPITON_PICO_TESTS + workloads.OPENPITON_PICO_SHARED_OPERAND_TESTS
+        listed = workloads.OPENPITON_PICO_TESTS + workloads.OPENPITON_PICO_ONE_TILE_TESTS
         assert len(set(listed)) == len(listed) == 53
         assert "simple.S" not in listed

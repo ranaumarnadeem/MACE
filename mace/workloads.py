@@ -40,10 +40,11 @@ whose caches differ from the defaults.
 
 A PicoRV32 design also runs OpenPiton's own PicoRV32 tests, one per
 instruction, from piton/verif/diag/assembly/riscv/pico in the checkout
-(:data:`OPENPITON_PICO_TESTS`), unless its spec sets ``openpiton_tests`` to
-False. Mutation testing of picorv32.v measured what they add: of 40 seeded
-faults, the five programs the pico tasks name killed 12 and all the tests 26
-(results/reframe/gate_ablation/mutation_pico_README.md).
+(:data:`OPENPITON_PICO_TESTS`, and on one tile
+:data:`OPENPITON_PICO_ONE_TILE_TESTS`), unless its spec sets
+``openpiton_tests`` to False. Mutation testing of picorv32.v measured what
+they add: of 40 seeded faults, the five programs the pico tasks name killed
+12 and all the tests 26 (results/reframe/gate_ablation/mutation_pico_README.md).
 """
 
 from __future__ import annotations
@@ -73,19 +74,24 @@ RECOMMENDED_RTL_TIMEOUT = 1_000_000
 # Finds an L1D that keeps a line its L1.5 evicted (see the module docstring).
 COHERENCE_PROGRAM = "stale_lines.c"
 
-# OpenPiton's PicoRV32 tests that the unmodified core passes on any mesh. Left
+# OpenPiton's PicoRV32 tests that every tile of a mesh can run at once. Left
 # out: simple.S, which has no ``pass`` label and so never reaches the good
-# trap, and OPENPITON_PICO_SHARED_OPERAND_TESTS.
+# trap, and OPENPITON_PICO_ONE_TILE_TESTS.
 OPENPITON_PICO_TESTS = (
-    "add.S", "addi.S", "amoand_w.S", "amominu_w.S", "and.S", "andi.S", "auipc.S", "beq.S", "bge.S", "bgeu.S",
-    "blt.S", "bltu.S", "bne.S", "div.S", "divu.S", "j.S", "jal.S", "jalr.S", "lb.S", "lbu.S", "lh.S", "lhu.S",
-    "lui.S", "lw.S", "mul.S", "mulh.S", "mulhsu.S", "mulhu.S", "or.S", "ori.S", "rem.S", "remu.S", "sb.S", "sh.S",
-    "sll.S", "slli.S", "slt.S", "slti.S", "sra.S", "srai.S", "srl.S", "srli.S", "sub.S", "sw.S", "xor.S", "xori.S",
+    "add.S", "addi.S", "and.S", "andi.S", "auipc.S", "beq.S", "bge.S", "bgeu.S", "blt.S", "bltu.S", "bne.S",
+    "div.S", "divu.S", "j.S", "jal.S", "jalr.S", "lb.S", "lbu.S", "lh.S", "lhu.S", "lui.S", "lw.S", "mul.S",
+    "mulh.S", "mulhsu.S", "mulhu.S", "or.S", "ori.S", "rem.S", "remu.S", "sll.S", "slli.S", "slt.S", "slti.S",
+    "sra.S", "srai.S", "srl.S", "srli.S", "sub.S", "xor.S", "xori.S",
 )
-# Atomic tests in which every tile updates the same memory word, so each tile
-# finds another tile's result and fails. They pass on a single tile.
-OPENPITON_PICO_SHARED_OPERAND_TESTS = (
-    "amoadd_w.S", "amomax_w.S", "amomaxu_w.S", "amomin_w.S", "amoor_w.S", "amoswap_w.S", "amoxor_w.S",
+# Tests that store to fixed words: the atomic tests to ``amo_operand``, the
+# store tests to ``tdat``. Every tile runs the same program, so on a mesh a
+# tile can load a value that another tile stored, and whether a test passes
+# depends on timing. Only a single tile runs them. On the unmodified core,
+# amoand_w.S, amominu_w.S, sb.S, sh.S, and sw.S pass on 2x2, and some of them
+# fail on 4x2 and 4x4 (results/reframe/gate_ablation/pico_recheck_README.md).
+OPENPITON_PICO_ONE_TILE_TESTS = (
+    "amoadd_w.S", "amoand_w.S", "amomax_w.S", "amomaxu_w.S", "amomin_w.S", "amominu_w.S", "amoor_w.S",
+    "amoswap_w.S", "amoxor_w.S", "sb.S", "sh.S", "sw.S",
 )
 
 
@@ -97,7 +103,7 @@ def openpiton_tests(spec: MaceSpec, config: PitonConfig) -> tuple[str, ...]:
         return ()
     tests = OPENPITON_PICO_TESTS
     if config.num_tiles == 1:
-        tests = tuple(sorted(tests + OPENPITON_PICO_SHARED_OPERAND_TESTS))
+        tests = tuple(sorted(tests + OPENPITON_PICO_ONE_TILE_TESTS))
     return tuple(t for t in tests if t not in spec.workloads)
 
 
