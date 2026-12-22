@@ -90,9 +90,9 @@ class MaceSpec:
     # (chia_openpiton.core_descriptor): the core's RTL, ISA, bus, and reset
     # vector. Required for "generic", empty for the other cores.
     core_descriptor: str = ""
-    # Whether a PicoRV32 design also runs OpenPiton's own PicoRV32 tests after
-    # the gate workloads (mace.workloads.OPENPITON_PICO_TESTS). False skips
-    # them, for a faster gate.
+    # Whether a PicoRV32 design also runs OpenPiton's own PicoRV32 tests, and
+    # on a mesh MACE's per-tile tests, after the gate workloads
+    # (mace.workloads.openpiton_tests). False skips them, for a faster gate.
     openpiton_tests: bool = True
 
     def run_options(self, program: str) -> tuple[str | None, tuple[str, ...]]:

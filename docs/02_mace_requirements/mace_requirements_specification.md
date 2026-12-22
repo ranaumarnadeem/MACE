@@ -93,7 +93,7 @@ Replay covers the return values of tagged calls and does not reproduce edits tha
 - **REQ-VER-16:** When the run specification sets `max_cycle`, MACE shall pass it to every gate workload's simulation as the testbench's cycle limit.
 - **REQ-VER-17:** For the core `generic`, MACE shall fail a task whose first simulation shows any tile's first request at an address other than the core descriptor's reset vector, even when its gate workloads pass.
 - **REQ-VER-18:** For a multi-tile Ariane design whose caches differ from the defaults, MACE shall also simulate `stale_lines.c` after the gate workloads, and shall fail the task when its verdict is not `pass`.
-- **REQ-VER-19:** For a PicoRV32 design, MACE shall also simulate OpenPiton's own PicoRV32 tests after the gate workloads, unless the run specification turns them off, and shall fail the task when any verdict is not `pass`.
+- **REQ-VER-19:** For a PicoRV32 design, MACE shall also simulate OpenPiton's own PicoRV32 tests after the gate workloads, and on a mesh MACE's per-tile store and atomic tests, unless the run specification turns them off, and shall fail the task when any verdict is not `pass`.
 
 ### Failure Analysis and Replanning
 

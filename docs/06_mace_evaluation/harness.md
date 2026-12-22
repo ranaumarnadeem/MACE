@@ -12,7 +12,7 @@ The evaluation harness runs every method on every task of a suite, records each 
 `examples/eval/tasks_sparc.yaml` holds the OpenSPARC T1 tasks, which need Verilator 5.052; run them with `--suite` and a `VERILATOR_ROOT` that points at 5.052.
 Each task names a core, a mesh, the gate workloads, the objective every method gets, a budget, and optional `rtl_timeout` and `max_cycle` limits for every simulation; [Running the Loop](../01_mace_user/Running_the_Loop.md) describes both.
 An optional `workload_args` block maps a program to its own `finish_mask`, a quoted string of hex digits, and extra `run_args`.
-`openpiton_tests: false` drops OpenPiton's own PicoRV32 tests from a PicoRV32 task's gate.
+`openpiton_tests: false` drops OpenPiton's own PicoRV32 tests and MACE's per-tile tests from a PicoRV32 task's gate.
 Its `expert` block holds the known passing configuration: cache overrides and extra RTL defines on top of the defaults.
 
 `verified: true` marks a task whose expert configuration has passed.

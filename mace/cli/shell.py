@@ -652,8 +652,8 @@ class MaceShell(cmd.Cmd):
         Yosys/OpenROAD-style familiarity but has no effect: output is always
         verbose here (a standing project decision, not a togglable default)
         -- see the note this command prints if you pass it.
-        -no_openpiton_tests skips OpenPiton's own PicoRV32 tests in this
-        run's gate."""
+        -no_openpiton_tests skips OpenPiton's own PicoRV32 tests and MACE's
+        per-tile tests in this run's gate."""
         c = self.console
         # "logging should be verbose" is the project owner's own standing
         # instruction, not just an opt-in flag -- -verbose/--verbose are

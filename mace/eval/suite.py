@@ -70,8 +70,8 @@ run arguments its run needs, as OpenSPARC T1's multi-thread diags do. A
         finish_mask: "3333"
         run_args: [-midas_args=-DTHREAD_COUNT=8]
 
-``openpiton_tests: false`` skips OpenPiton's own PicoRV32 tests, which a
-PicoRV32 task otherwise runs after its gate workloads (see
+``openpiton_tests: false`` skips OpenPiton's own PicoRV32 tests and MACE's
+per-tile tests, which a PicoRV32 task otherwise runs after its gate workloads (see
 ``mace.workloads.openpiton_tests``).
 
 ``source_fault`` plants a bug in the design: text replacements, each with a
