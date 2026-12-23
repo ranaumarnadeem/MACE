@@ -35,9 +35,10 @@ MACE reached the best design at design 1, 2, 2, 2, 2, 3, 3 on `matmul.c` and at 
 
 ## What limits these results
 
-- The model proposed the best design first in 3 of the 8 streaming searches and in 1 of the 7 on `matmul.c`, before it saw any result. The program's name tells it what kind of program runs, and no search ran with the name hidden.
+- A round has two proposals, and the first round's come before any result. The best design was one of them in 5 of the 7 searches on `matmul.c` and 6 of the 8 on streaming, and the very first proposal in 1 and 3. The searches' speed is mostly what the model knows before it simulates. The program's name tells it what kind of program runs, and no search ran with the name hidden.
 - The 95% area was chosen after the baselines' results on `stream_dot.c` were known, and before any search ran with it. At the full area, the default design is within 0.15% of that program's best.
 - The rules in `rules.csv` were compared after the searches ended.
+- Taking designs in turn from "largest L1D, then L2" and "largest L2, then L1D" reaches the best design after 1 to 4 designs on both programs, the same as MACE's slowest search. Each program's best design lies at one end of the trade between a large L2 and large private caches, and in 13 of the 15 searches the first round proposed one design from each end. `scripts/reframe/access_revision.py` computes both counts. This rule was built after the results were known.
 
 ## Runs that gave no result
 
