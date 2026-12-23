@@ -219,14 +219,34 @@ class TestWorkloadTables:
         assert spec.workloads == ("stream_dot.c",)
         assert spec.objective.replace("stream_dot.c", "matmul.c") == task.spec().objective != spec.objective
 
+    def test_at_95_percent_the_search_and_the_baselines_share_48_designs_without_the_default(self):
+        from mace.codesign.area import design_area
+        from mace.codesign.space import Design
+
+        task, budget, _ = real_task()
+        inside, _ = TestMaceReplay().designs(task, 0.95 * budget)
+        lookup = workload_search.lookup_for("stream_dot.c", 0.95)
+        _, feasible = workload_search.table_for("stream_dot.c", 0.95)
+        assert set(lookup) == set(inside) and len(lookup) == len(feasible) == 48
+        assert Design.of({}) not in lookup and Design.of({}) in workload_search.lookup_for("stream_dot.c")
+        assert min(lookup.values()) == min(workload_search.lookup_for("stream_dot.c").values())
+        assert all(design_area(d, 4).area_um2 <= 0.95 * budget for d in lookup)
+
+    def test_at_95_percent_the_prompt_says_so_and_changes_nothing_else(self):
+        task, _, _ = real_task()
+        whole, part = (workload_search.spec_for(task, "stream_dot.c", r).objective for r in (1.0, 0.95))
+        assert "within 95% of the cache area of OpenPiton's default" in part
+        assert part.replace("95% of ", "") == whole
+        assert workload_search.name_for("stream_dot.c", 0.95) == "stream_dot_area95"
+
     def test_the_rule_starts_with_the_largest_l1d(self):
         _, feasible = workload_search.table_for("stream_dot.c")
         order = workload_search.l1d_first(feasible)
         assert order[0]["l1d_size"] == 16384 and len(order) == 53
 
     def test_the_dollar_stop_prices_a_failed_call_at_the_most_it_can_cost(self, tmp_path):
-        (tmp_path / "stream_dot.c").mkdir()
-        (tmp_path / "stream_dot.c" / "calls_0.csv").write_text("usd,ok\n0.03,True\n0.0,False\n")
+        (tmp_path / "stream_dot").mkdir()
+        (tmp_path / "stream_dot" / "calls_0.csv").write_text("usd,ok\n0.03,True\n0.0,False\n")
         assert workload_search.spent_usd(tmp_path) == pytest.approx(0.03 + workload_search.FAILED_CALL_USD)
 
 
@@ -266,7 +286,7 @@ class TestWorkloadSearchEndToEnd:
         self._patch(monkeypatch, replies[:4])  # the fifth call raises
         with pytest.raises(RuntimeError, match="exhausted"):
             workload_search.search("stream_dot.c", 0, tmp_path / "cut", 5)
-        out = tmp_path / "cut" / "stream_dot.c"
+        out = tmp_path / "cut" / "stream_dot"
         assert not (out / "runs_0.csv").exists() and len(self.rows(out / "partial_runs_0.csv")) == 8
 
         made = self._patch(monkeypatch, replies[4:])
@@ -274,7 +294,7 @@ class TestWorkloadSearchEndToEnd:
         assert not (out / "partial_runs_0.csv").exists()
         assert all(d.describe() in made[0][2].calls[0][0] for d in inside[:8])  # the prompt shows the saved rounds
         keep = ("idx", "round", "design", "simulated", "feasible", "sim_time", "rejected")
-        whole = self.rows(tmp_path / "whole" / "stream_dot.c" / "runs_0.csv")
+        whole = self.rows(tmp_path / "whole" / "stream_dot" / "runs_0.csv")
         assert [[r[k] for k in keep] for r in self.rows(out / "runs_0.csv")] == [[r[k] for k in keep] for r in whole]
         assert len(whole) == 20 and [r["ok"] for r in self.rows(out / "calls_0.csv")].count("False") == 1
         assert len(self.rows(out / "calls_0.csv")) == 11
@@ -284,10 +304,24 @@ class TestWorkloadSearchEndToEnd:
         self._patch(monkeypatch, replies[:3] + ["no designs", "none again"])
         with pytest.raises(SystemExit, match="after 6 simulations"):
             workload_search.search("stream_dot.c", 1, tmp_path, 5)
-        assert not (tmp_path / "stream_dot.c" / "runs_1.csv").exists()
+        assert not (tmp_path / "stream_dot" / "runs_1.csv").exists()
+
+    def test_at_95_percent_the_default_design_is_rejected_at_no_cost_and_the_budget_reaches_the_prompt(self, monkeypatch, tmp_path):
+        from mace.codesign.space import Design
+
+        task, budget, _ = real_task()
+        inside, _ = TestMaceReplay().designs(task, 0.95 * budget)
+        replies = [f"DESIGN: {Design.of({}).describe()}\nDESIGN: {inside[0].describe()}"]
+        replies += ["\n".join(f"DESIGN: {d.describe()}" for d in inside[1 + 2 * i:3 + 2 * i]) for i in range(10)]
+        made = self._patch(monkeypatch, replies)
+        assert workload_search.search("stream_dot.c", 0, tmp_path, 5, 0.95) == 0
+        rows = self.rows(tmp_path / "stream_dot_area95" / "runs_0.csv")
+        assert rows[0]["rejected"] == "over the area budget" and rows[0]["simulated"] == "False"
+        assert sum(r["simulated"] == "True" for r in rows) == 20 and all(r["sim_time"] for r in rows[1:])
+        assert f"Total cache area budget: {0.95 * budget:.0f} square microns" in made[0][2].calls[0][0]
 
     def test_no_search_starts_past_the_dollar_stop(self, monkeypatch, tmp_path):
         made = self._patch(monkeypatch, [])
-        (tmp_path / "stream_dot.c").mkdir()
-        (tmp_path / "stream_dot.c" / "calls_0.csv").write_text("usd,ok\n5.0,True\n")
+        (tmp_path / "stream_dot").mkdir()
+        (tmp_path / "stream_dot" / "calls_0.csv").write_text("usd,ok\n5.0,True\n")
         assert workload_search.search("stream_dot.c", 1, tmp_path, 5) == 1 and not made
