@@ -171,6 +171,18 @@ class TestMaceReplay:
         assert [(e.design, e.simulated) for e in history] == [(breaker, False), (inside[0], True)]
         assert "more than the L1.5" in history[0].rejected
 
+    def test_a_search_that_an_llm_error_ends_saves_its_rounds_and_its_failed_call(self):
+        from mace.test.conftest import FakeLLM
+
+        task, budget, notes = real_task()
+        inside, _ = self.designs(task, budget)
+        llm = FakeLLM(responses=["\n".join(f"DESIGN: {d.describe()}" for d in inside[:2])])  # the second call raises
+        saved = []
+        with pytest.raises(RuntimeError, match="exhausted"):
+            mace_replay.replay_search(llm, task.spec(), task.codesign.space, {d: 5 for d in inside}, budget, notes,
+                                      save=lambda h, c: saved.append((len(h), [x.ok for x in c])))
+        assert saved == [(2, [True]), (2, [True, False])]
+
 
 # --- the search on another workload's table ------------------------------------------------------------------------
 
@@ -201,3 +213,8 @@ class TestWorkloadTables:
         _, feasible = workload_search.table_for("stream_dot.c")
         order = workload_search.l1d_first(feasible)
         assert order[0]["l1d_size"] == 16384 and len(order) == 53
+
+    def test_the_dollar_stop_prices_a_failed_call_at_the_most_it_can_cost(self, tmp_path):
+        (tmp_path / "stream_dot.c").mkdir()
+        (tmp_path / "stream_dot.c" / "calls_0.csv").write_text("usd,ok\n0.03,True\n0.0,False\n")
+        assert workload_search.spent_usd(tmp_path) == pytest.approx(0.03 + 0.08)

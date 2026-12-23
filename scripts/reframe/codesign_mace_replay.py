@@ -73,9 +73,11 @@ class RetryingLLM:
         return getattr(self._llm, name)
 
 
-def replay_search(llm, spec, space, lookup, area_budget_um2, area_notes_text, simulations=20, batch=2, area_fn=None):
+def replay_search(llm, spec, space, lookup, area_budget_um2, area_notes_text, simulations=20, batch=2, area_fn=None,
+                  save=None):
     """One search as mace.codesign.run._search runs it, with *lookup* in place of builds. Returns (evaluations, calls),
-    the calls being the UsageLog's LLM calls, one per round."""
+    the calls being the UsageLog's LLM calls, one per round. *save*, when given, gets both lists after every round and
+    before an LLM error is raised, so a search that ends early keeps its rounds and its calls."""
     from mace import usage
     from mace.codesign.area import design_area
     from mace.codesign.run import Evaluation
@@ -96,7 +98,13 @@ def replay_search(llm, spec, space, lookup, area_budget_um2, area_notes_text, si
         while simulated() < simulations and len(history) < 10 * simulations:
             want = min(batch, simulations - simulated())
             seen = {e.design for e in history}
-            proposed = [d for d in strategy.propose(history, want) if d not in seen][:want]
+            try:
+                proposed = [d for d in strategy.propose(history, want) if d not in seen][:want]
+            except Exception:
+                taken.extend(calls.take())
+                if save is not None:
+                    save(history, taken)
+                raise
             taken.extend(calls.take())
             areas = {d: area_fn(d, tiles) for d in proposed}
             reasons = {}
@@ -125,6 +133,8 @@ def replay_search(llm, spec, space, lookup, area_budget_um2, area_notes_text, si
                         feasible=sim_time is not None, sim_time=sim_time, area_um2=areas[d].area_um2,
                         read_energy_nj=areas[d].read_energy_nj, area_source=areas[d].source, wall_s=0.0))
             round_no += 1
+            if save is not None:
+                save(history, taken)
     return history, taken
 
 

@@ -15,8 +15,9 @@ The finish times are RTL simulations: workload_sweep.csv for stream_dot.c and sh
 The protocol was fixed before the first search: 8 searches, Gemini 2.5 Flash on Vertex AI, 20 simulations each, scored
 on the exact best design and on designs within 1% of it. Every finished search counts.
 
-Run, in WSL, from the repo root. The searches write one file per run under --work, so several can run at once; the
-summary merges them into results/reframe/codesign/<program>/ and adds the baselines:
+Run, in WSL, from the repo root. The searches write one file per run under --work, so several can run at once. A
+search that an LLM error ends keeps its rounds in partial_runs_<run>.csv and does not count as finished; starting the run
+again moves those files to failed/. The summary merges the finished ones into results/reframe/codesign/<program>/ and adds the baselines:
     GOOGLE_CLOUD_PROJECT=<project> python scripts/reframe/codesign_workload_search.py --search --run 0
     python scripts/reframe/codesign_workload_search.py --summary
 """
@@ -43,6 +44,9 @@ MODEL = "gemini-2.5-flash"
 BANDS = (("opt", 0.0), ("1pct", 0.01))
 AT = (1, 3, 5, 10, 20)
 STARTUPS = (2, 5, 10)
+# A call that raises reports no tokens. The dollar stop prices it at the most it can cost: CHIA sends a truncated call
+# twice, each up to 16,000 output tokens at $2.50 per million.
+FAILED_CALL_USD = 2 * 16_000 * 2.50 / 1e6
 
 
 def times_for(program: str) -> dict[str, int]:
@@ -96,6 +100,12 @@ def write(path: Path, fields: list[str], rows: list[dict]) -> None:
         writer.writerows(rows)
 
 
+def spent_usd(work: Path) -> float:
+    """What the searches under *work* have cost so far, with each failed call at FAILED_CALL_USD."""
+    return sum(float(r["usd"]) if r["ok"] == "True" else FAILED_CALL_USD
+               for p in work.rglob("calls_*.csv") for r in csv.DictReader(open(p, newline="")))
+
+
 def search(program: str, run: int, work: Path, limit_usd: float) -> int:
     import ray
 
@@ -110,26 +120,38 @@ def search(program: str, run: int, work: Path, limit_usd: float) -> int:
     if runs_csv.exists():
         print(f"run {run} is already done")
         return 0
-    spent = sum(float(r["usd"]) for p in work.glob("*/calls_*.csv") for r in csv.DictReader(open(p, newline="")))
+    for path in (calls_csv, out / f"partial_runs_{run}.csv"):
+        if path.exists():
+            (out / "failed").mkdir(exist_ok=True)
+            path.rename(out / "failed" / f"{path.stem}_{datetime.now():%m%d%H%M%S}.csv")
+    spent = spent_usd(work)
     if spent >= limit_usd:
         print(f"run {run} not started: ${spent:.2f} spent, the limit is ${limit_usd:.2f}")
         return 1
     task = next(t for t in load_suite(cr.REPO / "examples" / "eval" / "tasks.yaml") if t.id == TASK_ID)
     space, spec, tiles = task.codesign.space, spec_for(task, program), task.mesh[0] * task.mesh[1]
     budget = task.codesign.area_budget_ratio * design_area(Design.of({}), tiles).area_um2
+    stamp = {"run": run, "backend": "vertex", "model": MODEL}
+
+    def save(history, calls, finished=False) -> None:
+        utc = datetime.now(timezone.utc).strftime("%F %T")
+        write(calls_csv, mr.CALL_FIELDS, [
+            {**stamp, "utc": utc, "round": i, "requests": c.requests or 1, "input_tokens": c.input_tokens,
+             "output_tokens": c.output_tokens, "thinking_tokens": c.thinking_tokens, "usd": round(c.usd, 6),
+             "latency_s": round(c.latency_s or c.wall_s, 2), "ok": c.ok} for i, c in enumerate(calls)])
+        partial = out / f"partial_runs_{run}.csv"
+        write(runs_csv if finished else partial, mr.RUN_FIELDS, [
+            {**stamp, "utc": utc, "commit": commit(), "idx": e.index, "round": e.round, "design": e.design.describe(),
+             "simulated": e.simulated, "feasible": e.feasible,
+             "sim_time": e.sim_time if e.sim_time is not None else "", "rejected": e.rejected} for e in history])
+        if finished:
+            partial.unlink(missing_ok=True)
+
     ray.init(address="local", resources={creds_resource("vertex"): 1}, include_dashboard=False)
     llm = mr.RetryingLLM(make_llm("vertex", model=MODEL))
     history, calls = mr.replay_search(llm, spec, space, lookup_for(program), budget, area_notes(space, tiles),
-                                      task.codesign.simulations, task.codesign.batch)
-    stamp = {"run": run, "utc": datetime.now(timezone.utc).strftime("%F %T"), "backend": "vertex", "model": MODEL}
-    write(calls_csv, mr.CALL_FIELDS, [
-        {**stamp, "round": i, "requests": c.requests or 1, "input_tokens": c.input_tokens,
-         "output_tokens": c.output_tokens, "thinking_tokens": c.thinking_tokens, "usd": round(c.usd, 6),
-         "latency_s": round(c.latency_s or c.wall_s, 2), "ok": c.ok} for i, c in enumerate(calls)])
-    write(runs_csv, mr.RUN_FIELDS, [
-        {**stamp, "commit": commit(), "idx": e.index, "round": e.round, "design": e.design.describe(),
-         "simulated": e.simulated, "feasible": e.feasible, "sim_time": e.sim_time if e.sim_time is not None else "",
-         "rejected": e.rejected} for e in history])
+                                      task.codesign.simulations, task.codesign.batch, save=save)
+    save(history, calls, finished=True)
     best = min((e.sim_time for e in history if e.feasible), default=None)
     print(f"{datetime.now():%F %T} {program} run {run}: {sum(e.simulated for e in history)} simulated, "
           f"{sum(bool(e.rejected) for e in history)} rejected, best {best}, optimum {min(times_for(program).values())}, "
