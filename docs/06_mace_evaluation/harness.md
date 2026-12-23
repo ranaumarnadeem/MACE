@@ -73,6 +73,7 @@ On a checkout whose cached models you want to keep, pass `--keep-cache`.
 
 Each run records its method, task, and repeat in the `runs` table, and the environment in `runs.meta`: MACE's commit and whether the tree had uncommitted changes, each checkout's source fingerprint and Verilator version, the backend, the model, the host, and `MAKEFLAGS`.
 `--no-task-prompts` turns off each task's own LLM call, and the choice is recorded in `runs.meta`. The fast path already does this in every method that keeps it on, `one_shot` included, so the flag changes only `no_fast_path`.
+`--no-openpiton-tests` gates each PicoRV32 task on its own workloads, as the runs before OpenPiton's tests joined the gate did, and records `openpiton_tests: off` in `runs.meta`.
 A batch whose methods are all among `expert`, `expert_clean`, the `faultcheck_<fault>` methods, `codesign_random`, `codesign_grid`, `codesign_bayes`, and the `rtlparam_*` methods other than `rtlparam_mace` calls no LLM, so it builds no backend, needs no GCP project, and records the backend and model as null.
 
 ```bash

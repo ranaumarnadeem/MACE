@@ -34,6 +34,7 @@ Run:
 from __future__ import annotations
 
 import argparse
+import dataclasses
 import logging
 import os
 
@@ -65,6 +66,9 @@ def main() -> int:
     ap.add_argument("--no-task-prompts", action="store_true",
                     help="Skip each task's own LLM call, whose reply changes nothing that is built")
     ap.add_argument("--keep-cache", action="store_true", help="Do not empty the build cache before each job")
+    ap.add_argument("--no-openpiton-tests", action="store_true",
+                    help="Gate each PicoRV32 task on its own workloads only, as the runs before commit 486b114 did; "
+                         "recorded as openpiton_tests=off in every run's meta")
     ap.add_argument("--label", action="append", default=[], metavar="KEY=VALUE",
                     help="Recorded in every run's meta, e.g. --label reverted_fix=11 for a checkout "
                          "patched with PATCH_SKIP=11; repeatable")
@@ -91,6 +95,9 @@ def main() -> int:
         if not sep or not key:
             ap.error(f"--label needs KEY=VALUE, got {item!r}")
         labels[key] = value
+    if args.no_openpiton_tests:
+        tasks = tuple(dataclasses.replace(t, openpiton_tests=False) for t in tasks)
+        labels["openpiton_tests"] = "off"
     jobs = plan_jobs(tasks, methods, args.repeats, once_repeats=args.expert_repeats, seed=args.shuffle_seed)
 
     if args.dry_run:
