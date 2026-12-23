@@ -95,6 +95,8 @@ python examples/eval_batch.py --piton-root ~/openpiton --methods one_shot,retry_
 
 `mace.azure.AZURE_USD_PER_M_TOKENS` holds Azure's list prices of `gpt-oss-120b`, `gpt-4.1-mini`, `Llama-3.3-70B-Instruct`, and `Phi-4`.
 Azure counts reasoning tokens in the output tokens, so a reply's `thinking_tokens` is 0.
+A call may write up to 16000 tokens, the CHIA default, except on `Phi-4`, whose 16384-token context holds the prompt and the reply: `mace.azure.MAX_OUTPUT_TOKENS` caps it at 4096.
+Azure's `Phi-4` deployment does not accept tool calls, so it cannot run an `rtl` task or the `_rtl` methods.
 
 ## Key-based backends
 

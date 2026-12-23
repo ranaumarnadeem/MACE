@@ -100,6 +100,13 @@ class TestConstruction:
         with pytest.raises(ValueError, match=azure.ENDPOINT_ENV):
             make_llm("azure", model="gpt-oss-120b")
 
+    def test_phi_4_caps_its_output_to_fit_its_context(self):
+        assert make_llm("azure", model="Phi-4").max_tokens == azure.MAX_OUTPUT_TOKENS["Phi-4"]
+
+    def test_other_models_keep_chia_s_cap_and_an_explicit_cap_wins(self):
+        assert make_llm("azure", model="gpt-oss-120b").max_tokens == 16000
+        assert make_llm("azure", model="Phi-4", max_tokens=1000).max_tokens == 1000
+
     def test_there_is_no_default_model(self):
         with pytest.raises(TypeError):
             make_llm("azure")

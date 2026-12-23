@@ -46,6 +46,10 @@ AZURE_USD_PER_M_TOKENS: dict[str, tuple[float, float]] = {
     "Phi-4": (0.125, 0.50),
 }
 
+# The output-token cap of each call, where CHIA's default of 16000 does not fit: Phi-4's context holds 16384 tokens,
+# prompt and reply together.
+MAX_OUTPUT_TOKENS: dict[str, int] = {"Phi-4": 4096}
+
 # Replaced by tests.
 _clock = time.time
 _urlopen = urllib.request.urlopen
@@ -88,6 +92,8 @@ class AzureLLM(OpenAICompatLLM):
             raise ValueError(f"the azure backend needs {ENDPOINT_ENV}, the resource's /openai/v1/ endpoint")
         kwargs.setdefault("token_provider", managed_identity_token)
         kwargs.setdefault("logging_name", "azure")
+        if model in MAX_OUTPUT_TOKENS:
+            kwargs.setdefault("max_tokens", MAX_OUTPUT_TOKENS[model])
         super().__init__(model=model, base_url=base_url, **kwargs)
 
     @ChiaFunction(resources={"azure_creds": 0.01})
