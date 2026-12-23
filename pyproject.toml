@@ -47,7 +47,7 @@ include = ["chia_openpiton*", "mace*"]
 # (mace/workloads.py), and the logs compare_to_fixture() reads
 # (chia_openpiton/tools.py). Without these, a non-editable install lacks them.
 [tool.setuptools.package-data]
-mace = ["workloads/*.c", "workloads/CHECKSUMS"]
+mace = ["workloads/*.c", "workloads/*.S", "workloads/CHECKSUMS"]
 chia_openpiton = ["test/fixtures/*.log"]
 
 [tool.ruff]

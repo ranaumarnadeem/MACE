@@ -6,8 +6,12 @@ Run:
 
 from __future__ import annotations
 
+import ast
 import dataclasses
+import fnmatch
 import hashlib
+import re
+from pathlib import Path
 
 import pytest
 
@@ -171,3 +175,11 @@ class TestOpenPitonTests:
         listed = workloads.OPENPITON_PICO_TESTS + workloads.OPENPITON_PICO_ONE_TILE_TESTS
         assert len(set(listed)) == len(listed) == 53
         assert "simple.S" not in listed
+
+
+def test_the_wheel_ships_every_workload():
+    text = (Path(__file__).resolve().parents[2] / "pyproject.toml").read_text()
+    patterns = ast.literal_eval(re.search(r"^mace = (\[.*\])$", text, re.M)[1])
+    left_out = [name for name in workloads.compute_checksums()
+                if not any(fnmatch.fnmatch(f"workloads/{name}", p) for p in patterns)]
+    assert left_out == []
