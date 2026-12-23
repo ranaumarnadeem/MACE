@@ -1,6 +1,7 @@
 // syscalls.c: the C library a program on the generic tile gets. It has exit,
-// putchar, printstr, a small printf, and the string functions gcc may call
-// on its own. Output goes to the fake UART (util.h), unbuffered.
+// putchar, printstr, a small printf, and the string and 32-bit arithmetic
+// functions gcc may call on its own. Output goes to the fake UART (util.h),
+// unbuffered.
 
 #include <stdarg.h>
 #include <stddef.h>
@@ -42,6 +43,73 @@ int puts(const char *s)
   putchar('\n');
   return 0;
 }
+
+// gcc calls these for 32-bit multiply and divide when the core has no such
+// instruction. libgcc has them too, but some toolchains ship libgcc for 64-bit
+// cores only. Results match the M extension's instructions, also for a zero
+// divisor.
+#ifndef __riscv_mul
+uint32_t __mulsi3(uint32_t a, uint32_t b)
+{
+  uint32_t product = 0;
+  for (; a; a >>= 1, b <<= 1)
+    if (a & 1)
+      product += b;
+  return product;
+}
+#endif
+
+#ifndef __riscv_div
+static uint32_t divide(uint32_t n, uint32_t d, uint32_t *remainder)
+{
+  uint32_t quotient = 0, bit = 1;
+  if (!d) {
+    *remainder = n;
+    return UINT32_MAX;
+  }
+  for (; d < n && !(d >> 31); d <<= 1)
+    bit <<= 1;
+  for (; bit; bit >>= 1, d >>= 1)
+    if (n >= d) {
+      n -= d;
+      quotient |= bit;
+    }
+  *remainder = n;
+  return quotient;
+}
+
+static uint32_t magnitude(int32_t v)
+{
+  return v < 0 ? -(uint32_t)v : (uint32_t)v;
+}
+
+uint32_t __udivsi3(uint32_t n, uint32_t d)
+{
+  uint32_t remainder;
+  return divide(n, d, &remainder);
+}
+
+uint32_t __umodsi3(uint32_t n, uint32_t d)
+{
+  uint32_t remainder;
+  divide(n, d, &remainder);
+  return remainder;
+}
+
+int32_t __divsi3(int32_t n, int32_t d)
+{
+  uint32_t remainder;
+  uint32_t quotient = divide(magnitude(n), magnitude(d), &remainder);
+  return d && (n < 0) != (d < 0) ? -quotient : quotient;
+}
+
+int32_t __modsi3(int32_t n, int32_t d)
+{
+  uint32_t remainder;
+  divide(magnitude(n), magnitude(d), &remainder);
+  return n < 0 ? -remainder : remainder;
+}
+#endif
 
 // Prints v in the given base, padded on the left to width with pad.
 static int put_number(uint32_t v, unsigned base, int width, char pad)

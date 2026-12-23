@@ -11,7 +11,9 @@ Run:
 
 from __future__ import annotations
 
+import ctypes
 import os
+import random
 import shutil
 import stat
 import subprocess
@@ -231,6 +233,57 @@ class TestPatchedRv32AsWithStubs:
         assert "has no crt.S" in result.stderr
 
 
+def _signed(v: int) -> int:
+    return v - 2**32 if v & 0x80000000 else v
+
+
+def _m_extension(op: str, a: int, b: int) -> int:
+    """The result mul, div, divu, rem, or remu gives for two 32-bit registers."""
+    if op == "mul":
+        return (a * b) % 2**32
+    if op in ("div", "rem"):
+        a, b = _signed(a), _signed(b)
+    if b == 0:
+        quotient, remainder = -1, a
+    else:
+        quotient = abs(a) // abs(b) * (1 if (a < 0) == (b < 0) else -1)
+        remainder = a - quotient * b
+    return (quotient if op.startswith("div") else remainder) % 2**32
+
+
+@pytest.mark.skipif(shutil.which("gcc") is None, reason="needs gcc")
+class TestSoftwareArithmetic:
+    """syscalls.c's multiply and divide, built for the host and compared with
+    the M extension's results."""
+
+    ROUTINES = {"__mulsi3": "mul", "__divsi3": "div", "__udivsi3": "divu", "__modsi3": "rem", "__umodsi3": "remu"}
+
+    @pytest.fixture(scope="class")
+    def runtime(self, tmp_path_factory):
+        out = tmp_path_factory.mktemp("softmath")
+        (out / "exit.c").write_text("void _generic_exit(int code) { (void)code; for (;;); }\n")
+        result = subprocess.run(
+            ["gcc", "-O2", "-std=gnu99", "-shared", "-fPIC", "-fno-builtin-printf", "-nostdlib", "-w",
+             str(GENERIC_INCLUDE / "syscalls.c"), str(out / "exit.c"), "-o", str(out / "runtime.so")],
+            capture_output=True, text=True, timeout=60,
+        )
+        assert result.returncode == 0, result.stderr
+        return ctypes.CDLL(str(out / "runtime.so"))
+
+    @pytest.mark.parametrize("routine", sorted(ROUTINES))
+    def test_results_match_the_m_extension(self, runtime, routine):
+        function = getattr(runtime, routine)
+        function.argtypes = (ctypes.c_uint32, ctypes.c_uint32)
+        function.restype = ctypes.c_uint32
+        edges = [0, 1, 2, 3, 7, 10, 16, 0x7FFFFFFE, 0x7FFFFFFF, 0x80000000, 0x80000001, 0xFFFFFFF6, 0xFFFFFFFE, 0xFFFFFFFF]
+        rng = random.Random(19)
+        pairs = [(a, b) for a in edges for b in edges]
+        pairs += [(rng.getrandbits(rng.randint(1, 32)), rng.getrandbits(rng.randint(1, 32))) for _ in range(20000)]
+        for a, b in pairs:
+            want = _m_extension(self.ROUTINES[routine], a, b)
+            assert function(a, b) == want, f"{routine}({a:#x}, {b:#x})"
+
+
 C_PROGRAMS = ("generic_c_hello.c", "generic_c_flags.c", "generic_c_fail.c")
 # The gate workloads that need the A extension: they use amo instructions.
 ATOMIC_WORKLOADS = ("barrier_atomic.c", "producer_consumer.c", "scatter_gather.c", "matmul_scaled.c", "stale_lines.c")
@@ -266,6 +319,31 @@ class TestRealCompiler:
             symbols = (run_dir / "symbol.tbl").read_text().split()
             assert symbols.count("good_trap") == 1 and symbols.count("bad_trap") == 1, f"{march} {source.name}"
             assert (run_dir / "mem.image").read_text().splitlines()[1].startswith("@0000000040000000\t")
+
+    def test_rv32i_programs_link_without_libgcc(self, rv32_as_root, tmp_path):
+        """Some toolchains have libgcc for 64-bit cores only."""
+        _patched(rv32_as_root)
+        script = rv32_as_root / RV32_AS
+        script.write_text(script.read_text().replace(" -lgcc -o diag.exe", " -o diag.exe"))
+        arithmetic = tmp_path / "arithmetic.c"
+        arithmetic.write_text(
+            "int main(int argc, char **argv) {\n"
+            "  volatile int a = argv[0][0], b = argc; volatile unsigned c = a, d = b;\n"
+            "  return a * b + a / b + a % b + c / d + c % d;\n}\n"
+        )
+        programs = [GENERIC_PROGRAMS / name for name in C_PROGRAMS]
+        programs += [source for source in sorted(WORKLOADS.glob("*.c")) if source.name not in ATOMIC_WORKLOADS]
+        for source in [*programs, arithmetic]:
+            run_dir = tmp_path / source.stem
+            run_dir.mkdir()
+            shutil.copy(source, run_dir / "diag.c")
+            result = subprocess.run(
+                ["bash", str(script)], cwd=run_dir, capture_output=True, text=True, timeout=120,
+                env={**os.environ, "DV_ROOT": str(_dv_root(tmp_path)), "RV32_ENV": "generic", "RV32_MARCH": "rv32i",
+                     "RV32_MABI": "ilp32", "RV32_TARGET_TRIPLE": "riscv64-unknown-elf",
+                     "ASM_DIAG_NAME_NO_EXT": source.stem},
+            )
+            assert result.returncode == 0, f"{source.name}: {result.stderr[-800:]}"
 
     def test_an_atomic_workload_needs_the_a_extension(self, rv32_as_root, tmp_path):
         _patched(rv32_as_root)

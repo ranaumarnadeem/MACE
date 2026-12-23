@@ -134,7 +134,7 @@ Tests run in `piton/verif/diag/assembly/include/riscv/generic/`. Its `riscv_test
 
 A C program runs on the generic tile with the runtime in `piton/verif/diag/assembly/include/riscv/generic/`: `crt.S`, `syscalls.c`, `util.h`, and the link script. Fix 19 teaches `rv32_as` to build a `diag.c` with them. It passes the descriptor's `-rv32_march` and `-rv32_mabi`, `-nostdlib -nostartfiles`, and libgcc. The toolchain has no newlib, so it adds picolibc's headers when the toolchain has them. An assembly test is built as before. `mem.image` starts at `RV32_IMAGE_BASE`, 16 hex digits with a default of `0000000040000000`.
 
-libgcc comes from the nearest multilib the compiler has: `rv32ima` links the `rv32ia` library and `rv32imc` the `rv32im` one. `rv32i` and `rv32im` have their own.
+With Ubuntu 24.04's GCC 13.2, libgcc comes from the nearest multilib: `rv32ima` links the `rv32ia` library and `rv32imc` the `rv32im` one. `rv32i` and `rv32im` have their own. The Nix shell's GCC has libgcc for 64-bit cores only, so `syscalls.c` has the 32-bit multiply and divide routines a core without the M extension needs. 64-bit division and floating point need a compiler with a 32-bit libgcc.
 
 The link script defines `__bss_start`, `__bss_end`, and `__stack_top`. `crt.S` starts every tile:
 
