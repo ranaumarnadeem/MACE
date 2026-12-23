@@ -1,0 +1,13 @@
+rule,opt_from,opt_to,1pct_from,1pct_to
+"largest first: l1d, l15, l2",19,20,19,19
+"smallest first: l1d, l15, l2",29,30,29,29
+"largest first: l1d, l2, l15",9,10,9,9
+"smallest first: l1d, l2, l15",39,40,39,39
+"largest first: l15, l1d, l2",37,38,37,37
+"smallest first: l15, l1d, l2",11,12,11,11
+"largest first: l15, l2, l1d",37,38,37,37
+"smallest first: l15, l2, l1d",11,12,11,11
+"largest first: l2, l1d, l15",1,2,1,1
+"smallest first: l2, l1d, l15",47,48,47,47
+"largest first: l2, l15, l1d",7,8,7,7
+"smallest first: l2, l15, l1d",41,42,41,41
