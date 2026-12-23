@@ -3,9 +3,10 @@
 The evaluation databases hold 54 PicoRV32 designs that passed the gate (R5 accept in
 results/reframe/gate_ablation/designs.csv). 31 are RTL fixes an agent wrote for a seeded fault; the gate ran one program
 on each, sometimes with directed tests. 23 are expert or planner configurations on the clean RTL. This rebuilds each
-design from what its database stored, runs its task's gate programs as a control, then runs each of the 46 tests in
-mace.workloads.OPENPITON_PICO_TESTS on the same build and records every verdict. A fix that fails a test would have been
-rejected by the gate MACE now uses by default.
+design from what its database stored, runs its task's gate programs as a control, then runs on the same build every
+test the gate now adds for its mesh (mace.workloads.openpiton_tests) and records every verdict. A fix that fails a test
+would have been rejected by the gate MACE now uses by default. Commit 6aaaf66 ran the 46 tests the gate added then; since
+f9c51cd a 2x2 build runs 41 of OpenPiton's tests and MACE's two per-tile tests.
 
 A rebuilt design is the task's source fault (examples/eval/tasks*.yaml), the stored RTL edits (a unified diff, applied
 to the faulted files), and the stored RTL defines. All 54 use the default caches. The clean designs share one build per
@@ -14,7 +15,7 @@ mesh and define set. Directed tests (dt_*.S) are left out of the control: their 
 Run --plan in WSL, where the databases are (runs/eval_backup); it writes pico_recheck_plan.json and checks that each
 diff applies to its faulted files in --piton-root without building anything. The rest runs in WSL or on a VM, from the
 repo root (resumable), one process per OpenPiton checkout; each worker first runs the clean 2x2 design and stops if it
-fails any program:
+fails any program. --rtl-only runs that design and the RTL fixes, and leaves out the other clean designs:
     python scripts/reframe/pico_recheck.py --plan --piton-root ~/runs/mace/openpiton-val
     MAKEFLAGS=-j1 python scripts/reframe/pico_recheck.py --piton-root ~/op0 --out ~/out --worker 0 --workers 3
     python scripts/reframe/pico_recheck.py --summary --out ~/out
@@ -30,6 +31,7 @@ import dataclasses
 import glob
 import hashlib
 import json
+import os
 import re
 import shutil
 import sqlite3
@@ -216,14 +218,14 @@ def append(path: Path, fields: list[str], row: dict) -> None:
         writer.writerow(row)
 
 
-def worker_items(worker: int, workers: int) -> list[dict]:
+def worker_items(worker: int, workers: int, rtl_only: bool = False) -> list[dict]:
     items = plan_items()
     baseline = next(i for i in items if i["item"] == BASELINE)
-    rest = [i for i in items if i["item"] != BASELINE]
+    rest = [i for i in items if i["item"] != BASELINE and (i["kind"] == "rtl" or not rtl_only)]
     return [baseline, *rest[worker::workers]]
 
 
-def run(root_arg: str, out_dir: Path, worker: int, workers: int) -> int:
+def run(root_arg: str, out_dir: Path, worker: int, workers: int, rtl_only: bool = False) -> int:
     import ray
 
     from chia_openpiton.openpiton_workspace import OpenPitonWorkspaceNode
@@ -232,18 +234,19 @@ def run(root_arg: str, out_dir: Path, worker: int, workers: int) -> int:
     from mace.eval.source_faults import faulted, restore
     from mace.integrator import close_nodes, integrate_parallel, open_nodes
     from mace.spec import LoopOptions
-    from mace.workloads import OPENPITON_PICO_TESTS, RECOMMENDED_RTL_TIMEOUT, WORKLOADS_DIR
+    from mace.workloads import RECOMMENDED_RTL_TIMEOUT, WORKLOADS_DIR, openpiton_tests
 
     root = str(Path(root_arg).expanduser().resolve())
     restore(root)
     tasks = suite_tasks()
-    mine = worker_items(worker, workers)
+    mine = worker_items(worker, workers, rtl_only)
     out_dir.mkdir(parents=True, exist_ok=True)
     items_csv, runs_csv = out_dir / f"pico_recheck_items_{worker}.csv", out_dir / f"pico_recheck_runs_{worker}.csv"
     done = {r["item"] for r in rows_of(items_csv)}
-    commit = subprocess.run(["git", "-C", str(REPO), "rev-parse", "--short", "HEAD"], capture_output=True,
-                            text=True).stdout.strip()
-    print(f"worker {worker}: {len(mine)} builds, {len(done)} done, {len(OPENPITON_PICO_TESTS)} tests each", flush=True)
+    # A VM runs a git archive, so MACE_COMMIT names the commit there.
+    commit = os.environ.get("MACE_COMMIT") or subprocess.run(
+        ["git", "-C", str(REPO), "rev-parse", "--short", "HEAD"], capture_output=True, text=True).stdout.strip()
+    print(f"worker {worker}: {len(mine)} builds, {len(done)} done", flush=True)
     ray.init(address="local", resources={"openpiton": 1}, include_dashboard=False)
     try:
         for item in mine:
@@ -280,7 +283,8 @@ def run(root_arg: str, out_dir: Path, worker: int, workers: int) -> int:
                                control_passed=r.passed)
                     runs += [("control", run_) for run_ in r.runs]
                     if r.build.success:
-                        for test in OPENPITON_PICO_TESTS:
+                        gate = openpiton_tests(dataclasses.replace(spec, openpiton_tests=True), built)
+                        for test in gate:
                             runs.append(("test", OpenPitonWorkspaceNode.run(
                                 root, built, test, asm_diag_root=str(WORKLOADS_DIR),
                                 rtl_timeout=spec.rtl_timeout or RECOMMENDED_RTL_TIMEOUT, max_cycle=spec.max_cycle,
@@ -343,6 +347,7 @@ def main() -> int:
     ap.add_argument("--worker", type=int, default=0)
     ap.add_argument("--workers", type=int, default=1)
     ap.add_argument("--plan", action="store_true", help="write the plan from the databases and check every diff")
+    ap.add_argument("--rtl-only", action="store_true", help="run the clean 2x2 baseline and the RTL fixes only")
     ap.add_argument("--list", action="store_true", help="print this worker's builds and stop")
     ap.add_argument("--summary", action="store_true")
     args = ap.parse_args()
@@ -351,7 +356,7 @@ def main() -> int:
         summarize(out_dir)
         return 0
     if args.list:
-        for i in worker_items(args.worker, args.workers):
+        for i in worker_items(args.worker, args.workers, args.rtl_only):
             print(i["item"], i["task"], "x".join(map(str, i["mesh"])), " ".join(i["control"]))
         return 0
     if not args.piton_root:
@@ -359,7 +364,7 @@ def main() -> int:
     if args.plan:
         make_plan(str(Path(args.piton_root).expanduser().resolve()))
         return 0
-    return run(args.piton_root, out_dir, args.worker, args.workers)
+    return run(args.piton_root, out_dir, args.worker, args.workers, args.rtl_only)
 
 
 if __name__ == "__main__":
