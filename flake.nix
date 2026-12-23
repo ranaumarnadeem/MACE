@@ -218,10 +218,11 @@
             export LD_LIBRARY_PATH="${pkgs.lib.makeLibraryPath [ pkgs-verilator.stdenv.cc.cc.lib pkgs.zlib ]}''${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
 
             if [ ! -d .venv ]; then
+              # Keep the pip that venv installs. PYTHONPATH points at Nix's
+              # pip 24.0, and the script of a newer pip cannot import from it.
               echo "Creating .venv (first run)..."
               python3 -m venv .venv
               source .venv/bin/activate
-              pip install --quiet --upgrade pip
             else
               source .venv/bin/activate
             fi
