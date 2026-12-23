@@ -16,8 +16,9 @@ The protocol was fixed before the first search: 8 searches, Gemini 2.5 Flash on 
 on the exact best design and on designs within 1% of it. Every finished search counts.
 
 Run, in WSL, from the repo root. The searches write one file per run under --work, so several can run at once. A
-search that an LLM error ends keeps its rounds in partial_runs_<run>.csv and does not count as finished; starting the run
-again moves those files to failed/. The summary merges the finished ones into results/reframe/codesign/<program>/ and adds the baselines:
+search that an LLM error ends keeps its rounds in partial_runs_<run>.csv, and starting the run again goes on from its last
+round, as a retried call would. Only a search with all its simulations counts as finished. The summary merges those into
+results/reframe/codesign/<program>/ and adds the baselines:
     GOOGLE_CLOUD_PROJECT=<project> python scripts/reframe/codesign_workload_search.py --search --run 0
     python scripts/reframe/codesign_workload_search.py --summary
 """
@@ -45,8 +46,12 @@ BANDS = (("opt", 0.0), ("1pct", 0.01))
 AT = (1, 3, 5, 10, 20)
 STARTUPS = (2, 5, 10)
 # A call that raises reports no tokens. The dollar stop prices it at the most it can cost: CHIA sends a truncated call
-# twice, each up to 16,000 output tokens at $2.50 per million.
-FAILED_CALL_USD = 2 * 16_000 * 2.50 / 1e6
+# twice, each up to 65,535 output tokens at $2.50 per million.
+FAILED_CALL_USD = 2 * 65_535 * 2.50 / 1e6
+# Gemini 2.5 Flash's own output limit. Its reasoning counts toward a call's limit and took 12,000 to 16,000 tokens a call,
+# so CHIA's default of 16,000 cut calls off: 7 of 8 stream_dot.c searches ended on it on 2026-12-23. All 8 were run again.
+MAX_OUTPUT_TOKENS = 65_535
+RATE_LIMIT_WAITS = (30, 60, 120, 240, 480)
 
 
 def times_for(program: str) -> dict[str, int]:
@@ -106,6 +111,24 @@ def spent_usd(work: Path) -> float:
                for p in work.rglob("calls_*.csv") for r in csv.DictReader(open(p, newline="")))
 
 
+def evaluations(path: Path, tiles: int) -> list:
+    """The evaluations a partial_runs file holds, for replay_search to go on from."""
+    from mace.codesign.area import design_area
+    from mace.codesign.run import Evaluation
+    from mace.codesign.space import parse_design
+
+    out = []
+    for r in csv.DictReader(open(path, newline="")):
+        design = parse_design(r["design"])
+        area = design_area(design, tiles)
+        out.append(Evaluation(
+            index=int(r["idx"]), round=int(r["round"]), design=design, passed=r["feasible"] == "True",
+            feasible=r["feasible"] == "True", sim_time=int(r["sim_time"]) if r["sim_time"] else None,
+            area_um2=area.area_um2, read_energy_nj=area.read_energy_nj, area_source=area.source, wall_s=0.0,
+            simulated=r["simulated"] == "True", rejected=r["rejected"]))
+    return out
+
+
 def search(program: str, run: int, work: Path, limit_usd: float) -> int:
     import ray
 
@@ -120,10 +143,6 @@ def search(program: str, run: int, work: Path, limit_usd: float) -> int:
     if runs_csv.exists():
         print(f"run {run} is already done")
         return 0
-    for path in (calls_csv, out / f"partial_runs_{run}.csv"):
-        if path.exists():
-            (out / "failed").mkdir(exist_ok=True)
-            path.rename(out / "failed" / f"{path.stem}_{datetime.now():%m%d%H%M%S}.csv")
     spent = spent_usd(work)
     if spent >= limit_usd:
         print(f"run {run} not started: ${spent:.2f} spent, the limit is ${limit_usd:.2f}")
@@ -132,14 +151,16 @@ def search(program: str, run: int, work: Path, limit_usd: float) -> int:
     space, spec, tiles = task.codesign.space, spec_for(task, program), task.mesh[0] * task.mesh[1]
     budget = task.codesign.area_budget_ratio * design_area(Design.of({}), tiles).area_um2
     stamp = {"run": run, "backend": "vertex", "model": MODEL}
+    partial = out / f"partial_runs_{run}.csv"
+    earlier = evaluations(partial, tiles) if partial.exists() else []
+    earlier_calls = list(csv.DictReader(open(calls_csv, newline=""))) if calls_csv.exists() else []
 
     def save(history, calls, finished=False) -> None:
         utc = datetime.now(timezone.utc).strftime("%F %T")
-        write(calls_csv, mr.CALL_FIELDS, [
-            {**stamp, "utc": utc, "round": i, "requests": c.requests or 1, "input_tokens": c.input_tokens,
+        write(calls_csv, mr.CALL_FIELDS, earlier_calls + [
+            {**stamp, "utc": utc, "round": len(earlier_calls) + i, "requests": c.requests or 1, "input_tokens": c.input_tokens,
              "output_tokens": c.output_tokens, "thinking_tokens": c.thinking_tokens, "usd": round(c.usd, 6),
              "latency_s": round(c.latency_s or c.wall_s, 2), "ok": c.ok} for i, c in enumerate(calls)])
-        partial = out / f"partial_runs_{run}.csv"
         write(runs_csv if finished else partial, mr.RUN_FIELDS, [
             {**stamp, "utc": utc, "commit": commit(), "idx": e.index, "round": e.round, "design": e.design.describe(),
              "simulated": e.simulated, "feasible": e.feasible,
@@ -148,9 +169,12 @@ def search(program: str, run: int, work: Path, limit_usd: float) -> int:
             partial.unlink(missing_ok=True)
 
     ray.init(address="local", resources={creds_resource("vertex"): 1}, include_dashboard=False)
-    llm = mr.RetryingLLM(make_llm("vertex", model=MODEL))
+    llm = mr.RetryingLLM(make_llm("vertex", model=MODEL, max_tokens=MAX_OUTPUT_TOKENS), RATE_LIMIT_WAITS)
     history, calls = mr.replay_search(llm, spec, space, lookup_for(program), budget, area_notes(space, tiles),
-                                      task.codesign.simulations, task.codesign.batch, save=save)
+                                      task.codesign.simulations, task.codesign.batch, save=save, resume=earlier)
+    done = sum(e.simulated for e in history)
+    if done != task.codesign.simulations:
+        raise SystemExit(f"{program} run {run} ended after {done} simulations, so it does not count as finished")
     save(history, calls, finished=True)
     best = min((e.sim_time for e in history if e.feasible), default=None)
     print(f"{datetime.now():%F %T} {program} run {run}: {sum(e.simulated for e in history)} simulated, "

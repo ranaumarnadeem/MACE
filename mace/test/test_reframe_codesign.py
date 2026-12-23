@@ -183,6 +183,16 @@ class TestMaceReplay:
                                       save=lambda h, c: saved.append((len(h), [x.ok for x in c])))
         assert saved == [(2, [True]), (2, [True, False])]
 
+    def test_an_unsuccessful_reply_raises_instead_of_reading_as_an_empty_round(self):
+        from chia.base.llm_call import QueryResult
+
+        class Failing:
+            def prompt(self, message, tools=()):
+                return QueryResult(result="", returncode=-1, stderr="", stream_result="", success=False)
+
+        with pytest.raises(RuntimeError, match="every try"):
+            mace_replay.RetryingLLM(Failing()).prompt("x")
+
 
 # --- the search on another workload's table ------------------------------------------------------------------------
 
@@ -217,4 +227,67 @@ class TestWorkloadTables:
     def test_the_dollar_stop_prices_a_failed_call_at_the_most_it_can_cost(self, tmp_path):
         (tmp_path / "stream_dot.c").mkdir()
         (tmp_path / "stream_dot.c" / "calls_0.csv").write_text("usd,ok\n0.03,True\n0.0,False\n")
-        assert workload_search.spent_usd(tmp_path) == pytest.approx(0.03 + 0.08)
+        assert workload_search.spent_usd(tmp_path) == pytest.approx(0.03 + workload_search.FAILED_CALL_USD)
+
+
+class TestWorkloadSearchEndToEnd:
+    """search() itself, with a scripted LLM in place of Vertex and no Ray."""
+
+    def _patch(self, monkeypatch, replies):
+        import mace.llm
+        import ray
+        from mace.test.conftest import FakeLLM
+
+        made = []
+
+        def fake(backend, **kwargs):
+            made.append((backend, kwargs, FakeLLM(responses=list(replies))))
+            return made[-1][2]
+
+        monkeypatch.setattr(mace.llm, "make_llm", fake)
+        monkeypatch.setattr(ray, "init", lambda *a, **k: None)
+        return made
+
+    def _replies(self):
+        task, budget, _ = real_task()
+        inside, _ = TestMaceReplay().designs(task, budget)
+        return ["\n".join(f"DESIGN: {d.describe()}" for d in inside[2 * i:2 * i + 2]) for i in range(10)], inside
+
+    def rows(self, path):
+        import csv
+        return list(csv.DictReader(open(path, newline="")))
+
+    def test_a_crashed_search_goes_on_from_its_last_round_and_ends_like_an_uninterrupted_one(self, monkeypatch, tmp_path):
+        replies, inside = self._replies()
+        made = self._patch(monkeypatch, replies)
+        assert workload_search.search("stream_dot.c", 0, tmp_path / "whole", 5) == 0
+        assert made[0][:2] == ("vertex", {"model": "gemini-2.5-flash", "max_tokens": 65_535})
+
+        self._patch(monkeypatch, replies[:4])  # the fifth call raises
+        with pytest.raises(RuntimeError, match="exhausted"):
+            workload_search.search("stream_dot.c", 0, tmp_path / "cut", 5)
+        out = tmp_path / "cut" / "stream_dot.c"
+        assert not (out / "runs_0.csv").exists() and len(self.rows(out / "partial_runs_0.csv")) == 8
+
+        made = self._patch(monkeypatch, replies[4:])
+        assert workload_search.search("stream_dot.c", 0, tmp_path / "cut", 5) == 0
+        assert not (out / "partial_runs_0.csv").exists()
+        assert all(d.describe() in made[0][2].calls[0][0] for d in inside[:8])  # the prompt shows the saved rounds
+        keep = ("idx", "round", "design", "simulated", "feasible", "sim_time", "rejected")
+        whole = self.rows(tmp_path / "whole" / "stream_dot.c" / "runs_0.csv")
+        assert [[r[k] for k in keep] for r in self.rows(out / "runs_0.csv")] == [[r[k] for k in keep] for r in whole]
+        assert len(whole) == 20 and [r["ok"] for r in self.rows(out / "calls_0.csv")].count("False") == 1
+        assert len(self.rows(out / "calls_0.csv")) == 11
+
+    def test_a_search_short_of_its_simulations_does_not_count_as_finished(self, monkeypatch, tmp_path):
+        replies, _ = self._replies()
+        self._patch(monkeypatch, replies[:3] + ["no designs", "none again"])
+        with pytest.raises(SystemExit, match="after 6 simulations"):
+            workload_search.search("stream_dot.c", 1, tmp_path, 5)
+        assert not (tmp_path / "stream_dot.c" / "runs_1.csv").exists()
+
+    def test_no_search_starts_past_the_dollar_stop(self, monkeypatch, tmp_path):
+        made = self._patch(monkeypatch, [])
+        (tmp_path / "stream_dot.c").mkdir()
+        (tmp_path / "stream_dot.c" / "calls_0.csv").write_text("usd,ok\n5.0,True\n")
+        assert workload_search.search("stream_dot.c", 1, tmp_path, 5) == 1 and not made

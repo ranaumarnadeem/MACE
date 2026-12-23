@@ -51,19 +51,24 @@ def load_lookup(path: Path = OUT / "sweep.csv") -> dict:
 class RetryingLLM:
     """*llm* whose prompt waits and asks again when the backend rate-limits it, as mace.usage.prompt_retrying does for
     the planner: the proposer's own calls go through mace.usage.prompt, which does not, and a search spends minutes
-    and cents before its last call."""
+    and cents before its last call. CHIA answers a call whose every try failed with an empty, unsuccessful reply, which
+    the search would read as a round with no designs, so that raises here."""
 
-    def __init__(self, llm):
+    def __init__(self, llm, waits=None):
         self._llm = llm
+        self._waits = waits
 
     def prompt(self, message, tools=()):
         import time
 
         from mace import usage
 
-        for wait in (*usage.RATE_LIMIT_WAITS, None):
+        for wait in (*(usage.RATE_LIMIT_WAITS if self._waits is None else self._waits), None):
             try:
-                return self._llm.prompt(message, tools=tools)
+                reply = self._llm.prompt(message, tools=tools)
+                if not reply.success:
+                    raise RuntimeError("every try of the LLM call failed")
+                return reply
             except Exception as e:
                 if wait is None or not usage.is_rate_limit(e):
                     raise
@@ -74,10 +79,11 @@ class RetryingLLM:
 
 
 def replay_search(llm, spec, space, lookup, area_budget_um2, area_notes_text, simulations=20, batch=2, area_fn=None,
-                  save=None):
+                  save=None, resume=()):
     """One search as mace.codesign.run._search runs it, with *lookup* in place of builds. Returns (evaluations, calls),
     the calls being the UsageLog's LLM calls, one per round. *save*, when given, gets both lists after every round and
-    before an LLM error is raised, so a search that ends early keeps its rounds and its calls."""
+    before an LLM error is raised, so a search that ends early keeps its rounds and its calls. *resume* is
+    the evaluations of such a search: the new one goes on from its last saved round."""
     from mace import usage
     from mace.codesign.area import design_area
     from mace.codesign.run import Evaluation
@@ -86,10 +92,10 @@ def replay_search(llm, spec, space, lookup, area_budget_um2, area_notes_text, si
     area_fn = area_fn or design_area
     strategy = LLMProposer(llm, spec, space, area_budget_um2, area_notes_text)
     tiles = spec.target_mesh[0] * spec.target_mesh[1]
-    history: list[Evaluation] = []
+    history: list[Evaluation] = list(resume)
     calls = usage.UsageLog()
     taken = []
-    round_no = idle = 0
+    round_no, idle = (history[-1].round + 1 if history else 0), 0
 
     def simulated() -> int:
         return sum(1 for e in history if e.simulated)
