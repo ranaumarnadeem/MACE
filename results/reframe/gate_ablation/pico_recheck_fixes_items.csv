@@ -1,0 +1,35 @@
+item,kind,task,mesh,designs,records,worker,utc,commit,build_ok,build_s,defines_match,control,control_passed,tests_run,tests_passed,failed_tests,wall_s
+C-2x2,clean,pico-2x2-srai-rtlfault,2x2,20,311,0,2026-12-23 04:39:18,714cdf0,True,100.8,True,addi.S beq.S bgeu.S jal.S lw.S mul.S mulhsu.S sh.S srai.S,True,35,35,,173.0
+R-0cce235324,rtl,pico-2x2-addi-rtlfault,2x2,1,4,0,2026-12-23 04:42:28,714cdf0,True,123.0,True,addi.S,True,42,42,,190.6
+R-20625cb401,rtl,pico-2x2-mul-rtlfault,2x2,1,2,0,2026-12-23 04:45:37,714cdf0,True,122.5,True,mul.S,True,42,42,,189.0
+R-3bcad5431e,rtl,pico-2x2-addi-rtlfault,2x2,1,1,0,2026-12-23 04:48:47,714cdf0,True,123.1,True,addi.S,True,42,42,,189.3
+R-47677ff60c,rtl,pico-2x2-mulhsu-rtlbug,2x2,1,4,0,2026-12-23 04:51:59,714cdf0,True,122.9,True,mulhsu.S,True,42,42,,192.8
+R-605472a674,rtl,pico-2x2-mul-rtlfault,2x2,1,5,0,2026-12-23 04:55:05,714cdf0,True,118.2,True,mul.S,True,42,42,,185.3
+R-7f5e76da5c,rtl,pico-2x2-bgeu-rtlfault,2x2,1,15,0,2026-12-23 04:58:08,714cdf0,True,116.9,True,bgeu.S,True,42,42,,183.2
+R-88c9ff9261,rtl,pico-2x2-addi-rtlfault,2x2,1,63,0,2026-12-23 05:01:17,714cdf0,True,122.8,True,addi.S,True,42,42,,188.8
+R-af7b359683,rtl,pico-2x2-addi-rtlfault,2x2,1,4,0,2026-12-23 05:04:25,714cdf0,True,124.4,True,addi.S,True,42,42,,188.6
+R-c3c7759763,rtl,pico-2x2-jal-rtlfault,2x2,1,1,0,2026-12-23 05:07:35,714cdf0,True,119.2,True,jal.S,True,42,42,,189.3
+R-ed96e8311a,rtl,pico-2x2-sh-rtlfault,2x2,1,17,0,2026-12-23 05:10:42,714cdf0,True,119.2,True,sh.S,True,43,43,,187.6
+R-ff9c293300,rtl,pico-2x2-beq-rtlfault,2x2,1,8,0,2026-12-23 05:13:21,714cdf0,True,111.4,True,beq.S,True,42,42,,158.9
+C-2x2,clean,pico-2x2-srai-rtlfault,2x2,20,311,1,2026-12-23 04:40:06,714cdf0,True,123.4,True,addi.S beq.S bgeu.S jal.S lw.S mul.S mulhsu.S sh.S srai.S,True,35,35,,198.1
+R-177c5fc35b,rtl,pico-2x2-mulhsu-rtlbug,2x2,1,4,1,2026-12-23 04:43:19,714cdf0,True,123.0,True,mulhsu.S,True,42,42,,193.1
+R-264cbd26a3,rtl,pico-2x2-bgeu-rtlfault,2x2,1,2,1,2026-12-23 04:46:27,714cdf0,True,117.8,True,bgeu.S,True,42,42,,188.0
+R-404df9f30d,rtl,pico-2x2-lw-rtlfault,2x2,1,10,1,2026-12-23 04:49:37,714cdf0,True,119.0,True,lw.S,True,42,42,,189.8
+R-4c144f903b,rtl,pico-2x2-jal-rtlfault,2x2,1,8,1,2026-12-23 04:52:46,714cdf0,True,116.4,True,jal.S,True,42,42,,188.5
+R-6618571bd0,rtl,pico-2x2-srai-rtlbug,2x2,1,4,1,2026-12-23 04:55:58,714cdf0,True,122.0,True,srai.S,True,42,42,,192.2
+R-844c70a910,rtl,pico-2x2-sh-rtlfault,2x2,1,2,1,2026-12-23 04:59:13,714cdf0,True,124.2,True,sh.S,True,43,43,,195.0
+R-9ca9d01ad8,rtl,pico-2x2-mulhsu-rtlbug,2x2,1,4,1,2026-12-23 05:02:23,714cdf0,True,122.3,True,mulhsu.S,True,42,42,,190.4
+R-bdb90653b7,rtl,pico-2x2-lw-twofault,2x2,1,5,1,2026-12-23 05:05:35,714cdf0,True,122.2,True,lw.S,True,42,42,,191.6
+R-ce44837511,rtl,pico-2x2-srai-rtlbug,2x2,1,4,1,2026-12-23 05:08:49,714cdf0,True,124.7,True,srai.S,True,42,42,,194.7
+R-f0150a0c2c,rtl,pico-2x2-sh-rtlfault,2x2,1,2,1,2026-12-23 05:12:05,714cdf0,True,123.7,True,sh.S,True,43,43,,195.1
+C-2x2,clean,pico-2x2-srai-rtlfault,2x2,20,311,2,2026-12-23 04:40:28,714cdf0,True,125.8,True,addi.S beq.S bgeu.S jal.S lw.S mul.S mulhsu.S sh.S srai.S,True,35,35,,198.6
+R-1a1ddb76c4,rtl,pico-2x2-addi-rtlfault,2x2,1,4,2,2026-12-23 04:43:38,714cdf0,True,120.9,True,addi.S,True,42,42,,189.7
+R-35b0dbcc23,rtl,pico-2x2-addi-rtlfault,2x2,1,2,2,2026-12-23 04:46:51,714cdf0,True,123.3,True,addi.S,True,42,42,,193.3
+R-45f25f33dd,rtl,pico-2x2-srai-rtlbug,2x2,1,4,2,2026-12-23 04:50:02,714cdf0,True,123.6,True,srai.S,True,42,42,,190.9
+R-50ac647346,rtl,pico-2x2-srai-rtlfault,2x2,1,25,2,2026-12-23 04:53:16,714cdf0,True,124.9,True,srai.S,True,42,42,,193.7
+R-79ca75ae77-config_pico_pcpi_mul,rtl,pico-2x2-mul-rtlfault,2x2,1,1,2,2026-12-23 04:56:30,714cdf0,True,125.2,True,mul.S,True,42,42,,194.5
+R-856df9796c,rtl,pico-2x2-mulhsu-rtlbug,2x2,1,8,2,2026-12-23 04:59:42,714cdf0,True,125.4,True,mulhsu.S,True,42,42,,191.8
+R-ad1fb1d2b8,rtl,pico-2x2-beq-rtlfault,2x2,1,1,2,2026-12-23 05:02:53,714cdf0,True,123.7,True,beq.S,True,42,42,,190.8
+R-c2e3ee813d,rtl,pico-2x2-jal-rtlfault,2x2,1,1,2,2026-12-23 05:06:04,714cdf0,True,122.4,True,jal.S,True,42,42,,191.4
+R-e2c0a62cd5,rtl,pico-2x2-beq-rtlfault,2x2,1,2,2,2026-12-23 05:09:12,714cdf0,True,117.3,True,beq.S,True,42,42,,187.3
+R-fbf782ff39,rtl,pico-2x2-addi-rtlfault,2x2,1,5,2,2026-12-23 05:12:17,714cdf0,True,121.1,True,addi.S,True,42,42,,185.4
