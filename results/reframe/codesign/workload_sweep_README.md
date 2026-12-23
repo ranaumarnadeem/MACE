@@ -47,6 +47,8 @@ Each program's best design, timed on all three programs, as a multiple of that p
 
 - A build took 242 to 257 s. A run took 24 to 70 s for `stale_lines.c`, 110 to 119 s for `shared_table.c`, and 160 to 229 s for `stream_dot.c`. The runs went from 20:23 to 02:56 PKT.
 - The laptop changed network at about 22:00 PKT. SSH was cut until the firewall rule took the new address; the workers kept running.
-- The VM was deleted after the files were copied. Everything it produced (both workers' CSVs and logs, `sims.log`, the four programs, the setup scripts, and a sha256 list) is kept outside the repository in `~/runs/mace/azure_sweep_2026-12-21/` in WSL.
+- The VM was deleted after the files were copied. Everything it produced (both workers' CSVs and logs, `sims.log`, the setup scripts, and a sha256 list) is kept outside the repository in `~/runs/mace/azure_sweep_2026-12-21/` in WSL.
 
 Files: `workload_sweep.csv` (one row per run: group, design, program, verdict, `sim_time` in ps, build and run seconds, and the UART output).
+
+The two new programs are `programs/stream_dot.c` and `programs/shared_table.c`. `matmul.c` and `stale_lines.c` are in `mace/workloads/`.
