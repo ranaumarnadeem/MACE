@@ -33,6 +33,7 @@ from __future__ import annotations
 import argparse
 import csv
 import dataclasses
+import itertools
 import statistics
 import subprocess
 import sys
@@ -110,6 +111,26 @@ def l1d_first(feasible: list[dict]) -> list[dict]:
     """codesign_baselines.py's rule_l1d_first: largest L1D, then L1.5, then L2; ties go to more ways."""
     return sorted(feasible, reverse=True,
                   key=lambda r: (*size_key(r), r["l1d_assoc"], r["l15_assoc"], r["l2_assoc"], r["design"]))
+
+
+def size_rules(feasible: list[dict]) -> list[dict]:
+    """The designs each of the 12 orders by cache size needs to come within 1% of the best and to reach it: L1D, L1.5, and
+    L2 in any order of priority, largest or smallest first. Each count is a range over every order of the rule's ties."""
+    import codesign_baselines as cb
+
+    best = min(r["time"] for r in feasible)
+    out = []
+    for order in itertools.permutations(("l1d_size", "l15_size", "l2_size")):
+        for sign, word in ((1, "largest"), (-1, "smallest")):
+            def key(row, order=order, sign=sign):
+                return tuple(sign * row[c] for c in order)
+
+            rows = sorted(feasible, key=key, reverse=True)
+            row = {"rule": word + " first: " + ", ".join(c.removesuffix("_size") for c in order)}
+            for tag, band in BANDS:
+                row[tag + "_from"], row[tag + "_to"] = cb.tie_range(rows, key, best, band)
+            out.append(row)
+    return out
 
 
 def commit() -> str:
@@ -249,6 +270,8 @@ def summarize(program: str, work: Path, area_ratio: float = 1.0) -> int:
         summary.append(row)
     write(out / "summary.csv", list(summary[0]), summary)
     write(out / "curves.csv", ["method", "run", "k", "regret"], curves)
+    rules = size_rules(feasible)
+    write(out / "rules.csv", list(rules[0]), rules)
 
     print(f"{name}: {len(feasible)} designs, optimum {optimum} ps, "
           f"{sum(r['time'] <= 1.01 * optimum for r in feasible)} within 1%")

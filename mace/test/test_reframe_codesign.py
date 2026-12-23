@@ -239,6 +239,15 @@ class TestWorkloadTables:
         assert part.replace("95% of ", "") == whole
         assert workload_search.name_for("stream_dot.c", 0.95) == "stream_dot_area95"
 
+    def test_no_order_by_cache_size_is_quick_on_both_programs(self):
+        rules = {}
+        for program, ratio in (("matmul.c", 1.0), ("stream_dot.c", 0.95)):
+            for r in workload_search.size_rules(workload_search.table_for(program, ratio)[1]):
+                rules.setdefault(r["rule"], []).append(r["1pct_to"])
+        assert len(rules) == 12
+        assert rules["largest first: l1d, l15, l2"] == [1, 19] and rules["largest first: l2, l1d, l15"] == [18, 1]
+        assert min(max(v) for v in rules.values()) == 9
+
     def test_the_rule_starts_with_the_largest_l1d(self):
         _, feasible = workload_search.table_for("stream_dot.c")
         order = workload_search.l1d_first(feasible)
