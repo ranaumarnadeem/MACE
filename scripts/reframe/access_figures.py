@@ -11,14 +11,12 @@ Run, in WSL, from the repo root:
 
 from __future__ import annotations
 
-import csv
 import json
 import math
 import sqlite3
 import statistics
 import sys
 from collections import Counter, defaultdict
-from pathlib import Path
 
 from access_numbers import BACKUP, OUT, fisher, kcycles, newcombe, pct, read, wilson
 
@@ -81,7 +79,7 @@ def l1_runs() -> list[dict]:
 def write(name: str, header: list[str], rows: list[list], sep: str = " ") -> None:
     FIG.mkdir(parents=True, exist_ok=True)
     with open(FIG / name, "w") as fh:
-        fh.write(f"% Written by scripts/reframe/access_figures.py.\n")
+        fh.write("% Written by scripts/reframe/access_figures.py.\n")
         fh.write(sep.join(header) + "\n")
         for row in rows:
             fh.write(sep.join(f"{v:.4g}" if isinstance(v, float) else str(v) for v in row) + "\n")

@@ -340,8 +340,8 @@ def codesign_section(lines: list[str]) -> dict:
                     for r in comps if r["baseline"] in ("random_feasible", "tpe_feasible", "tpe_plain")])
     lines += ["Not in the pooled 11: one search on the free-tier gemini-3.6-flash (the free tier allows 20 requests a day "
               "per model) reached the optimum at evaluation 15 (`replay_summary.csv`, `mace_replay_gemini-3.6-flash`). "
-              f"It used a different model from the paper's, so it is reported here and left out of the pooled row; "
-              f"with it the row would be 12 of 12 reaching the optimum.", "",
+              "It used a different model from the paper's, so it is reported here and left out of the pooled row; "
+              "with it the row would be 12 of 12 reaching the optimum.", "",
               "Two readings the paper should not blur. (1) The recorded Bayesian searches reached the optimum in 3 of 3 "
               "(after 15, 3 and 19 evaluations), but 50 replayed seeds of the same feasible-aware sampler reached it in "
               "22 of 50, so the 3 of 3 is not the sampler's rate. (2) MACE reached the optimum at evaluation 2 in all three "

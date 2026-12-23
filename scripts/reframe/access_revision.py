@@ -11,7 +11,6 @@ Run from the repo root:
 
 from __future__ import annotations
 
-import csv
 import json
 import math
 import random
@@ -21,7 +20,7 @@ import statistics
 import sys
 from collections import Counter, defaultdict
 
-from access_numbers import BACKUP, RES, fisher, kcycles, pct, read, wilson
+from access_numbers import BACKUP, fisher, kcycles, pct, read, wilson
 
 GATE = "gate_ablation/"
 FIVE = ("addi.S", "lw.S", "jal.S", "mul.S", "beq.S")
