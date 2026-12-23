@@ -382,100 +382,63 @@ def time_breakdown(m: dict) -> None:
 
 
 def codesign(m: dict) -> None:
+    """The co-design space of two programs and the searches on it, over the designs that keep Ariane's set rule."""
     sweep = read("codesign/sweep.csv")
-    land = read("codesign/landscape.csv")[0]
-    optimum = int(land["optimum"])
     key = lambda r: (int(r["l1d_size"]), int(r["l1d_assoc"]), int(r["l15_size"]), int(r["l2_size"]), int(r["l2_assoc"]))
     default = next(r for r in sweep if key(r) == (8192, 4, 8192, 65536, 4))
     budget = float(default["area_um2"])
     l1d = sorted({(int(r["l1d_size"]), int(r["l1d_assoc"])) for r in sweep})
     cols = sorted({(int(r["l15_size"]), int(r["l2_size"]), int(r["l2_assoc"])) for r in sweep})
-    cell = {key(r): r for r in sweep}
-    assert len(l1d) * len(cols) == len(sweep) == len(cell)
-    # The heat map: rows are L1D geometries, columns L1.5 and L2 geometries, and a cell is the speed-up over the
-    # default design; an infeasible design has no value.
-    heat = []
-    base = int(default["sim_time"])
-    for yi, (ds, da) in enumerate(l1d):
-        for xi, (s15, s2, a2) in enumerate(cols):
-            r = cell[(ds, da, s15, s2, a2)]
-            heat.append([xi, yi, base / int(r["sim_time"]) if r["sim_time"] else "nan"])
-    write("cd_heat.dat", ["x", "y", "s"], heat)
-    m.update(FgCdSpeedMax=f"{base / optimum:.2f}", FgCdSpeedMin=f"{base / max(int(r['sim_time']) for r in sweep if r['sim_time']):.2f}")
-    opt = next(r for r in sweep if r["sim_time"] and int(r["sim_time"]) == optimum)
-    m.update(FgCdOptX=cols.index((int(opt["l15_size"]), int(opt["l2_size"]), int(opt["l2_assoc"]))),
-             FgCdOptY=l1d.index((int(opt["l1d_size"]), int(opt["l1d_assoc"]))),
-             FgCdDefX=cols.index((8192, 65536, 4)), FgCdDefY=l1d.index((8192, 4)),
-             FgCdRows=len(l1d), FgCdCols=len(cols))
-    # The landscape: area against finish time for the feasible designs.
-    feas = [r for r in sweep if r["sim_time"]]
-    within = [r for r in feas if int(r["sim_time"]) <= optimum * 1.01]
-    write("cd_land.dat", ["area", "cycles", "near"],
-          [[float(r["area_um2"]) / budget, kcycles(r["sim_time"]), int(int(r["sim_time"]) <= optimum * 1.01)]
-           for r in feas])
-    write("cd_points.dat", ["area", "cycles"],
-          [[float(r["area_um2"]) / budget, kcycles(r["sim_time"])] for r in (opt, default)])
-    areas = [float(r["area_um2"]) / budget for r in feas]
-    times = [kcycles(r["sim_time"]) for r in feas]
-    m.update(FgCdNearSixteen=sum(int(r["l1d_size"]) == 16384 for r in within))
-    m.update(FgCdOptArea=pct(float(opt["area_um2"]) / budget, 0), FgCdNear=len(within),
-             FgCdNearAreaLo=pct(min(float(r["area_um2"]) / budget for r in within), 0),
-             FgCdNearAreaHi=pct(max(float(r["area_um2"]) / budget for r in within), 0),
-             FgCdCorr=f"{statistics.correlation(areas, times):.2f}",
-             FgCdWorst=f"{max(times):.1f}", FgCdOverBudget=len(sweep) - len(feas))
-    # Main effects: the best finish over the feasible designs at each level of one parameter.
-    def best_by(field: str) -> dict:
-        out = defaultdict(lambda: math.inf)
-        for r in feas:
-            out[int(r[field])] = min(out[int(r[field])], int(r["sim_time"]))
-        return out
-    l1d_best = best_by("l1d_size")
-    m.update(FgCdLOneSmallBest=f"{100 * (l1d_best[2048] / optimum - 1):.0f}")
-    # The 16 KB L1D rows: direct-mapped is near the optimum with any L1.5, 4-way only with the 16 KB L1.5.
-    row = lambda da: [int(r["sim_time"]) for r in feas if (int(r["l1d_size"]), int(r["l1d_assoc"])) == (16384, da)]
-    four_small = [int(r["sim_time"]) for r in feas if (int(r["l1d_size"]), int(r["l1d_assoc"])) == (16384, 4)
-                  and int(r["l15_size"]) < 16384]
-    m.update(FgCdOneWayWorst=f"{100 * (max(row(1)) / optimum - 1):.1f}",
-             FgCdFourWaySmall=f"{kcycles(min(four_small)):.1f}", FgCdFourWaySmallGap=f"{100 * (min(four_small) / optimum - 1):.0f}")
-    # With L1D and L1.5 fixed, how much the L2 geometry moves the finish time (largest relative spread).
-    spread = []
-    for (ds, da) in l1d:
-        for s15 in sorted({c[0] for c in cols}):
-            ts = [int(cell[(ds, da, s15, s2, a2)]["sim_time"]) for (c15, s2, a2) in cols
-                  if c15 == s15 and cell[(ds, da, s15, s2, a2)]["sim_time"]]
-            if len(ts) > 1:
-                spread.append(max(ts) / min(ts) - 1)
-    m.update(FgCdLTwoSpread=f"{100 * max(spread):.1f}", FgCdLTwoSpreadMed=f"{100 * statistics.median(spread):.1f}")
-    l1d_spread = []
-    for (s15, s2, a2) in cols:
-        ts = [int(cell[(ds, da, s15, s2, a2)]["sim_time"]) for (ds, da) in l1d if cell[(ds, da, s15, s2, a2)]["sim_time"]]
-        if len(ts) > 1:
-            l1d_spread.append(max(ts) / min(ts) - 1)
-    m.update(FgCdLOneSpreadMed=f"{100 * statistics.median(l1d_spread):.0f}")
+    assert len(l1d) * len(cols) == len(sweep) == len({key(r) for r in sweep})
+    keeps = lambda r: int(r["l1d_size"]) // int(r["l1d_assoc"]) <= int(r["l15_size"]) // int(r["l15_assoc"])
+    in_budget = [r for r in sweep if r["sim_time"]]
+    valid = [r for r in in_budget if keeps(r)]
+    at = lambda r: [cols.index(key(r)[2:]), l1d.index(key(r)[:2])]
+    write("cd_heat_over.dat", ["x", "y"], [at(r) for r in sweep if not r["sim_time"]])
+    write("cd_heat_rule.dat", ["x", "y"], [at(r) for r in in_budget if not keeps(r)])
+    m.update(FgCdInBudget=len(in_budget), FgCdValid=len(valid), FgCdOverBudget=len(sweep) - len(in_budget),
+             FgCdBreaksRule=len(in_budget) - len(valid), FgCdDefX=at(default)[0], FgCdDefY=at(default)[1])
 
-    # Share of searches at the optimum (exact, and within 1%) after each evaluation.
-    curves: dict = {}
-    for r in read("codesign/replay_curves.csv"):
-        curves.setdefault(r["method"], {}).setdefault(r["run"], {})[int(r["k"])] = float(r["regret"])
-    methods = (("mace", "mace_pooled"), ("tpe", "tpe_feasible"), ("tpeplain", "tpe_plain"),
-               ("random", "random_feasible"))
-    for name, tol in (("cd_ecdf.dat", 0.0), ("cd_ecdf1.dat", 0.01)):
-        rows = []
-        for k in range(1, 21):
-            row = [k]
-            for _, method in methods:
-                runs_ = curves[method].values()
-                row.append(sum(any(c.get(j, math.inf) <= tol + 1e-12 for j in range(1, k + 1)) for c in runs_)
-                           / len(runs_))
-            rows.append(row)
-        write(name, ["k"] + [t for t, _ in methods], rows)
-        if tol == 0.0:
-            at = {k: r for k, r in zip(range(1, 21), rows)}
-            m.update(FgCdMaceAtFive=pct(at[5][1], 0), FgCdTpeAtFive=pct(at[5][2], 0),
-                     FgCdTpeAtTwenty=pct(at[20][2], 0), FgCdRandAtTwenty=pct(at[20][4], 0))
-    # The grid search's single curve, for the median-curve figure's companion.
-    grid = curves["grid18"]
-    m["FgCdGridExact"] = sum(any(v <= 1e-12 for v in c.values()) for c in grid.values())
+    # The heat maps: rows are L1D geometries, columns L1.5 and L2 geometries, and a cell is the best design's finish
+    # time over the cell's.
+    streaming = {r["design"]: r["sim_time"] for r in read("codesign/workload_sweep.csv")
+                 if r["program"] == "stream_dot.c" and r["verdict"] == "pass"}
+    for tag, name, times in (("Mat", "matmul", {r["design"]: int(r["sim_time"]) for r in valid}),
+                             ("Str", "stream", {r["design"]: int(streaming[r["design"]]) for r in valid})):
+        best = min(valid, key=lambda r: times[r["design"]])
+        t0 = times[best["design"]]
+        write(f"cd_heat_{name}.dat", ["x", "y", "s"], [at(r) + [t0 / times[r["design"]]] for r in valid])
+        base = times[default["design"]]
+        m.update({f"FgCd{tag}OptX": at(best)[0], f"FgCd{tag}OptY": at(best)[1],
+                  f"FgCd{tag}OptArea": pct(float(best["area_um2"]) / budget, 0),
+                  f"FgCd{tag}Best": f"{kcycles(t0):.1f}", f"FgCd{tag}Default": f"{kcycles(base):.1f}",
+                  f"FgCd{tag}Gain": pct(1 - t0 / base),
+                  f"FgCd{tag}SpeedMax": f"{base / t0:.2f}", f"FgCd{tag}SpeedMin": f"{base / max(times.values()):.2f}",
+                  f"FgCd{tag}WorstOverBest": f"{max(times.values()) / t0:.2f}"})
+        for band in (1, 5):
+            m[f"FgCd{tag}Within{'One' if band == 1 else 'Five'}"] = sum(t <= t0 * (1 + band / 100) for t in times.values())
+        # How far one cache moves the finish time with the other two fixed: the median and largest relative spread.
+        for cache, part in (("LOneD", slice(0, 2)), ("LTwo", slice(3, 5))):
+            groups = defaultdict(list)
+            for r in valid:
+                k = list(key(r))
+                k[part] = [None] * len(k[part])
+                groups[tuple(k)].append(times[r["design"]])
+            spread = [max(v) / min(v) - 1 for v in groups.values() if len(v) > 1]
+            m[f"FgCd{tag}{cache}Med"] = f"{100 * statistics.median(spread):.1f}"
+            m[f"FgCd{tag}{cache}Max"] = f"{100 * max(spread):.1f}"
+
+    # Share of searches at the best design, and within 5% of it, after each simulated design.
+    methods = ("mace", "tpe_feasible_s2", "random_feasible")
+    for tag, folder in (("matmul", "matmul"), ("stream", "stream_dot_area95")):
+        curves: dict = {}
+        for r in read(f"codesign/{folder}/curves.csv"):
+            curves.setdefault(r["method"], {}).setdefault(r["run"], {})[int(r["k"])] = float(r["regret"])
+        share = lambda method, k, tol: (sum(any(c.get(j, math.inf) <= tol + 1e-12 for j in range(1, k + 1))
+                                            for c in curves[method].values()) / len(curves[method]))
+        for name, tol in ((f"cd_share_{tag}.dat", 0.0), (f"cd_share5_{tag}.dat", 0.05)):
+            write(name, ["k", "mace", "tpe", "random"],
+                  [[k] + [float(share(method, k, tol)) for method in methods] for k in range(1, 21)])
 
 
 def generic_attempts(m: dict) -> None:
