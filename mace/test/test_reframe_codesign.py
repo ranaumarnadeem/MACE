@@ -119,6 +119,7 @@ class TestMaceReplay:
 
         space = task.codesign.space
         every = [space.design(dict(zip(space.knobs, c))) for c in itertools.product(*space.knobs.values())]
+        every = [d for d in every if not d.cache_violations("ariane")]
         inside = [d for d in every if design_area(d, 4).area_um2 <= budget]
         return inside, [d for d in every if design_area(d, 4).area_um2 > budget]
 
@@ -156,3 +157,47 @@ class TestMaceReplay:
         history, calls = mace_replay.replay_search(
             FakeLLM(responses=["no designs here", "still none"]), task.spec(), task.codesign.space, {}, budget, notes)
         assert history == [] and len(calls) == 2
+
+    def test_a_design_that_breaks_the_set_rule_is_rejected_and_costs_no_simulation(self):
+        from mace.codesign.space import parse_design
+        from mace.test.conftest import FakeLLM
+
+        task, budget, notes = real_task()
+        inside, _ = self.designs(task, budget)
+        breaker = parse_design("l15=4096,4 l1d=2048,1 l1i=16384,4 l2=32768,4 network=2dmesh_config")
+        llm = FakeLLM(responses=[f"DESIGN: {d.describe()}" for d in (breaker, inside[0])])
+        history, _ = mace_replay.replay_search(llm, task.spec(), task.codesign.space, {inside[0]: 5}, budget, notes,
+                                               simulations=1)
+        assert [(e.design, e.simulated) for e in history] == [(breaker, False), (inside[0], True)]
+        assert "more than the L1.5" in history[0].rejected
+
+
+# --- the search on another workload's table ------------------------------------------------------------------------
+
+workload_search = load("codesign_workload_search")
+
+
+class TestWorkloadTables:
+    @pytest.mark.parametrize("program", ["stream_dot.c", "shared_table.c", "matmul.c"])
+    def test_every_design_the_rules_allow_has_a_finish_time_and_no_other_has(self, program):
+        task, budget, _ = real_task()
+        inside, _ = TestMaceReplay().designs(task, budget)
+        lookup = workload_search.lookup_for(program)
+        assert set(lookup) == set(inside) and len(lookup) == 53
+
+    def test_the_baselines_see_the_same_times_as_the_search(self):
+        table, feasible = workload_search.table_for("stream_dot.c")
+        assert len(table) == 216 and len(feasible) == 53
+        assert sorted(r["time"] for r in feasible) == sorted(workload_search.lookup_for("stream_dot.c").values())
+        assert all(r["time"] is None for r in table if not r["feasible"])
+
+    def test_the_prompt_differs_from_the_matrix_multiply_only_in_the_program_name(self):
+        task, _, _ = real_task()
+        spec = workload_search.spec_for(task, "stream_dot.c")
+        assert spec.workloads == ("stream_dot.c",)
+        assert spec.objective.replace("stream_dot.c", "matmul.c") == task.spec().objective != spec.objective
+
+    def test_the_rule_starts_with_the_largest_l1d(self):
+        _, feasible = workload_search.table_for("stream_dot.c")
+        order = workload_search.l1d_first(feasible)
+        assert order[0]["l1d_size"] == 16384 and len(order) == 53

@@ -101,7 +101,7 @@ def replay_search(llm, spec, space, lookup, area_budget_um2, area_notes_text, si
             areas = {d: area_fn(d, tiles) for d in proposed}
             reasons = {}
             for d in proposed:
-                broken = d.way_violations(spec.core)
+                broken = d.cache_violations(spec.core)  # the way rule and the set rule, as mace.codesign.run
                 if broken:
                     reasons[d] = "; ".join(broken)
                 elif area_budget_um2 is not None and areas[d].area_um2 > area_budget_um2:

@@ -1,0 +1,217 @@
+"""MACE's co-design search and its baselines on another workload, answered from that workload's table of finish times.
+
+The matrix multiply's best design has the largest L1D, so a rule that simulates the largest L1D first finds it at once
+(codesign_baselines.py). The best design for stream_dot.c has a 4 KB L1D, so the rule starts far from it. This runs, on
+the 53 feasible designs that keep Ariane's set rule,
+
+    mace                   mace.codesign.search.LLMProposer through codesign_mace_replay.replay_search: the same prompt,
+                           area budget, cache rules, batch of 2 and 20 simulations as the matrix multiply's table
+                           searches. The objective names the other program and says nothing else about it.
+    random_feasible, tpe_feasible_sN, tpe_plain_sN, grid18, rule_l1d_first
+                           as in codesign_baselines.py, 50 seeds for the random ones
+
+The finish times are RTL simulations: workload_sweep.csv for stream_dot.c and shared_table.c, sweep.csv for matmul.c.
+
+The protocol was fixed before the first search: 8 searches, Gemini 2.5 Flash on Vertex AI, 20 simulations each, scored
+on the exact best design and on designs within 1% of it. Every finished search counts.
+
+Run, in WSL, from the repo root. The searches write one file per run under --work, so several can run at once; the
+summary merges them into results/reframe/codesign/<program>/ and adds the baselines:
+    GOOGLE_CLOUD_PROJECT=<project> python scripts/reframe/codesign_workload_search.py --search --run 0
+    python scripts/reframe/codesign_workload_search.py --summary
+"""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import dataclasses
+import statistics
+import subprocess
+import sys
+from datetime import datetime, timezone
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import codesign_mace_replay as mr  # noqa: E402
+import codesign_replay as cr  # noqa: E402
+
+SWEEP = cr.OUT / "workload_sweep.csv"
+WORK = Path.home() / "runs" / "mace" / "workload_search"
+TASK_ID = "ariane-2x2-matmul-codesign"
+MODEL = "gemini-2.5-flash"
+BANDS = (("opt", 0.0), ("1pct", 0.01))
+AT = (1, 3, 5, 10, 20)
+STARTUPS = (2, 5, 10)
+
+
+def times_for(program: str) -> dict[str, int]:
+    """{design text: finish time in ps} of *program* on the feasible designs that keep the set rule."""
+    if program == "matmul.c":
+        return {r["design"]: r["time"] for r in cr.load_table(set_rule=True)[1]}
+    return {r["design"]: int(r["sim_time"]) for r in csv.DictReader(open(SWEEP, newline=""))
+            if r["program"] == program and r["verdict"] == "pass" and not cr.breaks_set_rule(r["design"])}
+
+
+def lookup_for(program: str) -> dict:
+    """{Design: finish time} for codesign_mace_replay.replay_search."""
+    from mace.codesign.space import parse_design
+
+    return {parse_design(text): t for text, t in times_for(program).items()}
+
+
+def table_for(program: str) -> tuple[list[dict], list[dict]]:
+    """(all 216 rows, the 53 feasible rows) as codesign_replay's strategies read them, with *program*'s times."""
+    times = times_for(program)
+    table, feasible = cr.load_table(set_rule=True)
+    for r in table:
+        r["time"] = times[r["design"]] if r["feasible"] else None
+    return table, feasible
+
+
+def spec_for(task, program: str):
+    spec = task.spec()
+    return dataclasses.replace(spec, workloads=(program,), objective=spec.objective.replace("matmul.c", program))
+
+
+def size_key(row: dict) -> tuple:
+    return row["l1d_size"], row["l15_size"], row["l2_size"]
+
+
+def l1d_first(feasible: list[dict]) -> list[dict]:
+    """codesign_baselines.py's rule_l1d_first: largest L1D, then L1.5, then L2; ties go to more ways."""
+    return sorted(feasible, reverse=True,
+                  key=lambda r: (*size_key(r), r["l1d_assoc"], r["l15_assoc"], r["l2_assoc"], r["design"]))
+
+
+def commit() -> str:
+    return subprocess.run(["git", "-C", str(cr.REPO), "rev-parse", "--short", "HEAD"], capture_output=True,
+                          text=True).stdout.strip()
+
+
+def write(path: Path, fields: list[str], rows: list[dict]) -> None:
+    with open(path, "w", newline="") as fh:
+        writer = csv.DictWriter(fh, fieldnames=fields)
+        writer.writeheader()
+        writer.writerows(rows)
+
+
+def search(program: str, run: int, work: Path, limit_usd: float) -> int:
+    import ray
+
+    from mace.codesign.area import area_notes, design_area
+    from mace.codesign.space import Design
+    from mace.eval.suite import load_suite
+    from mace.llm import creds_resource, make_llm
+
+    out = work / program
+    out.mkdir(parents=True, exist_ok=True)
+    runs_csv, calls_csv = out / f"runs_{run}.csv", out / f"calls_{run}.csv"
+    if runs_csv.exists():
+        print(f"run {run} is already done")
+        return 0
+    spent = sum(float(r["usd"]) for p in work.glob("*/calls_*.csv") for r in csv.DictReader(open(p, newline="")))
+    if spent >= limit_usd:
+        print(f"run {run} not started: ${spent:.2f} spent, the limit is ${limit_usd:.2f}")
+        return 1
+    task = next(t for t in load_suite(cr.REPO / "examples" / "eval" / "tasks.yaml") if t.id == TASK_ID)
+    space, spec, tiles = task.codesign.space, spec_for(task, program), task.mesh[0] * task.mesh[1]
+    budget = task.codesign.area_budget_ratio * design_area(Design.of({}), tiles).area_um2
+    ray.init(address="local", resources={creds_resource("vertex"): 1}, include_dashboard=False)
+    llm = mr.RetryingLLM(make_llm("vertex", model=MODEL))
+    history, calls = mr.replay_search(llm, spec, space, lookup_for(program), budget, area_notes(space, tiles),
+                                      task.codesign.simulations, task.codesign.batch)
+    stamp = {"run": run, "utc": datetime.now(timezone.utc).strftime("%F %T"), "backend": "vertex", "model": MODEL}
+    write(calls_csv, mr.CALL_FIELDS, [
+        {**stamp, "round": i, "requests": c.requests or 1, "input_tokens": c.input_tokens,
+         "output_tokens": c.output_tokens, "thinking_tokens": c.thinking_tokens, "usd": round(c.usd, 6),
+         "latency_s": round(c.latency_s or c.wall_s, 2), "ok": c.ok} for i, c in enumerate(calls)])
+    write(runs_csv, mr.RUN_FIELDS, [
+        {**stamp, "commit": commit(), "idx": e.index, "round": e.round, "design": e.design.describe(),
+         "simulated": e.simulated, "feasible": e.feasible, "sim_time": e.sim_time if e.sim_time is not None else "",
+         "rejected": e.rejected} for e in history])
+    best = min((e.sim_time for e in history if e.feasible), default=None)
+    print(f"{datetime.now():%F %T} {program} run {run}: {sum(e.simulated for e in history)} simulated, "
+          f"{sum(bool(e.rejected) for e in history)} rejected, best {best}, optimum {min(times_for(program).values())}, "
+          f"{len(calls)} calls, ${sum(c.usd for c in calls):.4f}", flush=True)
+    return 0
+
+
+def summarize(program: str, work: Path) -> int:
+    import codesign_baselines as cb
+
+    out = cr.OUT / program.removesuffix(".c")
+    out.mkdir(parents=True, exist_ok=True)
+    order = lambda p: int(p.stem.split("_")[1])  # noqa: E731
+    for name, fields in (("runs", mr.RUN_FIELDS), ("calls", mr.CALL_FIELDS)):
+        files = sorted((work / program).glob(f"{name}_*.csv"), key=order)
+        if files:
+            write(out / f"mace_{name}.csv", fields, [r for p in files for r in csv.DictReader(open(p, newline=""))])
+    mace: dict[str, list] = {}
+    for r in csv.DictReader(open(out / "mace_runs.csv", newline="")):
+        if r["simulated"] == "True":
+            mace.setdefault(r["run"], []).append(int(r["sim_time"]) if r["sim_time"] else None)
+    table, feasible = table_for(program)
+    optimum = min(r["time"] for r in feasible)
+    runs: dict[str, dict] = {"mace": mace, "random_feasible": {s: cr.random_feasible(feasible, s) for s in range(cr.SEEDS)}}
+    for n in STARTUPS:
+        runs[f"tpe_feasible_s{n}"] = {s: cr.tpe(table, feasible, s, False, n_startup_trials=n) for s in range(cr.SEEDS)}
+        runs[f"tpe_plain_s{n}"] = {s: cr.tpe(table, feasible, s, True, n_startup_trials=n) for s in range(cr.SEEDS)}
+    runs["grid18"] = {0: cr.grid18(table)}
+    rule = l1d_first(feasible)
+    runs["rule_l1d_first"] = {0: [r["time"] for r in rule]}
+
+    curves, summary, hits = [], [], {}
+    for method, per in runs.items():
+        length = len(feasible) if method.startswith("rule_") else cr.EVALS
+        regrets = {run: cb.best_curve(times, optimum, length) for run, times in per.items()}
+        curves += [{"method": method, "run": run, "k": k, "regret": cr.fmt(v)}
+                   for run, c in regrets.items() for k, v in enumerate(c, start=1)]
+        row: dict = {"method": method, "runs": len(per)}
+        for tag, band in BANDS:
+            firsts = [cb.first_within(c, band) for c in regrets.values()]
+            reached = [f for f in firsts if f is not None and f <= cr.EVALS]
+            row[f"{tag}_reached"] = len(reached)
+            row[f"{tag}_median"] = f"{statistics.median(reached):g}" if reached else ""
+            for k in AT:
+                row[f"{tag}@{k}"] = hits[method, tag, k] = sum(f <= k for f in reached)
+                a, b = hits["mace", tag, k], hits[method, tag, k]
+                row[f"{tag}_p@{k}"] = "" if method == "mace" else f"{cb.fisher(a, len(mace), b, len(per)):.3g}"
+        row["regret@1_median"] = cr.fmt(statistics.median(c[0] for c in regrets.values()))
+        row["regret@20_median"] = cr.fmt(statistics.median(c[min(cr.EVALS, length) - 1] for c in regrets.values()))
+        summary.append(row)
+    write(out / "summary.csv", list(summary[0]), summary)
+    write(out / "curves.csv", ["method", "run", "k", "regret"], curves)
+
+    print(f"{program}: {len(feasible)} designs, optimum {optimum} ps, "
+          f"{sum(r['time'] <= 1.01 * optimum for r in feasible)} within 1%")
+    for tag, band in BANDS:
+        print(f"rule_l1d_first reaches {tag} after {cb.first_within(cb.best_curve(runs['rule_l1d_first'][0], optimum, len(feasible)), band)}"
+              f" designs (ties: {'-'.join(map(str, cb.tie_range(rule, size_key, optimum, band)))})")
+    for r in summary:
+        n = r["runs"]
+        print(f"{r['method']:18s} opt {r['opt_reached']}/{n} med {r['opt_median'] or '-':>4} by5 {r['opt@5']}/{n} p5 "
+              f"{r['opt_p@5'] or '-':>8} p20 {r['opt_p@20'] or '-':>8} | 1% {r['1pct_reached']}/{n} med "
+              f"{r['1pct_median'] or '-':>4} by5 {r['1pct@5']}/{n} p5 {r['1pct_p@5'] or '-':>8} p20 "
+              f"{r['1pct_p@20'] or '-':>8} | regret@1 {r['regret@1_median']} @20 {r['regret@20_median']}")
+    return 0
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--program", default="stream_dot.c", choices=("stream_dot.c", "shared_table.c", "matmul.c"))
+    ap.add_argument("--search", action="store_true")
+    ap.add_argument("--run", type=int, default=0)
+    ap.add_argument("--work", type=Path, default=WORK)
+    ap.add_argument("--limit-usd", type=float, default=2.5, help="start no search once the searches in --work cost this")
+    ap.add_argument("--summary", action="store_true")
+    args = ap.parse_args()
+    if args.search:
+        return search(args.program, args.run, args.work, args.limit_usd)
+    if args.summary:
+        return summarize(args.program, args.work)
+    ap.error("give --search or --summary")
+
+
+if __name__ == "__main__":
+    sys.exit(main())
