@@ -177,12 +177,21 @@ def _build_aistudio(model, overrides):
     return AIStudioLLM(**kwargs)  # the key comes from GEMINI_API_KEY, read in the worker at call time
 
 
+def _build_azure(model, overrides):
+    from mace.azure import AzureLLM
+
+    kwargs = {"model": model} if model else {}
+    kwargs.update(overrides)
+    return AzureLLM(**kwargs)  # the model is a deployment name; there is no default
+
+
 _BACKENDS = {
     "opencode": _build_opencode,
     "claude": _build_claude,
     "antigravity": _build_antigravity,
     "vertex": _build_vertex,
     "aistudio": _build_aistudio,
+    "azure": _build_azure,
 }
 
 
@@ -198,7 +207,7 @@ def make_llm(backend: str | None = None, **overrides) -> LLMCallBase:
 
     Raises:
         UnknownLLMBackendError: the backend name isn't one of opencode/
-            claude/antigravity/vertex/aistudio.
+            claude/antigravity/vertex/aistudio/azure.
     """
     backend = (
         os.environ.get("MACE_LLM_BACKEND") or backend or os.environ.get("MACE_LLM", "vertex")

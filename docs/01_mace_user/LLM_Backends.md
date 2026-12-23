@@ -12,6 +12,7 @@ The planner, task execution, triage, and post-mortem see only an `LLMCallBase`, 
 |---|---|---|---|---|
 | `vertex` | `mace.vertex.UsageVertexLLM`, a subclass of `chia.models.vertex.VertexGeminiLLM` | Google Application Default Credentials and `GOOGLE_CLOUD_PROJECT` | `gemini-2.5-flash` | Yes |
 | `aistudio` | `mace.aistudio.AIStudioLLM`, a subclass of `UsageVertexLLM` | `GEMINI_API_KEY` | `gemini-2.5-flash` | Yes, always 0 |
+| `azure` | `mace.azure.AzureLLM`, a subclass of `chia.models.openai_compat.OpenAICompatLLM` | the Azure VM's managed identity and `MACE_AZURE_ENDPOINT` | none | Yes |
 | `opencode` | `chia.models.opencode.OpenCodeLLM` | `OPENCODE_API_KEY` | the class's own | Yes |
 | `claude` | `chia.models.claude.ClaudeCodeLLM` | `ANTHROPIC_API_KEY` | the class's own | No |
 | `antigravity` | `chia.models.antigravity.AntigravityLLM` | `ANTIGRAVITY_API_KEY` | the class's own | Yes |
@@ -78,6 +79,23 @@ The Ray workers share one limiter through a lock file in `results/reframe/`, or 
   A call that is still rate-limited after the last wait ends the run with status `rate_limited`, which a batch runs again from the start; any other error that lasts is raised as it came.
 - `llm_calls.csv` in the same directory gets one row per call: run, iteration, request number, tokens, latency, and backend.
 
+## Other models on Azure AI Foundry
+
+`azure` sends each call to the OpenAI-compatible endpoint of an Azure AI Services resource, `https://<resource>.openai.azure.com/openai/v1/`, which `MACE_AZURE_ENDPOINT` names.
+The model is a deployment name in that resource, and the backend has no default.
+CHIA's `OpenAICompatLLM` runs the tool loop, over the same MCP tool servers as `vertex`, and needs the `openai` package: `pip install -e ".[azure]"`.
+
+The backend runs on an Azure VM and signs in with the VM's managed identity, which needs the Cognitive Services OpenAI User role on the resource.
+Each client asks the instance metadata service for a token, so no key is stored, and a token is fetched again five minutes before it expires.
+
+```bash
+export MACE_AZURE_ENDPOINT=https://<resource>.openai.azure.com/openai/v1/
+python examples/eval_batch.py --piton-root ~/openpiton --methods one_shot,retry_agent --backend azure --model gpt-oss-120b
+```
+
+`mace.azure.AZURE_USD_PER_M_TOKENS` holds Azure's list prices of `gpt-oss-120b`, `gpt-4.1-mini`, `Llama-3.3-70B-Instruct`, and `Phi-4`.
+Azure counts reasoning tokens in the output tokens, so a reply's `thinking_tokens` is 0.
+
 ## Key-based backends
 
 ```bash
@@ -92,7 +110,7 @@ The prerequisites of the `opencode`, `claude`, and `antigravity` classes are doc
 ## Cost reporting
 
 `extract_cost_usd()` reads `usage["cost_usd"]` from a call's result.
-OpenCode, Antigravity, and Vertex results carry it.
+OpenCode, Antigravity, Vertex, and Azure results carry it.
 Claude keeps its cost on the LLM instance, which a remote call does not return, so its calls count as 0.
 
 Each reply of `UsageVertexLLM` is a `mace.llm.VertexQueryResult`.
