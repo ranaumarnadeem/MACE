@@ -12,6 +12,12 @@ service for a Cognitive Services token, so no key is stored. A token is kept unt
 Each reply is a :class:`~mace.llm.VertexQueryResult`, whose ``usage`` sums the input and output tokens of every model
 turn and prices them at :data:`AZURE_USD_PER_M_TOKENS`. Azure counts reasoning tokens in the output tokens, so
 ``thinking_tokens`` is 0. As with Vertex, a call that raises records nothing.
+
+gpt-oss-120b sometimes writes a tool call into its reasoning text, and Azure then returns neither text nor a call, which
+would end CHIA's tool loop. The backend answers such a reply with :data:`EMPTY_REPLY_NUDGE` and asks again.
+
+Two of the deployments cannot run ``rtl`` tasks, whose agent has four tools: Phi-4's takes no tools, and
+Llama-3.3-70B-Instruct's takes one tool per request.
 """
 
 from __future__ import annotations
@@ -50,6 +56,10 @@ AZURE_USD_PER_M_TOKENS: dict[str, tuple[float, float]] = {
 # prompt and reply together.
 MAX_OUTPUT_TOKENS: dict[str, int] = {"Phi-4": 4096}
 
+# Sent after a reply that holds neither text nor a tool call, at most MAX_NUDGES times for each model turn.
+EMPTY_REPLY_NUDGE = "Your last reply held no tool call and no text. Call a tool, or give your final answer as text."
+MAX_NUDGES = 3
+
 # Replaced by tests.
 _clock = time.time
 _urlopen = urllib.request.urlopen
@@ -83,6 +93,34 @@ def managed_identity_token() -> str:
         return _token[0]
 
 
+def _is_empty(response) -> bool:
+    """Whether *response* ended normally with neither text nor a tool call."""
+    choice = response.choices[0]
+    return choice.finish_reason == "stop" and not choice.message.content and not choice.message.tool_calls
+
+
+def nudge_empty_replies(create):
+    """Wrap a chat-completions *create* so that an empty reply to a request with tools is asked again.
+
+    The nudge joins the caller's own ``messages`` list, so later turns see it too. The tokens of the empty replies are
+    added to the usage of the reply that is returned.
+    """
+
+    async def create_with_nudges(**kwargs):
+        response = await create(**kwargs)
+        for _ in range(MAX_NUDGES):
+            if not kwargs.get("tools") or not _is_empty(response):
+                break
+            kwargs["messages"].append({"role": "user", "content": EMPTY_REPLY_NUDGE})
+            empty, response = response, await create(**kwargs)
+            if empty.usage is not None and response.usage is not None:
+                response.usage.prompt_tokens += empty.usage.prompt_tokens
+                response.usage.completion_tokens += empty.usage.completion_tokens
+        return response
+
+    return create_with_nudges
+
+
 class AzureLLM(OpenAICompatLLM):
     """:class:`OpenAICompatLLM` on an Azure AI Foundry endpoint, signed in with the VM's managed identity."""
 
@@ -95,6 +133,11 @@ class AzureLLM(OpenAICompatLLM):
         if model in MAX_OUTPUT_TOKENS:
             kwargs.setdefault("max_tokens", MAX_OUTPUT_TOKENS[model])
         super().__init__(model=model, base_url=base_url, **kwargs)
+
+    def _make_client(self):
+        client = super()._make_client()
+        client.chat.completions.create = nudge_empty_replies(client.chat.completions.create)
+        return client
 
     @ChiaFunction(resources={"azure_creds": 0.01})
     def prompt(self, user_message: str, tools: Optional[List["ChiaTool"]] = []) -> VertexQueryResult:

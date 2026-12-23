@@ -9,8 +9,10 @@ needed.
 
 from __future__ import annotations
 
+import asyncio
 import io
 import json
+from types import SimpleNamespace
 
 import pytest
 
@@ -144,3 +146,61 @@ class TestReplyUsage:
         out = azure.AzureLLM.prompt(llm, "hi")
         assert not out.success
         assert out.usage["input_tokens"] == 0 and out.usage["cost_usd"] == 0.0
+
+
+def _response(text="", calls=None, finish="stop", tokens=(10, 5)):
+    return SimpleNamespace(
+        choices=[SimpleNamespace(finish_reason=finish, message=SimpleNamespace(content=text, tool_calls=calls))],
+        usage=SimpleNamespace(prompt_tokens=tokens[0], completion_tokens=tokens[1]),
+    )
+
+
+class TestEmptyReplies:
+    """gpt-oss can end a turn with neither text nor a tool call; the backend asks again."""
+
+    def _ask(self, responses, tools=({"type": "function"},)):
+        left = list(responses)
+        messages = [{"role": "user", "content": "fix it"}]
+        sizes = []
+
+        async def create(**kwargs):
+            sizes.append(len(kwargs["messages"]))
+            return left.pop(0)
+
+        kwargs = {"messages": messages, **({"tools": list(tools)} if tools else {})}
+        out = asyncio.run(azure.nudge_empty_replies(create)(**kwargs))
+        return out, messages, sizes
+
+    def test_an_empty_reply_gets_the_nudge_and_its_tokens_are_counted(self):
+        out, messages, sizes = self._ask([_response(), _response("done", tokens=(20, 7))])
+        assert out.choices[0].message.content == "done"
+        assert messages[1:] == [{"role": "user", "content": azure.EMPTY_REPLY_NUDGE}]
+        assert sizes == [1, 2]
+        assert (out.usage.prompt_tokens, out.usage.completion_tokens) == (30, 12)
+
+    def test_it_stops_after_the_last_nudge(self):
+        out, messages, sizes = self._ask([_response()] * (azure.MAX_NUDGES + 1))
+        assert len(sizes) == azure.MAX_NUDGES + 1
+        assert not out.choices[0].message.content
+
+    @pytest.mark.parametrize("reply", [
+        _response("done"), _response(calls=["call"], finish="tool_calls"), _response(finish="length"),
+    ])
+    def test_text_a_tool_call_and_a_cut_off_reply_pass_through(self, reply):
+        out, messages, sizes = self._ask([reply])
+        assert out is reply and len(messages) == 1 and sizes == [1]
+
+    def test_a_request_without_tools_is_not_asked_again(self):
+        _, messages, sizes = self._ask([_response()], tools=())
+        assert len(messages) == 1 and sizes == [1]
+
+    def test_the_client_the_tool_loop_uses_has_the_nudge(self, monkeypatch):
+        async def create(**kwargs):
+            return replies.pop(0)
+
+        replies = [_response(), _response("done")]
+        client = SimpleNamespace(chat=SimpleNamespace(completions=SimpleNamespace(create=create)))
+        monkeypatch.setattr(OpenAICompatLLM, "_make_client", lambda self: client)
+        made = azure.AzureLLM(model="gpt-oss-120b")._make_client()
+        out = asyncio.run(made.chat.completions.create(messages=[], tools=[{}]))
+        assert out.choices[0].message.content == "done" and replies == []
