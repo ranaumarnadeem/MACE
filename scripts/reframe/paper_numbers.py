@@ -1,8 +1,8 @@
 """Phase 6: the numbers package for the paper, written to results/reframe/PAPER_NUMBERS.md.
 
 Every number comes from a CSV under results/reframe/ or from a run database under runs/eval_backup/, and the file
-names its source. "Old" values are read from the paper draft's generated macros (paper/dac2027/sec/numbers.tex), so
-the old-against-new list stays true to the draft. The script edits no paper text.
+names its source. "Old" values are read from the paper draft's generated macros (runs/eval_backup/findings_numbers_v5.tex),
+so the old-against-new list stays true to the draft. The script edits no paper text.
 
 Run, in WSL, from the repo root, after generic_taxonomy.py and p5_collect.py:
     python scripts/reframe/paper_numbers.py
@@ -23,7 +23,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[2]
 RES = REPO / "results" / "reframe"
 BACKUP = REPO / "runs" / "eval_backup"
-NUMBERS_TEX = REPO / "paper" / "dac2027" / "sec" / "numbers.tex"
+NUMBERS_TEX = BACKUP / "findings_numbers_v5.tex"
 
 
 def load(name: str):
@@ -187,7 +187,7 @@ def bringup_section(lines: list[str]) -> None:
     lines += ["## Table II. Bring-up: scripted, minimal loop, MACE", "",
               "Source: `stats/cells.csv` (retry agent = the minimal loop, MACE), `scripted_baseline/scripted_baseline.csv` "
               "(the scripted baseline: the known passing configuration built once, no LLM), time and cost rows from "
-              "`paper/dac2027/sec/numbers.tex`. Cells are passed/runs (Wilson 95% interval).", ""]
+              "`runs/eval_backup/findings_numbers_v5.tex`. Cells are passed/runs (Wilson 95% interval).", ""]
     lines += table(["suite", "scripted (no LLM)", "minimal loop", "MACE"], rows)
     lines += [f"Fisher exact, MACE against the minimal loop: main suite p = {p_main:.2f}, T1 p = 1.00, broken plans "
               "p = 1.00 (all equal). Times compare only within a method: the scripted runs are from the laptop at "
@@ -358,10 +358,9 @@ def main() -> int:
              f"Date: {date.today().isoformat()}  ", f"Commit: {commit or 'unknown'}  ",
              "Command: `python scripts/reframe/paper_numbers.py` (in WSL, from the repo root)", "",
              "Inputs: the CSVs under `results/reframe/`, the run databases under `runs/eval_backup/` "
-             "(`p5/l2.db`, `vm5/local/generic_v6.db`), and the draft's `paper/dac2027/sec/numbers.tex` for the old values. "
+             "(`p5/l2.db`, `vm5/local/generic_v6.db`), and the draft's `findings_numbers_v5.tex` there for the old values. "
              "Nothing in `paper/` was edited. The minimal loop is the retry agent of the earlier tables.", ""]
     lines += ["## Run notes (read first)", "",
-              "- Venue is IEEE Access (user, 2026-10-26); the DAC 6-page limit no longer applies.",
               "- Phase 5 L3 (the minimal loop on the generic tile at 4x4) was not run (decision 2026-10-27): no matched "
               "4x4 arm.",
               "- 5 minimal-loop attempts ended in an error and were repeated (reply cut off at Vertex's output-token "
@@ -419,10 +418,9 @@ def main() -> int:
          f"keep as the run-level ablation figure; add {gate['x']} of {gate['builds_ok']} built-but-failing design records ({gate['x_designs']} designs) accepted by build-only across all {gate['n']:,} records", "`gate_ablation/false_accepts.csv`"),
         ("generic tile, minimal loop", "(new)", "no number in the draft", f"minimal loop {gen['minimal'][0]}/{gen['minimal'][1]} at 2x2 against MACE {gen['mace'][0]}/{gen['mace'][1]}", "`llm_runs/l2_vs_mace.csv`"),
         ("Section 5 setup, tests", "text", "\"exact two-sided Wilcoxon signed-rank tests over tasks\"", "no Wilcoxon test was run; delete the clause (Fisher exact and Wilson intervals are the tests used)", "`stats/README.md`"),
-        ("DAC abstract form", "`abstract_form.txt`", "94 of 95, 75, 13 of 57, 28 of 30, 1 to 6 vs 3 to 19", "stale against the draft's own macros (95/95, 3 of 57, 30/30, 2 to 2); the form is moot after the venue change", "`paper/dac2027/abstract_form.txt`"),
     ]
     lines += ["## Numbers that changed (draft value, new value)", "",
-              "Draft values are the macros in `paper/dac2027/sec/numbers.tex` (the 2026-10-17 rerun). Numbers not listed "
+              "Draft values are the macros in `runs/eval_backup/findings_numbers_v5.tex` (the 2026-10-17 rerun). Numbers not listed "
               "(main suite 95/95, T1 35/35, broken plans 30/30, edits-off 0/15, reverted 0/25, generic MACE 13/32, RTL "
               "bugs 14/15 against 11/15, held-out 24/25 against 25/25) are unchanged.", ""]
     lines += table(["where", "name", "draft", "new", "source"], [[a, b, c, d, e] for a, b, c, d, e in changed])
@@ -470,9 +468,7 @@ def main() -> int:
               "(`mace/carry.py`): a failed task's edits also carry when its build error moved to a new place, and the "
               "planner is told not to redo them. Section IV, RQ4, Limitations, Future Directions and the Conclusion all need "
               "the new rule.",
-              "8. **A Wilcoxon test is promised and never used (`setup.tex`).** See the changed-numbers table.",
-              "9. **`abstract_form.txt` disagrees with the draft's numbers** (94 of 95, 75, 13 of 57, 28 of 30, 1 to 6): see "
-              "the changed-numbers table. The form is a DAC artefact and not needed for IEEE Access.", ""]
+              "8. **A Wilcoxon test is promised and never used (`setup.tex`).** See the changed-numbers table.", ""]
     (RES / "PAPER_NUMBERS.md").write_text("\n".join(lines))
     print(f"wrote {RES / 'PAPER_NUMBERS.md'} ({len(lines)} lines)")
     return 0

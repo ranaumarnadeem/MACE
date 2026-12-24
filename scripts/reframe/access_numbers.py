@@ -3,9 +3,9 @@
 These are the results of the reframe (results/reframe/) with the corrections of the deep literature read applied:
 the build-only gate is scored by the share of its accepts that every-tile simulation rejects, the random co-design
 baseline by its exact hit rate, and the generic-tile comparison under both rerun rules. The draft's older macros
-(paper/dac2027/sec/numbers.tex, from runs/eval_backup/findings_tables_v5.py) stay as they are and are input beside
-this file. Also writes paper/access/figures/codesign.dat, the median best finish time of each search method after each
-evaluation.
+(runs/eval_backup/findings_numbers_v5.tex, from findings_tables_v5.py in the same folder) stay as they are and are
+input beside this file. Also writes paper/access/figures/codesign.dat, the median best finish time of each search
+method after each evaluation.
 
 Run, in WSL, from the repo root:
     python scripts/reframe/access_numbers.py
